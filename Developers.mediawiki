@@ -25,6 +25,8 @@ The project file tree is defined as (alphabetical order):
 * '''root'''
 ** '''bin''' (compiled binaries)
 ** '''dist''' (the folder should contain the final distribution file tree ready to run the platform)
+** '''doc''' (documentation folder)
+*** '''api''' (javadoc documentation)
 ** '''jar''' (any jar files produced)
 ** '''lib''' (required libraries)
 ** '''models''' (CASSANDRA entity models)
