@@ -27,6 +27,8 @@ The project file tree is defined as (alphabetical order):
 ** '''dist''' (the folder should contain the final distribution file tree ready to run the platform)
 ** '''jar''' (any jar files produced)
 ** '''lib''' (required libraries)
+** '''models''' (CASSANDRA entity models)
+** '''modules''' (required modules, i.e. NetLogo)
 ** '''resources''' (any resource files needed)
 ** '''scripts''' (any necessary scripts for development, execution and version control)
 ** '''src''' (any source files)
