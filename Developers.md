@@ -35,6 +35,7 @@ The project file tree is defined as (alphabetical order):
 ** '''scripts''' (any necessary scripts for development, execution and version control)
 ** '''src''' (any source files)
 *** '''java''' (java source files)
+*** '''nlogo''' (netlogo models)
 ** '''tests''' (all unit tests)
 
 The following targets exist: 
