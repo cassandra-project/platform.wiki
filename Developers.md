@@ -57,7 +57,7 @@ The version control system of choice is Git and the repository is hosted on gith
 If you are using eclipse useful plugins to consider are:
 
 * [FindBugs](http://findbugs.sourceforge.net/)
-* Metrics
+* [Metrics](http://metrics.sourceforge.net/)
 * ...
 
 Also in order to be in accordance with the Java Code Conventions document perform the following set-up:
