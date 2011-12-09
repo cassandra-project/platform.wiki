@@ -52,3 +52,21 @@ The version control system of choice is Git and the repository is hosted on gith
 ###Comment Template
 
 ###Continuous Integration
+
+##Eclipse
+If you are using eclipse useful plugins to consider are:
+
+* [FindBugs](http://findbugs.sourceforge.net/)
+* Metrics
+* ...
+
+Also in order to be in accordance with the Java Code Conventions document perform the following set-up:
+
+> Window > Preferences > General > Editors > Text Editors
+
+and set-up:
+
+* Display tab width: 4
+* Check insert spaces for tabs
+* Show print margin
+* Print margin column: 72
