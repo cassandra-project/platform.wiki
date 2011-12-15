@@ -220,6 +220,6 @@ and set-up:
 * Display tab width: 4
 * Check insert spaces for tabs
 * Show print margin
-* Print margin column: 72
+* Print margin column: 80
 
 Egit is not a very good idea based on our development process and shell (Mac/Unix) or git-bash (Windows) is the recommended way to go for connecting with github.
