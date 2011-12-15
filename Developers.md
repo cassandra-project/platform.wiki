@@ -88,6 +88,15 @@ Some of the basic guidelines taken from the Java code conventions documents for 
    * FIXME: bogus and broken
    * TODO: for todos
 
+Our guidelines:
+
+* In front of arguments in methods we put prefix 'a'. For example:
+
+
+     public void setName(String aName) {
+        name = aName;
+     }
+
 ##Ant
 
 Ant will be used in order to build the project. 
