@@ -10,6 +10,7 @@ Below there is a list of technologies used in the development of the CASSANDRA p
 * Unit Testing
 * Continuous Integration
 * Logging
+* Design Patterns
 
 ##Java
 Programming in Java should follow **strictly** the [Java code conventions document](http://www.oracle.com/technetwork/java/codeconv-138413.html), while for writing javadoc comments one can use this [How To guide](http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html).
@@ -232,3 +233,7 @@ and set-up:
 * Print margin column: 80
 
 Egit is not a very good idea based on our development process and shell (Mac/Unix) or git-bash (Windows) is the recommended way to go for connecting with github.
+
+## Design Patterns
+
+Where appropriate we will use [software design patterns](http://en.wikipedia.org/wiki/Software_design_pattern#Classification_and_list).
