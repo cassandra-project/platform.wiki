@@ -194,6 +194,10 @@ In boldface characters the branches mostly used by developer. The other branches
 * http://help.github.com/git-cheat-sheets/ (MUST)
 * http://progit.org/book/ (MUST)
 
+### Connecting changes to issues
+
+For example add in the comments Issue #3 for the commit to be associated to Issue 3
+
 ### Comment Template
 TBD
 
