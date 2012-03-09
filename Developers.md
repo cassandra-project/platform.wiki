@@ -193,6 +193,7 @@ In boldface characters the branches mostly used by developer. The other branches
 * http://help.github.com/ (MUST)
 * http://help.github.com/git-cheat-sheets/ (MUST)
 * http://progit.org/book/ (MUST)
+* http://book.git-scm.com/
 
 ### Connecting changes to issues
 
