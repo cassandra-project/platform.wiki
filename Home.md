@@ -1,6 +1,6 @@
 Welcome to the CASSANDRA platform wiki.
 
-The wiki serves as a manual for platform developers and CASSANDRA early adopting users.
+The wiki serves as a manual for platform developers and CASSANDRA early adopters.
 
 If unfamiliar with the Markdown markup language used in this wiki, a short introduction can be found in [wikipedia](http://en.wikipedia.org/wiki/Markdown).
 
