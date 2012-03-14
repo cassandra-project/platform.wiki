@@ -91,11 +91,9 @@ Some of the basic guidelines taken from the Java code conventions documents for 
 
 We also have some guidelines of our own:
 
-* In front of arguments in methods we put prefix 'a'. For example:
+* In front of arguments in methods, put prefix "'a' (for argument)" to avoid the use of this and clutter code. For example:
 
-`public void setName(String aName) {`
-`name = aName;`
-`}`
+`public void setName(String aName) { name = aName; }`
 
 ##Ant
 
@@ -111,84 +109,89 @@ The project file tree is defined as (alphabetical order):
     * '''jar''' (any jar files produced)
     * '''lib''' (required libraries)
     * '''models''' (CASSANDRA entity models)
-    * '''modules''' (required modules, i.e. NetLogo)
     * '''resources''' (any resource files needed)
     * '''scripts''' (any necessary scripts for development, execution and version control)
     * '''src''' (any source files)
         * '''java''' (java source files)
-        * '''nlogo''' (netlogo models)
     * '''tests''' (all unit tests)
 
-The following targets exist: 
+The following targets (should) exist: 
 
-* build
-* clean
-* run
-* test
-* dist
+* build : builds the project
+* clean : cleans any produced files and directories
+* run : run the project, must check if a build is required
+* test : perform testing
+* dist : bundle everything required for the CASSANDRA platform to run standalone into the '''dist''' directory for distribution purposes
 
 ##Git
-The version control system of choice is Git and the repository is hosted on github.com. We will rely heavily on the development procedure paradigm from http://nvie.com/posts/a-successful-git-branching-model/ .
+
+The version control system of choice is Git and the repository is hosted on github.com. We will rely heavily on the development procedure paradigm of http://nvie.com/posts/a-successful-git-branching-model/ .
 
 ### Branches
 * Master (Remote)
 * **Developer** (Remote)
-* **Features** (Local)
+* **Features-XXX** (Local)
 * Releases (Local)
 * Tags (Remote)
 * Hotfixes (Local)
 
-In boldface characters the branches mostly used by developer. The other branches will be mainly used by the **integrator**.
+In boldface characters the branches mostly used by developers. The other branches will be mainly used by the **integrator**.
 
 ### Initialization
-1. Become a member of the https://github.com/cassandra-project contact Kyriakos Chatzidimitriou: kyrcha@iti.gr or kyrcha@gmail.com
+1. Become a member of the https://github.com/cassandra-project by contacting Kyriakos Chatzidimitriou: kyrcha [at] iti (dot) gr or kyrcha [at] gmail (dot) com
 2. Go to your workspace directory
-3. git clone git@github.com:cassandra-project/platform.gitThis will create all the directory structure from the present working directory and up
-4. cd platform
-5. git checkout developSwitch to the develop branch that is set-up to track remote branch develop
-6. git checkout –b feature1 developCreate a new local branch from develop for you to work on
+3. `git clone git@github.com:cassandra-project/platform.git`. This will create all the directory structure from the present working directory and up
+4. `cd platform`
+5. `git checkout develop` Switch to the develop branch that is set-up to track remote branch develop
+6. `git checkout –b feature1 develop` Create a new local branch from develop for you to work on
 
 ### The daily grind
-1. In the develop branchgit pull origin developin order to get the changes in the remote repo by others
-3. git checkout –b feature1 developCreate a new local branch from develop for you to work on
-3. Develop your feature1
-4. git add and git commit your feature1 changes and files
-5. git checkout developswitch to develop branch
-6. git merge –no-ff feature1merge the changes
-7. git branch –d feature1delete unwanted branch
-8. git push origin developpush to remote repository
+1. In the develop branch `git pull origin develop` in order to get the changes in the remote repo by others
+3. `git checkout –b feature1 develop` Create a new local branch from develop for you to work on
+3. Develop and test your feature1
+4. `git add` and `git commit` your feature1 changes to files
+5. `git checkout develop` switch to develop branch
+6. `git merge –no-ff feature1` merge the changes by maintaining the branch of change with no fast forward
+7. `git branch –d feature1` delete merged branch
+8. `git push origin develop` push to remote repository
 
 ### Release and tag branches
-(to be used by the integrator)
+**NB: to be used by the integrator**
+
 * Release branch and tags:
-* git checkout -b release-1.2 develop
-* ./bump-version.sh 1.2
-* git commit -a -m "Bumped version number to 1.2“
-* git checkout master
-* git merge --no-ff release-1.2
-* git tag -a 1.2
-* git checkout develop
-* git merge --no-ff release-1.2
-* git branch -d release-1.2
+* `git checkout -b release-1.2 develop`
+* `./bump-version.sh 1.2`
+* `git commit -a -m "Bumped version number to 1.2“`
+* `git checkout master`
+* `git merge --no-ff release-1.2`
+* `git tag -a 1.2`
+* `git checkout develop`
+* `git merge --no-ff release-1.2`
+* `git branch -d release-1.2`
 
 ### Hotfix branches
-* git checkout -b hotfix-1.2.1 master
-* ./bump-version.sh 1.2.1
-* git commit -a -m "Bumped version number to 1.2.1"
-* git commit -m "Fixed severe production problem“
-* git checkout master
-* git merge --no-ff hotfix-1.2.1
-* git tag -a 1.2.1
-* git checkout develop
-* git merge --no-ff hotfix-1.2.1
-* git branch -d hotfix-1.2.1
+**NB: only if fixes need to be made at old releases**
+
+* `git checkout -b hotfix-1.2.1 master`
+* `./bump-version.sh 1.2.1`
+* `git commit -a -m "Bumped version number to 1.2.1"`
+* `git commit -m "Fixed severe production problem“`
+* `git checkout master`
+* `git merge --no-ff hotfix-1.2.1`
+* `git tag -a 1.2.1`
+* `git checkout develop`
+* `git merge --no-ff hotfix-1.2.1`
+* `git branch -d hotfix-1.2.1`
 
 ### Useful commands
+
 * Download reference cards: http://help.github.com/git-cheat-sheets/
 * git status
 * git branch -a
+* git remote -v
 
 ### Resources
+
 * http://help.github.com/ (MUST)
 * http://help.github.com/git-cheat-sheets/ (MUST)
 * http://progit.org/book/ (MUST)
@@ -196,7 +199,7 @@ In boldface characters the branches mostly used by developer. The other branches
 
 ### Connecting changes to issues
 
-For example add in the comments Issue #3 for the commit to be associated to Issue 3
+Include, for example, in the message when making a `git commit -m "message"` **Issue #3** in order for this specific commit to be associated with Issue 3.
 
 ### Comment Template
 TBD
@@ -205,15 +208,14 @@ TBD
 TBD
 
 ## Continuous Integration
-
-We will use one of the solution below:
+TBD but we will use one of the solutions below:
 * Jenkins
 * CI-Joe
 * cron jobs
 
 ##Unit Testing
 
-We will use one of the solution below:
+TBD but we will use one of the solutions below:
 
 * Mockito
 * jUnit
@@ -236,7 +238,7 @@ and set-up:
 * Show print margin
 * Print margin column: 80
 
-Egit is not a very good idea based on our development process and shell (Mac/Unix) or git-bash (Windows) is the recommended way to go for connecting with github.
+Egit is not a very good idea based on our development process and shell (Mac/Unix) or git-bash (Windows) is the recommended way to go for connecting with github. The reason is the Egit does not support the --no-ff option.
 
 ## Design Patterns
 
