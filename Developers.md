@@ -2,7 +2,7 @@ Guidelines for the CASSANDRA platform developers.
 
 #Technologies
 
-Below there is a list of technologies used in the development of the CASSANDRA platform:
+List of technologies used in the development of the CASSANDRA platform:
 
 * Java
 * Ant
@@ -20,11 +20,11 @@ Some of the basic guidelines taken from the Java code conventions documents for 
 * No files longer than 2000 lines
 * Each Java source has a single public class or interface. This class should be the first class in the file.
 * Ordering of sections in the file:
-    1. Beginning comments (license)
+    1. Beginning comments (license information will be placed here via a script file, when making a release, so all the CASSANDRA Java source files will not incorporate any beginning comments)
     2. Package and import statements
     3. Class and interface declarations
-        a. Class/Interface java doc
-        b. class or interface statements
+        a. Class/Interface (C/I) javadoc
+        b. C/I statements
         c. C/I comments not appropriate for javadoc
         d. public, protected, private variables
         e. Constructors
@@ -52,7 +52,7 @@ Some of the basic guidelines taken from the Java code conventions documents for 
    * one per line
    * put declarations at the beginning of the block
 * Class/Interface declarations
-   * No space between a method and the parenthesis
+   * No space between a method and the parenthesis, for example "get("
    * Open brace “{“ appears at the end of the same line as the declaration statement
    * Closing brace “}” starts a line by itself indented to match its corresponding opening statement, except if “{ }”
 * Statements:
@@ -89,14 +89,13 @@ Some of the basic guidelines taken from the Java code conventions documents for 
    * FIXME: bogus and broken
    * TODO: for todos
 
-Our guidelines:
+We also have some guidelines of our own:
 
 * In front of arguments in methods we put prefix 'a'. For example:
 
-
-     public void setName(String aName) {
-        name = aName;
-     }
+`public void setName(String aName) {`
+`name = aName;`
+`}`
 
 ##Ant
 
