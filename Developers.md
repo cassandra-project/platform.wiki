@@ -146,8 +146,8 @@ In boldface characters the branches mostly used by developers. The other branche
 6. `git checkout –b feature1 develop` Create a new local branch from develop for you to work on
 
 ### The daily grind
-1. In the develop branch `git pull origin develop` in order to get the changes in the remote repo by others
-3. `git checkout –b feature1 develop` Create a new local branch from develop for you to work on
+1. While in the develop branch do a `git pull origin develop`, in order to get the changes in the remote repo by others
+2. `git checkout –b feature1 develop` Create a new local branch from develop for you to work on
 3. Develop and test your feature1
 4. `git add` and `git commit` your feature1 changes to files
 5. `git checkout develop` switch to develop branch
@@ -199,7 +199,7 @@ In boldface characters the branches mostly used by developers. The other branche
 
 ### Connecting changes to issues
 
-Include, for example, in the message when making a `git commit -m "message"` **Issue #3** in order for this specific commit to be associated with Issue 3.
+Include, for example, in the message when making a `git commit -m "message"` **Issue #3** in order for this specific commit to be associated with Issue #3.
 
 ### Comment Template
 TBD
