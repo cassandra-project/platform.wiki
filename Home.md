@@ -7,3 +7,5 @@ If unfamiliar with the Markdown markup language used in this wiki, a short intro
 #Wiki Map
 
 If you are a CASSANDRA platform developer read the [[Developers]].
+
+[[RESTful protocol]].
