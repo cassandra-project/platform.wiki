@@ -4,37 +4,81 @@ The conventions for writing the protocol will be:
 
 `[uri returned] | [RESTful route] | [action]`
 
-# Users
+## Users
 
-`/{username}/projects | POST / | login` 
-
-User enters credentials and 
+User should be able to login (MD5 hash, https for some minimum security requirements) and after succesful login they should be redirected to `/{usrnm}/prj`, where a list of their projects is displayed.
 
 ## Projects
 
-`/{username}/projects | GET /{username}/projects | index`
+### READ
 
-Fetches the working projects of the user with {username}.
+`/{usrnm}/prj | GET /{usrnm}/prj | index`
 
-***
+Fetches the working projects of the user with {usrnm}.
 
-`/{username}/projects/{project-id} | GET /{username}/projects/{project-id} | show`
+`/{usrnm}/prj/new | GET /{usrnm}/prj/new | new`
 
-Fetches information about the project with the given {project-id}. For example such information could be a list of **scenarios**, **simulations** and libraries along with their names and ids that are found under that project.
+Prepares for editing a new _Project_. Can be though as of loading an empty _Project_ (empty form with name and description).
 
-### Scenarios
+`/{usrnm}/prj/{prj-id}/edit | GET /{usrnm}/prj/{prj-id}/edit | edit`
 
-`/{username}/prj/{prj-id}/scn/{scn-id} | GET /{username}/prj/{prj-id}/scn/{scn-id} | index`
+Edits the name and description of the specific _Project_.
+
+`/{usrnm}/prj/{prj-id} | GET /{usrnm}/prj/{prj-id} | switch view to the editing of the scenarios`
+
+When having a graphical client it switches the view to scenario editing. Fetches information about the _Project_ with the given {project-id}. For example such information could be a list of _Scenarios_, _Runs_ and _Libraries_ along with their names and ids and perhaps certain properties (e.g. the status of a _Run_) that are found under that project.
+
+### UPDATE
+
+`/{usrnm}/prj/{prj-id} | PUT /{usrnm}/prj/{prj-id} | update`
+
+Updates the properties of the _Appliance_ after editing.
+
+### CREATE
+
+`/{usrnm}/prj | POST /{usrnm}/prj | create`
+
+Creates a new _Project_ for the given _User_, based on the properties filled up. 
+
+### DELETE
+
+`/{usrnm}/prj | DELETE /{usrnm}/prj/{prj-id} | delete`
+
+Deletes the specific _Project_ and returns to the list of _Projects_.
+
+## Scenarios
+
+### READ
+
+`/{username}/prj/{prj-id}/scn | GET /{username}/prj/{prj-id}/scn | index`
+
+Fetches the ids and names of all the _Scenarios_ in the _Project_.
+
+`/{username}/prj/{prj-id}/scn/{scn-id} | GET /{username}/prj/{prj-id}/scn/{scn-id} | show`
 
 Fetches all the the names, types and ids of the entities included in the given scenario. The data returned are grouped accordingly by the client in a tree structure.
 
-# Installations
+### DELETE
+
+`/{username}/prj/{prj-id}/scn/{scn-id} | DELETE /{username}/prj/{prj-id}/scn/{scn-id} | delete`
+
+Fetches all the the names, types and ids of the entities included in the given scenario. The data returned are grouped accordingly by the client in a tree structure.
+
+### CREATE
+
+`/{usrnm}/prj/{prj-id}/scn | POST /{usrnm}/prj/{prj-id}/scn | create`
+
+Creates (adds) a new empty scenario. Alternatively, one can create a copy of a _Scenario_ in the same project by passing the {scn-id} as parameters i.e.:
+
+`POST /{usrnm}/prj/{prj-id}/scn?scn-id=2`
+
+## Installations
 
 `/{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | show`
 
 Fetches the properties of the installation and other included entities (names, ids) such as _Appliance_ that are included in the installation.
 
-# Appliance
+## Appliance
 `/{usrnm}/prj/{prj-id}/scn/{scn-id}/app | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app | index`
 
 Fetches all the _Appliances_ inside the scenario.
@@ -57,23 +101,23 @@ Creates a new consumption model for the given _Appliance_, based on the properti
 
 Fetches the properties of the _Appliance_ for editing.
 
-## UPDATE
+### UPDATE
 
 `/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | update`
 
 Updates the properties of the _Appliance_ after editing.
 
-## DELETE
+### DELETE
 
 `/{usrnm}/prj/{prj-id}/scn/{scn-id}/app | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | delete`
 
 Deletes the existing _Appliance_. The _Appliance_ is deleted from all the _Installations_ referencing it as well.
 
-# ConsumptionModel
+## ConsumptionModel
 
 There is no id in the RESTful routes for the _ConsumptionModel_ since there is a 1 to 1 relationship between the _ConsumptionModel_ and the _Appliance_.
 
-## READ
+### READ
 
 `/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | show`
 
@@ -87,25 +131,25 @@ Prepares for editing a new _ConsumptionModel_. Can be though as of loading an em
 
 Fetches the properties of the _ConsumptionModel_ for editing.
 
-## CREATE
+### CREATE
 
 `/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | create`
 
 Creates a new consumption model for the given _Appliance_, based on the properties filled up by the user when creating a new _ConsumptionModel_.
 
-## UPDATE
+### UPDATE
 
 `/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | update`
 
 Updates the properties of the _ConsumptionModel_ after editing.
 
-## DELETE
+### DELETE
 
 `/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | delete`
 
 Deletes the existing _ConsumptionModel_.
 
-# Simulation
+## Simulation
 
 Entity containing the simulation parameters of the scenario i.e. Calendar, location information, number of runs etc. Each scenario can have many _Simulations_.
 
@@ -129,31 +173,31 @@ Creates a new _Simulation for the given _Scenario_, based on the properties fill
 
 Fetches the properties of the _Simulation_ for editing.
 
-## UPDATE
+### UPDATE
 
 `/{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | update`
 
 Updates the properties of the _Simulation_ after editing.
 
-## DELETE
+### DELETE
 
 `/{usrnm}/prj/{prj-id}/scn/{scn-id}/sim | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | delete`
 
 Deletes the existing _Simulation_.
 
-# Demographics
+## Demographics
 
 Under development.
 
-# Consumer Social Networks
+## Consumer Social Networks
 
 Under development.
 
-# Runs
+## Runs
 
 A run is created when a user decides to execute a scenario given some simulation parameters.
 
-## READ
+### READ
 
 `/{usrnm}/prj/{prj-id}/runs | GET /{usrnm}/prj/{prj-id}/runs | index`
 
@@ -163,29 +207,29 @@ Displays a list with all the runs (queued, completed, running) under the given p
 
 Displays the status and/or the results of the given run.
 
-## CREATE
+### CREATE
 
 `/{usrnm}/prj/{prj-id}/sims | POST /{usrnm}/prj/{prj-id}/sims | create`
 
 Creates a new run by posting the entire scenario.
 
-## DELETE
+### DELETE
 
 `/{usrnm}/prj/{prj-id}/sims | DELETE /{usrnm}/prj/{prj-id}/sims/{sim-id} | delete`
 
 Deletes the run along with the results.
 
-## UPDATE
+### UPDATE
 
 `/{usrnm}/prj/{prj-id}/sims/{sim-id} | PUT /{usrnm}/prj/{prj-id}/sims/{sim-id}/{pause|resume} | update status`
 
 Based on what is passed in the http request the run can be paused or resumed.
 
-# Library
+## Library
 
 We assume for now that the libraries are read-only (R ops). There is no functionality in the protocol (yet) to make CUD operations. Also Demographics and CSNs to be added.
 
-## READ
+### READ
 
 `/libs | GET /libs | index`
 
