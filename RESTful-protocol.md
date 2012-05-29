@@ -1,70 +1,130 @@
-This page specifies the RESTful protocol between the client and the server applications of the CASSANDRA platform. 
+This page specifies the RESTful protocol between the client and server applications of the CASSANDRA platform. 
 
 The conventions for writing the protocol will be:
 
 `[uri returned] | [RESTful route] | [action]`
 
-## Users
+# Users
 
-User should be able to login (MD5 hash, https for some minimum security requirements) and after succesful login they should be redirected to `/{usrnm}/prj`, where a list of their projects is displayed.
+Users should be able to login (MD5 hash and https as minimum security requirements) and after successfully entering their credentials, they should be redirected to `/{usrnm}/prj`, where a list of their projects should be displayed.
 
-## Projects
+# Projects
 
-### READ
+## READ
 
 `/{usrnm}/prj | GET /{usrnm}/prj | index`
 
 Fetches the working projects of the user with {usrnm}.
 
+**Consumes:** Route
+
+**Produces:** JSON
+
+--
+
 `/{usrnm}/prj/new | GET /{usrnm}/prj/new | new`
 
-Prepares for editing a new _Project_. Can be though as of loading an empty _Project_ (empty form with name and description).
+Prepares for editing a new _Project_. Can be though as of loading an empty _Project_ (empty form with name and description). 
+
+**Consumes:** Route
+
+**Produces:** JSON (default values?)
+
+--
 
 `/{usrnm}/prj/{prj-id}/edit | GET /{usrnm}/prj/{prj-id}/edit | edit`
 
 Edits the name and description of the specific _Project_.
 
-`/{usrnm}/prj/{prj-id} | GET /{usrnm}/prj/{prj-id} | switch view to the editing of the scenarios`
+**Consumes:** Route
 
-When having a graphical client it switches the view to scenario editing. Fetches information about the _Project_ with the given {project-id}. For example such information could be a list of _Scenarios_, _Runs_ and _Libraries_ along with their names and ids and perhaps certain properties (e.g. the status of a _Run_) that are found under that project.
+**Produces:** JSON
 
-### UPDATE
+--
+
+`/{usrnm}/prj/{prj-id} | GET /{usrnm}/prj/{prj-id} | show`
+
+Show the properties of a _Project_.
+
+**Consumes:** Route
+
+**Produces:** JSON
+
+## UPDATE
 
 `/{usrnm}/prj/{prj-id} | PUT /{usrnm}/prj/{prj-id} | update`
 
-Updates the properties of the _Appliance_ after editing.
+Updates the properties of the _Project_ after editing.
 
-### CREATE
+**Consumes:** Route, JSON
+
+**Produces:** Update status
+
+## CREATE
 
 `/{usrnm}/prj | POST /{usrnm}/prj | create`
 
 Creates a new _Project_ for the given _User_, based on the properties filled up. 
 
-### DELETE
+**Consumes:** Route, JSON
+
+**Produces:** Create status
+
+## DELETE
 
 `/{usrnm}/prj | DELETE /{usrnm}/prj/{prj-id} | delete`
 
 Deletes the specific _Project_ and returns to the list of _Projects_.
 
-## Scenarios
+**Consumes:** Route
 
-### READ
+**Produces:** Delete status
+
+# Scenarios
+
+## READ
 
 `/{username}/prj/{prj-id}/scn | GET /{username}/prj/{prj-id}/scn | index`
 
 Fetches the ids and names of all the _Scenarios_ in the _Project_.
 
+**Consumes:** Route
+
+**Produces:** JSON
+
+--
+
 `/{username}/prj/{prj-id}/scn/{scn-id} | GET /{username}/prj/{prj-id}/scn/{scn-id} | show`
 
 Fetches all the the names, types and ids of the entities included in the given scenario. The data returned are grouped accordingly by the client in a tree structure.
 
-### DELETE
+**Consumes:** Route
+
+**Produces:** JSON
+
+## UPDATE
+
+## UPDATE
+
+`/{usrnm}/prj/{prj-id}/scn/{scn-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id} | update`
+
+Updates the properties of the _Scenario_ after editing.
+
+**Consumes:** Route, JSON
+
+**Produces:** Update status
+
+## DELETE
 
 `/{username}/prj/{prj-id}/scn/{scn-id} | DELETE /{username}/prj/{prj-id}/scn/{scn-id} | delete`
 
-Fetches all the the names, types and ids of the entities included in the given scenario. The data returned are grouped accordingly by the client in a tree structure.
+Deletes the _Scenario_ with the given id.
 
-### CREATE
+**Consumes:** Route
+
+**Produces:** Delete status
+
+## CREATE
 
 `/{usrnm}/prj/{prj-id}/scn | POST /{usrnm}/prj/{prj-id}/scn | create`
 
@@ -72,7 +132,11 @@ Creates (adds) a new empty scenario. Alternatively, one can create a copy of a _
 
 `POST /{usrnm}/prj/{prj-id}/scn?scn-id=2`
 
-## Installations
+**Consumes:** Route, JSON
+
+**Produces:** Create status
+
+# Installations
 
 `/{username}/prj/{prj-id}/scn/{scn-id}/inst | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst | index`
 
@@ -474,4 +538,5 @@ Displays the _ConsumptionModel_ of the given _Appliance_.
 
 * Demographics
 * CSN (Entity Links)
-* Group of Installations
+* Group of Installations => Subinstallations
+* 
