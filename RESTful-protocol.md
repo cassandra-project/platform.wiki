@@ -20,6 +20,15 @@ Fetches the working projects of the user with {usrnm}.
 
 **Produces:** JSON
 
+`{ 
+  projects : [   
+    {   
+      {id: 1, name: "ProjectA"},   
+      {id: 2, name: "ProjectB"}   
+    }   
+  ]   
+}`   
+
 --
 
 `/{usrnm}/prj/new | GET /{usrnm}/prj/new | new`
@@ -28,7 +37,7 @@ Prepares for editing a new _Project_. Can be though as of loading an empty _Proj
 
 **Consumes:** Route
 
-**Produces:** JSON (default values?)
+**Produces:** (JSON, if decide on default values)
 
 --
 
@@ -40,6 +49,14 @@ Edits the name and description of the specific _Project_.
 
 **Produces:** JSON
 
+`{ 
+  projects : [   
+    {   
+      {id: 1, name: "ProjectA", description: "Testing insentives"}
+    }   
+  ]   
+}`  
+
 --
 
 `/{usrnm}/prj/{prj-id} | GET /{usrnm}/prj/{prj-id} | show`
@@ -50,6 +67,14 @@ Show the properties of a _Project_.
 
 **Produces:** JSON
 
+`{ 
+  projects : [   
+    {   
+      {id: 1, name: "ProjectA", description: "Testing insentives"}
+    }   
+  ]   
+}`  
+
 ## UPDATE
 
 `/{usrnm}/prj/{prj-id} | PUT /{usrnm}/prj/{prj-id} | update`
@@ -57,6 +82,14 @@ Show the properties of a _Project_.
 Updates the properties of the _Project_ after editing.
 
 **Consumes:** Route, JSON
+
+`{ 
+  projects : [   
+    {   
+      {id=2, name: "Project II", description: "Neighborhood demand response programme."}
+    }   
+  ]   
+}`  
 
 **Produces:** Update status
 
@@ -67,6 +100,14 @@ Updates the properties of the _Project_ after editing.
 Creates a new _Project_ for the given _User_, based on the properties filled up. 
 
 **Consumes:** Route, JSON
+
+`{ 
+  projects : [   
+    {   
+      {name: "Project C", description: "One more test!"}
+    }   
+  ]   
+}`
 
 **Produces:** Create status
 
