@@ -14,7 +14,7 @@ Users should be able to login (MD5 hash and https as minimum security requiremen
 
 ## READ
 
-`/{usrnm}/prj | GET /{usrnm}/prj | index`
+    /{usrnm}/prj | GET /{usrnm}/prj | index
 
 Fetches the working projects of the user with {usrnm}.
 
@@ -22,18 +22,16 @@ Fetches the working projects of the user with {usrnm}.
 
 **Produces:** JSON
 
-`{ 
-  projects : [   
-    {   
-      {id: 1, name: "ProjectA"},   
-      {id: 2, name: "ProjectB"}   
-    }   
-  ]   
-}`   
+    { 
+      projects : [   
+       {id: 1, name: "ProjectA"},   
+       {id: 2, name: "ProjectB"}   
+      ]   
+    }
 
 --
 
-`/{usrnm}/prj/new | GET /{usrnm}/prj/new | new`
+    /{usrnm}/prj/new | GET /{usrnm}/prj/new | new
 
 Prepares for editing a new _Project_. Can be though as of loading an empty _Project_ (empty form with name and description). 
 
@@ -43,7 +41,7 @@ Prepares for editing a new _Project_. Can be though as of loading an empty _Proj
 
 --
 
-`/{usrnm}/prj/{prj-id}/edit | GET /{usrnm}/prj/{prj-id}/edit | edit`
+    /{usrnm}/prj/{prj-id}/edit | GET /{usrnm}/prj/{prj-id}/edit | edit
 
 Edits the name and description of the specific _Project_.
 
@@ -51,17 +49,15 @@ Edits the name and description of the specific _Project_.
 
 **Produces:** JSON
 
-`{ 
-  projects : [   
-    {   
-      {id: 1, name: "ProjectA", description: "Testing insentives"}
-    }   
-  ]   
-}`  
+    { 
+      id: 1, 
+      name: "ProjectA", 
+      description: "Testing insentives"
+    }
 
 --
 
-`/{usrnm}/prj/{prj-id} | GET /{usrnm}/prj/{prj-id} | show`
+    /{usrnm}/prj/{prj-id} | GET /{usrnm}/prj/{prj-id} | show
 
 Show the properties of a _Project_.
 
@@ -69,63 +65,54 @@ Show the properties of a _Project_.
 
 **Produces:** JSON
 
-`{ 
-  projects : [   
-    {   
-      {id: 1, name: "ProjectA", description: "Testing insentives"}
-    }   
-  ]   
-}`  
+    { 
+      id: 1, 
+      name: "ProjectA", 
+      description: "Testing insentives"
+    }
 
 ## UPDATE
 
-`/{usrnm}/prj/{prj-id} | PUT /{usrnm}/prj/{prj-id} | update`
+    /{usrnm}/prj/{prj-id} | PUT /{usrnm}/prj/{prj-id} | update
 
 Updates the properties of the _Project_ after editing.
 
 **Consumes:** Route, JSON
 
-`{ 
-  projects : [   
-    {   
-      {id=2, name: "Project II", description: "Neighborhood demand response programme."}
-    }   
-  ]   
-}`  
+    { 
+      id=2, 
+      name: "Project II", 
+      description: "Neighborhood demand response programme."
+    }
 
 **Produces:** Update status
 
 ## CREATE
 
-`/{usrnm}/prj | POST /{usrnm}/prj | create`
+    /{usrnm}/prj | POST /{usrnm}/prj | create
 
 Creates a new _Project_ for the given _User_, based on the properties filled up. 
 
 **Consumes:** Route, JSON
 
-`{ 
-  projects : [   
-    {   
-      {name: "Project C", description: "One more test!"}
-    }   
-  ]   
-}`
+    { 
+      name: "Project C", 
+      description: "One more test!"  
+    }
 
 **Produces:** JSON, Create status (if failed)
 
-`{ 
-  projects : [   
-    {   
-      {id: 1, name: "ProjectA"},   
-      {id: 2, name: "ProjectB"},   
-      {id: 3, name: "Project C"}
-    }   
-  ]   
-}`
+    { 
+      projects : [   
+        {id: 1, name: "ProjectA"},   
+        {id: 2, name: "ProjectB"},   
+        {id: 3, name: "Project C"}
+      ]   
+    }
 
 ## DELETE
 
-`/{usrnm}/prj | DELETE /{usrnm}/prj/{prj-id} | delete`
+    /{usrnm}/prj | DELETE /{usrnm}/prj/{prj-id} | delete
 
 Deletes the specific _Project_ and returns to the list of _Projects_.
 
@@ -139,7 +126,7 @@ Deletes the specific _Project_ and returns to the list of _Projects_.
 
 ## READ
 
-`/{username}/prj/{prj-id}/scn | GET /{username}/prj/{prj-id}/scn | index`
+    /{username}/prj/{prj-id}/scn | GET /{username}/prj/{prj-id}/scn | index
 
 Fetches the ids and names of all the _Scenarios_ in the _Project_.
 
@@ -147,18 +134,16 @@ Fetches the ids and names of all the _Scenarios_ in the _Project_.
 
 **Produces:** JSON
 
-`{ 
-  scenarios : [   
-    {   
-      {id: 1, name: "Scenario A"},   
-      {id: 2, name: "Scenario B"}   
-    }   
-  ]   
-}`   
+    { 
+      scenarios : [   
+        {id: 1, name: "Scenario A"},   
+        {id: 2, name: "Scenario B"}   
+      ]   
+    } 
 
 --
 
-`/{username}/prj/{prj-id}/scn/{scn-id} | GET /{username}/prj/{prj-id}/scn/{scn-id} | show`
+    /{username}/prj/{prj-id}/scn/{scn-id} | GET /{username}/prj/{prj-id}/scn/{scn-id} | show
 
 Fetches all the the names, types and ids of the entities included in the given scenario. The data returned are grouped accordingly by the client in a tree structure.
 
@@ -166,16 +151,15 @@ Fetches all the the names, types and ids of the entities included in the given s
 
 **Produces:** JSON
 
-`{ 
-  scenarios : [   
-    {   
-      {id: 1, name: "Scenario A", description: "Scenario A description"}
-    }   
-  ]   
-}`
+    { 
+      id: 1
+      name: "Scenario A", 
+      description: "Scenario A description"
+    }
 
+--
 
-`/{usrnm}/prj/{prj-id}/scn/new | GET /{usrnm}/prj/{prj-id}/scn/new | new`
+    /{usrnm}/prj/{prj-id}/scn/new | GET /{usrnm}/prj/{prj-id}/scn/new | new
 
 Prepares for editing a new _Scenario_. Can be though as of loading an empty _Scenario_ (empty form with name and description). 
 
@@ -185,7 +169,7 @@ Prepares for editing a new _Scenario_. Can be though as of loading an empty _Sce
 
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/edit | edit`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/edit | edit
 
 Edits the name and description of the specific _Scenario_.
 
@@ -193,17 +177,15 @@ Edits the name and description of the specific _Scenario_.
 
 **Produces:** JSON
 
-`{ 
-  scenarios : [   
-    {   
-      {id: 2, name: "Scenario B", description: "Scenario B description"}
-    }   
-  ]   
-}`
+    { 
+      id: 2, 
+      name: "Scenario B", 
+      description: "Scenario B description"
+    }
 
 ## UPDATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id} | update`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id} | update
 
 Updates the properties of the _Scenario_ after editing.
 
@@ -211,17 +193,15 @@ Updates the properties of the _Scenario_ after editing.
 
 **Produces:** Update status
 
-`{ 
-  scenarios : [   
-    {   
-      {id: 2, name: "Scenario II", description: "A new scenario B description"}
-    }   
-  ]   
-}`
+    { 
+      id: 2, 
+      name: "Scenario II", 
+      description: "A new scenario B description"
+    }
 
 ## DELETE
 
-`/{username}/prj/{prj-id}/scn/{scn-id} | DELETE /{username}/prj/{prj-id}/scn/{scn-id} | delete`
+    /{username}/prj/{prj-id}/scn/{scn-id} | DELETE /{username}/prj/{prj-id}/scn/{scn-id} | delete
 
 Deletes the _Scenario_ with the given id.
 
@@ -231,36 +211,31 @@ Deletes the _Scenario_ with the given id.
 
 ## CREATE
 
-`/{usrnm}/prj/{prj-id}/scn | POST /{usrnm}/prj/{prj-id}/scn | create`
+    /{usrnm}/prj/{prj-id}/scn | POST /{usrnm}/prj/{prj-id}/scn | create
 
 Creates a new scenario. Alternatively, one can create a copy of a _Scenario_ in the same project by passing the {scn-id} as parameters i.e.:
 
-`POST /{usrnm}/prj/{prj-id}/scn?scn-id=2`
+    POST /{usrnm}/prj/{prj-id}/scn?scn-id=2
 
 **Consumes:** Route, JSON
 
 If from new scenario:
-`{ 
-  scenarios : [   
-    {   
-      {name: "Scenario C", description: "C's description"}
-    }   
-  ]   
-}`
+    { 
+      name: "Scenario C", 
+      description: "C's description"
+    } 
 
 If a new _Scenario_ is created via copy then nothing needs to be passed in JSON. The _Scenario_ id to be copied will be passed as a parameter and the application server will copy the all the entities of the _Scenario_ internally to produce a new _Scenario_ with a new id.
 
 **Produces:** JSON, Create status (if failed)
 
-`{ 
-  scenarios : [   
-    {   
-      {id: 1, name: "Scenario A"},   
-      {id: 2, name: "Scenario B"},   
-      {id: 3, name: "Scenario C"}
-    }   
-  ]   
-}`  
+    { 
+      scenarios : [     
+        {id: 1, name: "Scenario A"},   
+        {id: 2, name: "Scenario B"},   
+        {id: 3, name: "Scenario C"}  
+      ]   
+    }  
 
 ***
 
@@ -268,7 +243,7 @@ If a new _Scenario_ is created via copy then nothing needs to be passed in JSON.
 
 ## READ
 
-`/{username}/prj/{prj-id}/scn/{scn-id}/inst | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst | index`
+    /{username}/prj/{prj-id}/scn/{scn-id}/inst | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst | index
 
 Retrieves the installations in the scenario (names, ids).
 
@@ -276,9 +251,16 @@ Retrieves the installations in the scenario (names, ids).
 
 **Produces:** JSON
 
+    { 
+      installations : [   
+        {id: 1, name: "Inst A", description: "A" },   
+        {id: 2, name: "Inst B", description: "B"}
+      ]   
+    }
+
 --
 
-`/{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | show`
+    /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | show
 
 Fetches the properties of the installation and other included entities (names, ids) such as _Appliances_ that are included in the installation.
 
@@ -286,19 +268,35 @@ Fetches the properties of the installation and other included entities (names, i
 
 **Produces:** JSON
 
+     { 
+       id: 1,
+       name: "Inst A",
+       description: "A",
+       subInstallations: [
+         {id: 3, name: "Inst C", description: "C"},
+         {id: 4, name: "Inst D", description: "D"},
+         {id: 5, name: "Inst E", description: "E"}
+       ]
+       appliances: [
+         {id: 1, name: "Fridge"},
+         {id: 2, name: "Oven"},
+         {id: 3, name: "TV"}
+       ]  
+     } 
+
 -- 
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/new | new`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/new | new
 
 Prepares for editing a new _Installation_. Can be though as of loading an empty _Installation_ (empty form).
 
 **Consumes:** Route
 
-**Produces:** JSON
+**Produces:** (JSON, if decide on default values)
 
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/edit | edit`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/edit | edit
 
 Fetches the properties of the _Installation_ for editing.
 
@@ -306,39 +304,80 @@ Fetches the properties of the _Installation_ for editing.
 
 **Produces:** JSON
 
+    { 
+      id: 1,
+      name: "Inst A",
+      description: "A",
+      subInstallations: [
+        {id: 3, name: "Inst C", description: "C"},
+        {id: 4, name: "Inst D", description: "D"},
+        {id: 5, name: "Inst E", description: "E"}
+      ]
+      appliances: [
+        {id: 1, name: "Fridge"},
+        {id: 2, name: "Oven"},
+        {id: 3, name: "TV"}
+      ]  
+    } 
+
 ## CREATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/inst | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst | create`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst | create
 
 Creates a new _Installation_ based on the things added in the form. Alternatively, one can create a new _Installation_ by making a drag-n-drop action from the library and passing the {lib-id} and {inst-id} ids as parameters or by copying an existing _Installation_ i.e.:
 
-a) `POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst?lib-id=1&inst-id=4`
+    POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst?lib-id=1&inst-id=4
 
-b) `POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst?inst-id=7`
+    POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst?inst-id=7
 
 **Consumes:** Route, JSON
+
+    { 
+      name: "New installation",
+      description: "Description",
+    } 
 
 **Produces:** Create status
 
 ## UPDATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | update`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | update
 
 Updates the properties of the _Installation_ after editing.
 
 In addition one can update the installation by dragging and dropping _Appliances_ and/or _Agents_:
 
-c) `PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}?app-id=23`
+    PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}?app-id=23
 
-d) `PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}?agnt-id=5`
+    PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}?agnt-id=5
 
 **Consumes:** Route, JSON
 
+    { 
+      id: 1,
+      name: "Inst A",
+      description: "A",
+      subInstallations: [
+        {id: 3, name: "Inst C", description: "C"},
+        {id: 4, name: "Inst D", description: "D"},
+        {id: 5, name: "Inst E", description: "E"}
+      ]
+      appliances: [
+        {id: 1, name: "Fridge"},
+        {id: 2, name: "Oven"},
+        {id: 3, name: "TV"},
+        {id: 4, name: "Microwave"}
+        {id: 5, name: "Water heater"}
+      ]  
+    }
+
 **Produces:** Update status
+
+**Note:** In general we should make a decision whether in an update a diff of the changes will be send to the server or the full entity JSON data. Perhaps the former is more efficient.
 
 ## DELETE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/inst | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | delete`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | delete
 
 Deletes the existing _Installation_. The _Appliances_ are not deleted if they are referenced in other _Installations_.
 
@@ -346,13 +385,15 @@ Deletes the existing _Installation_. The _Appliances_ are not deleted if they ar
 
 **Produces:** Delete status
 
+***
+
 # Activities
 
 Activities can be found only under a certain {inst-id}. This is to avoid cluttering the tree with many activities that have the same name but belong to agents in different installations (for example activity cooking or entertainment for 4-5 installations).
 
 ## READ
 
-`/{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | index`
+    /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | index
 
 Retrieves the _Activities_ presented in the specific _Agent_ type (names, ids).
 
@@ -360,9 +401,17 @@ Retrieves the _Activities_ presented in the specific _Agent_ type (names, ids).
 
 **Produces:** JSON
 
+    {
+      activities : [
+        {id: 1, name="Cooking"},
+        {id: 2, name="Entertainment"},
+        {id: 3, name="Personal Hygiene"},
+      ]
+    }
+
 --
 
-`/{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | show`
+    /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | show
 
 Fetches the properties of the _Activity_ and other included entities (names, ids) such as _ActivityModels_.
 
@@ -370,19 +419,28 @@ Fetches the properties of the _Activity_ and other included entities (names, ids
 
 **Produces:** JSON
 
+    {
+      id: 1,
+      name: "Cooking",
+      activityModels: [ 
+        {id=1, name="Weekday cooking"}, 
+        {id=2, name="Weekend cooking"}
+      ]
+    }
+
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/new | new`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/new | new
 
 Prepares for editing a new _Activity_. Can be though as of loading an empty _Activity_ (empty form).
 
 **Consumes:** Route
 
-**Produces:** JSON (deafult valutes?)
+**Produces:** (JSON, if decide on default values)
 
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id}/edit | edit`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id}/edit | edit
 
 Fetches the properties of the _Activity_ for editing.
 
@@ -390,17 +448,30 @@ Fetches the properties of the _Activity_ for editing.
 
 **Produces:** JSON
 
+    {   
+      id: 1,    
+      name: "Cooking",    
+      activityModels: [     
+        {id=1, name="Weekday cooking"},      
+        {id=2, name="Weekend cooking"}       
+      ]    
+    }    
+
 ## CREATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | create`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | create
 
 Creates a new _Activity_ based on the things added in the form. Alternatively, one can create a new _Activity_ by making a drag-n-drop action from the library and passing the {lib-id} and {act-id} ids as parameters or by copying an existing _Activity_ i.e.:
 
-a) `POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act?lib-id=1&act-id=4`
+    POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act?lib-id=1&act-id=4
 
-b) `POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act?act-id=7`
+    POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act?act-id=7
 
 **Consumes:** Route, params, JSON
+
+    { 
+      name: "Entertainment"
+    } 
 
 **Produces:** Create status
 
@@ -408,11 +479,15 @@ b) `POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act?act-id=7`
 
 ## UPDATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | update`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | update
 
 Updates the properties of the _Activity_ after editing.
 
 **Consumes:** Route, JSON
+
+    { 
+      name: "Light-Cooking"
+    } 
 
 **Produces:** Update status
 
@@ -420,7 +495,7 @@ Updates the properties of the _Activity_ after editing.
 
 ## DELETE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | delete`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | delete
 
 Deletes the existing _Activity_. The _Activity_ is deleted from other _Agents_ referencing it.
 
@@ -428,13 +503,15 @@ Deletes the existing _Activity_. The _Activity_ is deleted from other _Agents_ r
 
 **Produces:** Delete status
 
+***
+
 # Activity Model
 
 Each _Activity_ has _ActivityModels_. For example we could have weekday cooking and weekend cooking.
 
 ## READ
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod | index`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod | index
 
 Fetches all the _ActivityModels_ inside the given _Activity_.
 
@@ -442,9 +519,16 @@ Fetches all the _ActivityModels_ inside the given _Activity_.
 
 **Produces:** JSON
 
+    {
+      activityModels : [
+        {id: 1, name="Cooking-Weekend"},
+        {id: 2, name="Cooking-Weekday"}
+      ]
+    }
+
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id} | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id} | show`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id} | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id} | show
 
 Fetches the properties of an _ActivityModel_ and other included entities (names and ids) i.e. _Distribution_. 
 
@@ -452,61 +536,83 @@ Fetches the properties of an _ActivityModel_ and other included entities (names 
 
 **Produces:** JSON
 
+    {
+      id: 1,
+      name: "Cooking-Weekday",
+      appliances: [
+        {id=1}, {id=2}, {id=10}, {1d=15}
+      ],
+      dayType: working,
+      isShiftable: true,
+      startTime: {
+        distributionType: Gaussian,
+        distributionParameters: ...,
+        distributionValue: ....,
+      }
+      duration: {
+        distributionType: Gaussian,
+        distributionParameters: ...,
+        distributionValue: ....,
+      }
+    }
+
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/new | new`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/new | new
 
 Prepares for editing a new _ActivityModel_. Can be though as of loading an empty _ActivityModel_ (empty form).
 
 **Consumes:** Route
 
-**Produces:** JSON (default values?)
+**Produces:** default values decided? JSON : nothing;
 
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id}/edit | edit`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id}/edit | edit
 
 Fetches the properties of the _ActivityModel_ for editing.
 
 **Consumes:** Route
 
-**Produces:** JSON
+**Produces:** JSON: like the one in show action
 
 ## CREATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod | create`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod | create
 
 Creates a new _ActivityModel_ for the given _Activity_, based on the properties filled up by the user. 
 
-**Consumes:** Route, JSON
+**Consumes:** Route, JSON: like the one in show action
 
 **Produces:** Create status
 
 ## UPDATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id} | update`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id} | update
 
 Updates the properties of the _ActivityModel_ after editing.
 
-**Consumes:** Route, JSON
+**Consumes:** Route, JSON: like the one in show action
 
 **Produces:** Update status
 
 ## DELETE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id} | delete`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/agnt/{agnt-id}/act/{act-id}/actmod/{actmod-id} | delete
 
 Deletes the existing _ActivityModel_.
 
-**Consumes:** Route, JSON
+**Consumes:** Route
 
 **Produces:** Delete status
+
+***
 
 # Appliance
 
 ## READ
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app | index`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app | index
 
 Fetches all the _Appliances_ inside the scenario.
 
@@ -514,9 +620,17 @@ Fetches all the _Appliances_ inside the scenario.
 
 **Produces:** JSON
 
+    {
+       appliances: [
+         {id: 1, name: "Fridge"},
+         {id: 2, name: "Oven"},
+         {id: 3, name: "TV"}
+       ] 
+    }
+
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | show`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | show
 
 Fetches the properties of an appliance and other included entities (names and ids) i.e. _ConsumptionModel_. Using this route the user can edit directly an appliance presented in the installation(s) without browsing specifically for it through the _Installations_ path.
 
@@ -524,51 +638,63 @@ Fetches the properties of an appliance and other included entities (names and id
 
 **Produces:** JSON
 
+    {
+      id: 1,
+      name: "Fridge",
+      energyClass: "Class A",
+      standByConsumption: 4,
+      isControllable: false,
+      isShiftable: false,
+      consumptionModel : {
+        steps: ...,
+      }
+    }
+
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/new | new`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/new | new
 
 Prepares for editing a new _Appliance_. Can be though as of loading an empty _Appliance_ (empty form).
 
 **Consumes:** Route
 
-**Produces:** JSON (default values?)
+**Produces:** if default values decided? JSON : nothing;
 
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/edit | edit`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/edit | edit
 
 Fetches the properties of the _Appliance_ for editing.
 
 **Consumes:** Route
 
-**Produces:** JSON
+**Produces:** JSON: same as in action show
 
 ## CREATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/app | create`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/app | create
 
 Creates a new consumption model for the given _Appliance_, based on the properties filled up by the user when creating a new _ConsumptionModel_. Alternatively, one can create a new appliance by making a drag-n-drop action from the library and passing the {lib-id} and {app-id} ids as parameters i.e.:
 
-`POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/app?lib-id=1&app-id=4`
+    POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/app?lib-id=1&app-id=4
 
-**Consumes:** Route, JSON, params
+**Consumes:** Route, JSON: same as in action show, params
 
 **Produces:** Create status
 
 ## UPDATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | update`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | update
 
 Updates the properties of the _Appliance_ after editing.
 
-**Consumes:** Route, JSON
+**Consumes:** Route, JSON: same as in action show
 
 **Produces:** Update status
 
 ## DELETE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | delete`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id} | delete
 
 Deletes the existing _Appliance_. The _Appliance_ is deleted from all the _Installations_ referencing it as well.
 
@@ -576,21 +702,23 @@ Deletes the existing _Appliance_. The _Appliance_ is deleted from all the _Insta
 
 **Produces:** Delete status
 
+***
+
 # ConsumptionModel
 
-There is no id in the RESTful routes for the _ConsumptionModel_ since there is a 1 to 1 relationship between the _ConsumptionModel_ and the _Appliance_.
+There is no id in the RESTful routes for the _ConsumptionModel_ since there is a 1 to 1 relationship between the _ConsumptionModel_ and the _Appliance_. The JSON data include just a vector of number defining the consumption model.
 
 ## READ
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | show`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | show
 
 Fetches the properties of the _ConsumptionModel_ for visualization purposes.
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/new | new`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/new | new
 
 Prepares for editing a new _ConsumptionModel_. Can be though as of loading an empty _ConsumptionModel_ (empty form).
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/edit | edit`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/edit | edit
 
 Fetches the properties of the _ConsumptionModel_ for editing.
 
@@ -602,7 +730,7 @@ All read ops:
 
 ## CREATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | create`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | create
 
 Creates a new consumption model for the given _Appliance_, based on the properties filled up by the user when creating a new _ConsumptionModel_.
 
@@ -612,7 +740,7 @@ Creates a new consumption model for the given _Appliance_, based on the properti
 
 ## UPDATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | update`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | update
 
 Updates the properties of the _ConsumptionModel_ after editing.
 
@@ -622,7 +750,7 @@ Updates the properties of the _ConsumptionModel_ after editing.
 
 ## DELETE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | delete`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | delete
 
 Deletes the existing _ConsumptionModel_.
 
@@ -636,7 +764,7 @@ Deletes the existing _ConsumptionModel_.
 
 Entity containing the simulation parameters of the scenario i.e. Calendar, location information, number of runs etc. Each scenario can have many _Simulations_.
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/sim | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim | index`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim | index
 
 Fetches all the _Simulations_ inside the scenario.
 
@@ -644,9 +772,16 @@ Fetches all the _Simulations_ inside the scenario.
 
 **Produces:** JSON
 
+    {
+      simulations: [
+        {id=1, name: "Summer simulation"},
+        {id=2, name: "Winter simulation"}
+      ]
+    }
+
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | show`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | show
 
 Fetches the properties (simulation parameters) of a _Simulation_.
 
@@ -654,9 +789,27 @@ Fetches the properties (simulation parameters) of a _Simulation_.
 
 **Produces:** JSON
 
+    {
+      id=1,
+      name="Summer simulation",
+      calendar: {
+        dayOfMonth: ...,
+        dayOfWeek: ...,
+        month: ...,
+        year: ...
+      },
+      locationInfo: {
+        lat: ...,
+        lng: ...
+      },
+      numberOfRuns: {
+         n = 10
+      }
+    }
+
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/new | new`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/new | new
 
 Prepares for editing a new _Simulation_. Can be though as of loading an empty _Simulation_ (empty form).
 
@@ -666,7 +819,7 @@ Prepares for editing a new _Simulation_. Can be though as of loading an empty _S
 
 --
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id}/edit | edit`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id}/edit | edit
 
 Fetches the properties of the _Simulation_ for editing.
 
@@ -676,7 +829,7 @@ Fetches the properties of the _Simulation_ for editing.
 
 ## CREATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/sim | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim | create`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim | create
 
 Creates a new _Simulation for the given _Scenario_, based on the properties filled up by the user when creating a new _Simulation_.
 
@@ -686,7 +839,7 @@ Creates a new _Simulation for the given _Scenario_, based on the properties fill
 
 ## UPDATE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | update`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | update
 
 Updates the properties of the _Simulation_ after editing.
 
@@ -696,7 +849,7 @@ Updates the properties of the _Simulation_ after editing.
 
 ## DELETE
 
-`/{usrnm}/prj/{prj-id}/scn/{scn-id}/sim | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | delete`
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/sim/{sim-id} | delete
 
 Deletes the existing _Simulation_.
 
@@ -704,13 +857,15 @@ Deletes the existing _Simulation_.
 
 **Produces:** Delete status
 
+***
+
 # Runs
 
 A run is created when a user decides to execute a scenario given some simulation parameters.
 
 ## READ
 
-`/{usrnm}/prj/{prj-id}/runs | GET /{usrnm}/prj/{prj-id}/runs | index`
+    /{usrnm}/prj/{prj-id}/runs | GET /{usrnm}/prj/{prj-id}/runs | index
 
 Displays a list with all the runs (queued, completed, running) under the given project.
 
@@ -718,9 +873,17 @@ Displays a list with all the runs (queued, completed, running) under the given p
 
 **Produces:** JSON
 
+    {
+      runs: [
+        {id=1, status=completed, percentage=100},
+        {id=2, status=running, percentage=45},
+        {id=3, status=queued, percentage=0}
+      ]
+    }
+
 --
 
-`/{usrnm}/prj/{prj-id}/runs/{run-id} | GET /{usrnm}/prj/{prj-id}/runs/{run-id} | show`
+    /{usrnm}/prj/{prj-id}/runs/{run-id} | GET /{usrnm}/prj/{prj-id}/runs/{run-id} | show
 
 Displays the status and/or the results of the given run.
 
@@ -728,9 +891,24 @@ Displays the status and/or the results of the given run.
 
 **Produces:** JSON
 
+    {
+      id:1,
+      status=completed, 
+      percentage=100
+      results {
+        ...
+      },
+      statistics {
+        ...
+      },
+      summary {
+        ...
+      }
+    }
+
 ## CREATE
 
-`/{usrnm}/prj/{prj-id}/sims | POST /{usrnm}/prj/{prj-id}/sims | create`
+    /{usrnm}/prj/{prj-id}/sims | POST /{usrnm}/prj/{prj-id}/sims | create
 
 Creates a new run by posting the entire scenario.
 
@@ -740,7 +918,7 @@ Creates a new run by posting the entire scenario.
 
 ## DELETE
 
-`/{usrnm}/prj/{prj-id}/sims | DELETE /{usrnm}/prj/{prj-id}/sims/{sim-id} | delete`
+    /{usrnm}/prj/{prj-id}/sims | DELETE /{usrnm}/prj/{prj-id}/sims/{sim-id} | delete
 
 Deletes the run along with the results.
 
@@ -750,13 +928,15 @@ Deletes the run along with the results.
 
 ## UPDATE
 
-`/{usrnm}/prj/{prj-id}/sims/{sim-id} | PUT /{usrnm}/prj/{prj-id}/sims/{sim-id}/{pause|resume} | update status`
+    /{usrnm}/prj/{prj-id}/sims/{sim-id} | PUT /{usrnm}/prj/{prj-id}/sims/{sim-id}/{pause|resume} | update status
 
 Based on what is passed in the http request the run can be paused or resumed.
 
 **Consumes:** Route
 
 **Produces:** Update status
+
+***
 
 # Library
 
