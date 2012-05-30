@@ -8,6 +8,8 @@ The conventions for writing the protocol will be:
 
 Users should be able to login (MD5 hash and https as minimum security requirements) and after successfully entering their credentials, they should be redirected to `/{usrnm}/prj`, where a list of their projects should be displayed.
 
+***
+
 # Projects
 
 ## READ
@@ -109,7 +111,17 @@ Creates a new _Project_ for the given _User_, based on the properties filled up.
   ]   
 }`
 
-**Produces:** Create status
+**Produces:** JSON, Create status (if failed)
+
+`{ 
+  projects : [   
+    {   
+      {id: 1, name: "ProjectA"},   
+      {id: 2, name: "ProjectB"},   
+      {id: 3, name: "Project C"}
+    }   
+  ]   
+}`
 
 ## DELETE
 
@@ -120,6 +132,8 @@ Deletes the specific _Project_ and returns to the list of _Projects_.
 **Consumes:** Route
 
 **Produces:** Delete status
+
+***
 
 # Scenarios
 
@@ -133,6 +147,15 @@ Fetches the ids and names of all the _Scenarios_ in the _Project_.
 
 **Produces:** JSON
 
+`{ 
+  scenarios : [   
+    {   
+      {id: 1, name: "Scenario A"},   
+      {id: 2, name: "Scenario B"}   
+    }   
+  ]   
+}`   
+
 --
 
 `/{username}/prj/{prj-id}/scn/{scn-id} | GET /{username}/prj/{prj-id}/scn/{scn-id} | show`
@@ -143,6 +166,14 @@ Fetches all the the names, types and ids of the entities included in the given s
 
 **Produces:** JSON
 
+`{ 
+  scenarios : [   
+    {   
+      {id: 1, name: "Scenario A", description: "Scenario A description"}
+    }   
+  ]   
+}`
+
 
 `/{usrnm}/prj/{prj-id}/scn/new | GET /{usrnm}/prj/{prj-id}/scn/new | new`
 
@@ -150,7 +181,7 @@ Prepares for editing a new _Scenario_. Can be though as of loading an empty _Sce
 
 **Consumes:** Route
 
-**Produces:** JSON (default values?)
+**Produces:** (JSON, if decide on default values)
 
 --
 
@@ -162,6 +193,14 @@ Edits the name and description of the specific _Scenario_.
 
 **Produces:** JSON
 
+`{ 
+  scenarios : [   
+    {   
+      {id: 2, name: "Scenario B", description: "Scenario B description"}
+    }   
+  ]   
+}`
+
 ## UPDATE
 
 `/{usrnm}/prj/{prj-id}/scn/{scn-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id} | update`
@@ -171,6 +210,14 @@ Updates the properties of the _Scenario_ after editing.
 **Consumes:** Route, JSON
 
 **Produces:** Update status
+
+`{ 
+  scenarios : [   
+    {   
+      {id: 2, name: "Scenario II", description: "A new scenario B description"}
+    }   
+  ]   
+}`
 
 ## DELETE
 
@@ -192,7 +239,30 @@ Creates a new scenario. Alternatively, one can create a copy of a _Scenario_ in 
 
 **Consumes:** Route, JSON
 
-**Produces:** Create status
+If from new scenario:
+`{ 
+  scenarios : [   
+    {   
+      {name: "Scenario C", description: "C's description"}
+    }   
+  ]   
+}`
+
+If a new _Scenario_ is created via copy then nothing needs to be passed in JSON. The _Scenario_ id to be copied will be passed as a parameter and the application server will copy the all the entities of the _Scenario_ internally to produce a new _Scenario_ with a new id.
+
+**Produces:** JSON, Create status (if failed)
+
+`{ 
+  scenarios : [   
+    {   
+      {id: 1, name: "Scenario A"},   
+      {id: 2, name: "Scenario B"},   
+      {id: 3, name: "Scenario C"}
+    }   
+  ]   
+}`  
+
+***
 
 # Installations
 
