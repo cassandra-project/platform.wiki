@@ -8,6 +8,6 @@ If unfamiliar with the Markdown markup language used in this wiki, a short intro
 
 If you are a CASSANDRA platform developer read the [[Developers]].
 
-[[RESTful protocol]]
+[[RESTful protocol]] and [[JSON schemas]]
 
 [[MongoDB]]
