@@ -1,0 +1,1 @@
+The JSON schemas used to validate any messages from and to the CASSANDRA restful API.
