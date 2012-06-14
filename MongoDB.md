@@ -1,3 +1,4 @@
+Everything needed for a CASSANDRA developer to get started with MongoDB.
 
 # Installation
 
