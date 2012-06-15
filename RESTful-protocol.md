@@ -256,32 +256,6 @@ Retrieves the installations in the scenario (names, ids).
       ]   
     }
 
---
-
-    /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | show
-
-Fetches the properties of the installation and other included entities (names, ids) such as _Appliances_ that are included in the installation.
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-     { 
-       id: 1,
-       name: "Inst A",
-       description: "A",
-       subInstallations: [
-         {id: 3, name: "Inst C", description: "C"},
-         {id: 4, name: "Inst D", description: "D"},
-         {id: 5, name: "Inst E", description: "E"}
-       ]
-       appliances: [
-         {id: 1, name: "Fridge"},
-         {id: 2, name: "Oven"},
-         {id: 3, name: "TV"}
-       ]  
-     } 
-
 -- 
 
     /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/new | new
@@ -317,6 +291,32 @@ Fetches the properties of the _Installation_ for editing.
         {id: 3, name: "TV"}
       ]  
     } 
+
+--
+
+    /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | show
+
+Fetches the properties of the installation and other included entities (names, ids) such as _Appliances_ that are included in the installation.
+
+**Consumes:** Route
+
+**Produces:** JSON
+
+     { 
+       id: 1,
+       name: "Inst A",
+       description: "A",
+       subInstallations: [
+         {id: 3, name: "Inst C", description: "C"},
+         {id: 4, name: "Inst D", description: "D"},
+         {id: 5, name: "Inst E", description: "E"}
+       ]
+       appliances: [
+         {id: 1, name: "Fridge"},
+         {id: 2, name: "Oven"},
+         {id: 3, name: "TV"}
+       ]  
+     } 
 
 ## CREATE
 
