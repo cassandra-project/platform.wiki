@@ -28,6 +28,21 @@ Fetches the working projects of the user with {usrnm}.
        {id: 2, name: "ProjectB"}   
       ]   
     }
+--
+
+    /{usrnm}/prj/{prj-id} | GET /{usrnm}/prj/{prj-id} | show
+
+Show the properties of a _Project_.
+
+**Consumes:** Route
+
+**Produces:** JSON
+
+    { 
+      id: 1, 
+      name: "ProjectA", 
+      description: "Testing incentives"
+    }
 
 --
 
@@ -55,21 +70,6 @@ Edits the name and description of the specific _Project_.
       description: "Testing incentives"
     }
 
---
-
-    /{usrnm}/prj/{prj-id} | GET /{usrnm}/prj/{prj-id} | show
-
-Show the properties of a _Project_.
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-    { 
-      id: 1, 
-      name: "ProjectA", 
-      description: "Testing incentives"
-    }
 
 ## UPDATE
 
@@ -142,6 +142,21 @@ Fetches the ids and names of all the _Scenarios_ in the _Project_.
     } 
 
 --
+   /{username}/prj/{prj-id}/scn/{scn-id} | GET /{username}/prj/{prj-id}/scn/{scn-id} | show
+
+Fetches all the the names, types and ids of the entities included in the given scenario. The data returned are grouped accordingly by the client in a tree structure.
+
+**Consumes:** Route
+
+**Produces:** JSON
+
+    { 
+      id: 1
+      name: "Scenario A", 
+      description: "Scenario A description"
+    }
+
+--
 
     /{usrnm}/prj/{prj-id}/scn/new | GET /{usrnm}/prj/{prj-id}/scn/new | new
 
@@ -166,20 +181,7 @@ Edits the name and description of the specific _Scenario_.
       name: "Scenario B", 
       description: "Scenario B description"
     }
---
-   /{username}/prj/{prj-id}/scn/{scn-id} | GET /{username}/prj/{prj-id}/scn/{scn-id} | show
 
-Fetches all the the names, types and ids of the entities included in the given scenario. The data returned are grouped accordingly by the client in a tree structure.
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-    { 
-      id: 1
-      name: "Scenario A", 
-      description: "Scenario A description"
-    }
 
 ## UPDATE
 
@@ -256,6 +258,33 @@ Retrieves the installations in the scenario (names, ids).
       ]   
     }
 
+--
+
+    /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | show
+
+Fetches the properties of the installation and other included entities (names, ids) such as _Appliances_ that are included in the installation.
+
+**Consumes:** Route
+
+**Produces:** JSON
+
+     { 
+       id: 1,
+       name: "Inst A",
+       description: "A",
+       subInstallations: [
+         {id: 3, name: "Inst C", description: "C"},
+         {id: 4, name: "Inst D", description: "D"},
+         {id: 5, name: "Inst E", description: "E"}
+       ]
+       appliances: [
+         {id: 1, name: "Fridge"},
+         {id: 2, name: "Oven"},
+         {id: 3, name: "TV"}
+       ]  
+     } 
+
+
 -- 
 
     /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/new | new
@@ -292,31 +321,6 @@ Fetches the properties of the _Installation_ for editing.
       ]  
     } 
 
---
-
-    /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | show
-
-Fetches the properties of the installation and other included entities (names, ids) such as _Appliances_ that are included in the installation.
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-     { 
-       id: 1,
-       name: "Inst A",
-       description: "A",
-       subInstallations: [
-         {id: 3, name: "Inst C", description: "C"},
-         {id: 4, name: "Inst D", description: "D"},
-         {id: 5, name: "Inst E", description: "E"}
-       ]
-       appliances: [
-         {id: 1, name: "Fridge"},
-         {id: 2, name: "Oven"},
-         {id: 3, name: "TV"}
-       ]  
-     } 
 
 ## CREATE
 
