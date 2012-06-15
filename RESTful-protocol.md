@@ -52,7 +52,7 @@ Edits the name and description of the specific _Project_.
     { 
       id: 1, 
       name: "ProjectA", 
-      description: "Testing insentives"
+      description: "Testing incentives"
     }
 
 --
@@ -68,7 +68,7 @@ Show the properties of a _Project_.
     { 
       id: 1, 
       name: "ProjectA", 
-      description: "Testing insentives"
+      description: "Testing incentives"
     }
 
 ## UPDATE
@@ -82,7 +82,7 @@ Updates the properties of the _Project_ after editing.
     { 
       id=2, 
       name: "Project II", 
-      description: "Neighborhood demand response programme."
+      description: "Neighborhood demand response program."
     }
 
 **Produces:** Update status
@@ -96,7 +96,7 @@ Creates a new _Project_ for the given _User_, based on the properties filled up.
 **Consumes:** Route, JSON
 
     { 
-      name: "Project C", 
+      name: "ProjectC", 
       description: "One more test!"  
     }
 
@@ -106,7 +106,7 @@ Creates a new _Project_ for the given _User_, based on the properties filled up.
       projects : [   
         {id: 1, name: "ProjectA"},   
         {id: 2, name: "ProjectB"},   
-        {id: 3, name: "Project C"}
+        {id: 3, name: "ProjectC"}
       ]   
     }
 
