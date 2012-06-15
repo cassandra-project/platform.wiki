@@ -143,22 +143,6 @@ Fetches the ids and names of all the _Scenarios_ in the _Project_.
 
 --
 
-    /{username}/prj/{prj-id}/scn/{scn-id} | GET /{username}/prj/{prj-id}/scn/{scn-id} | show
-
-Fetches all the the names, types and ids of the entities included in the given scenario. The data returned are grouped accordingly by the client in a tree structure.
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-    { 
-      id: 1
-      name: "Scenario A", 
-      description: "Scenario A description"
-    }
-
---
-
     /{usrnm}/prj/{prj-id}/scn/new | GET /{usrnm}/prj/{prj-id}/scn/new | new
 
 Prepares for editing a new _Scenario_. Can be though as of loading an empty _Scenario_ (empty form with name and description). 
@@ -181,6 +165,20 @@ Edits the name and description of the specific _Scenario_.
       id: 2, 
       name: "Scenario B", 
       description: "Scenario B description"
+    }
+--
+   /{username}/prj/{prj-id}/scn/{scn-id} | GET /{username}/prj/{prj-id}/scn/{scn-id} | show
+
+Fetches all the the names, types and ids of the entities included in the given scenario. The data returned are grouped accordingly by the client in a tree structure.
+
+**Consumes:** Route
+
+**Produces:** JSON
+
+    { 
+      id: 1
+      name: "Scenario A", 
+      description: "Scenario A description"
     }
 
 ## UPDATE
