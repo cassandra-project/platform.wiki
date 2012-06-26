@@ -10,8 +10,37 @@ The development tools used in this guide are:
 
 The operating system is assumed to be Ubuntu Linux.
 
+# MongoDB
+Step one is to install MongoDB in Ubuntu:
+
+     sudo apt-get install mongodb
+
+Again starting and stopping the service:
+
+    sudo service mongodb start
+    sudo service mongodb stop
+
+One can play with the interactive shell of MongoDB using the command:
+
+    mongo
+
+# Eclipse
+We assume Eclipse is installed in the system. Two plugins will be needed if the classic Eclipse has been installed: a) the Web Tools for bringing Java2EE behavior into the IDE and b) the Egit plugin for bringing Git capabilities into Eclipse. 
+
+##Install Egit
+Read the guidelines
+
+**Important notice:** We will use Egit plugin for the initial import. This is because Egit does not support the `--no-ff` option when merging. Thus git commands via terminal are preferred. Alternatively one can use pull requests for merging the changes. For more information about the git daily grind read [[Developers Guidelines]]. 
+
+##Install the Web Tools
+In Eclipse go to:
+> Help > Install Software ... > In the "Work with:" list select Indigo > Check "Web, XML, Java EE and ..." > Next
+
 # Tomcat
-The first step is to install tomcat. In Ubuntu:
+The next and final configuration step is to configure Tomcat with Eclipse. Because in the Ubuntu installation the binaries and the configuration files are not in the same place, it is more convenient to download the Tomcat Server and unzip it in a directory. 
+
+## Tomcat in Ubuntu
+This installation could be used for production purposes. The first step is to install tomcat. In Ubuntu:
 
      sudo apt-get install tomcat7
 
@@ -29,40 +58,16 @@ Tomcat7 directories are also found in:
      /etc/tomcat7/
      /var/lib/tomcat7
 
-After starting Tomcat, go to [[http://localost:8080]] in your browser to get information about your current installation paths. Since we will use Tomcat via Eclipse, the only path we need to know is the binaries path. The other paths will be needed for production purposes only, or for developers that do not want to develop via Eclipse. For more information one can read the [[Tomcat & Eclipse official FAQ | http://wiki.eclipse.org/WTP_Tomcat_FAQ]].
+After starting Tomcat, go to [[http://localhost:8080]] in your browser to get information about your current installation paths. For more information one can read the [[Tomcat & Eclipse official FAQ | http://wiki.eclipse.org/WTP_Tomcat_FAQ]].
 
-# MongoDB
-Step one is to install MongoDB in Ubuntu:
+# Flow chart
 
-     sudo apt-get install mongodb
+1. Check out the project using Egit
+> File > Import ... > Projects from Git > Clone ... > Copy and paste in the URI textbox the https github URI > add User and Password > Next > Select the develop branch > Select the output directory > Finish > Select the repository > Next > Import existing projects
 
-Again starting and stopping the service:
+2. 
+> Right Click on the project > Run as ... > Run on Server > Select the Tomcat v7.0 Server > Add the Tomcat installation directory > Add the cassandra resource to the Configured resources > Finish
 
-    sudo service mongodb start
-    sudo service mongodb stop
-
-One can play with the interactive shell of MongoDB using the command:
-
-    mongo
-
-# Eclipse
-##Install the Web Tools
-
-##Install Egit
-Egit does not support --no-ff so use it to put the source into Eclipse but then use the console according to the daily grind found in [[Developers Guidelines]] or make pull-requests.
-
-## Configure Tomcat
-According to the official FAQ check out this question to see how tomcat is used with eclipse.
-
-# GitHub and Eclipse
-
-Check out the project with Egit
-Check out the project console and import?!
-
-Run on Server
-
-# Testing
-
-Use the test scripts to know that everything is OK.
-
-
+3. Test
+> Go to http://localhost:8080/cassandra/rest/project 
+and you should observe a json document
