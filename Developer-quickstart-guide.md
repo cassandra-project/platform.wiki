@@ -34,7 +34,7 @@ Read the guidelines
 
 ##Install the Web Tools
 In Eclipse go to:
-> Help > Install Software ... > In the "Work with:" list select Indigo > Check "Web, XML, Java EE and ..." > Next
+> Help > Install Software ... > In the "Work with:" list select Indigo (you may need to add http://download.eclipse.org/releases/indigo/ ) > Check "Web, XML, Java EE and ..." > Next
 
 # Tomcat
 The next and final configuration step is to configure Tomcat with Eclipse. Because in the Ubuntu installation the binaries and the configuration files are not in the same place, it is more convenient to download the Tomcat Server and unzip it in a directory. 
