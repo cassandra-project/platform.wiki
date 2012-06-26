@@ -62,12 +62,16 @@ After starting Tomcat, go to [[http://localhost:8080]] in your browser to get in
 
 # Flow chart
 
-1. Check out the project using Egit
+1. Check out the project using Egit:
 > File > Import ... > Projects from Git > Clone ... > Copy and paste in the URI textbox the https github URI > add User and Password > Next > Select the develop branch > Select the output directory > Finish > Select the repository > Next > Import existing projects
 
-2. 
+2. Setup the server / Run the application
 > Right Click on the project > Run as ... > Run on Server > Select the Tomcat v7.0 Server > Add the Tomcat installation directory > Add the cassandra resource to the Configured resources > Finish
 
 3. Test
 > Go to http://localhost:8080/cassandra/rest/project 
 and you should observe a json document
+
+# Structure
+All web content should be placed under the _WebContent_ folder and all Java classes under the _src_ folder.
+The _tests_ folder will contain scripts for testing the RESTful API.
