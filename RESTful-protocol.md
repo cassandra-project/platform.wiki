@@ -6,7 +6,7 @@ The conventions for writing the protocol will be:
 
 # Users
 
-Users should be able to login (MD5 hash and https as minimum security requirements) and after successfully entering their credentials, they should be redirected to `/{usrnm}/prj`, where a list of their projects should be displayed.
+Users should be able to login (MD5 hash and https as minimum security requirements) and after successfully entering their credentials, they should be redirected to `/api/prj`, where a list of their projects should be displayed.
 
 ***
 
@@ -14,84 +14,101 @@ Users should be able to login (MD5 hash and https as minimum security requiremen
 
 ## READ
 
-    /{usrnm}/prj | GET /{usrnm}/prj | index
+    /api/prj | GET /api/prj | index
 
-Fetches the working projects of the user with {usrnm}.
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-    { 
-      projects : [   
-       {id: 1, name: "ProjectA"},   
-       {id: 2, name: "ProjectB"}   
-      ]   
-    }
---
-
-    /{usrnm}/prj/{prj-id} | GET /{usrnm}/prj/{prj-id} | show
-
-Show the properties of a _Project_.
+Fetches the working projects of the authenticated user.
 
 **Consumes:** Route
 
 **Produces:** JSON
 
     { 
-      id: 1, 
-      name: "ProjectA", 
-      description: "Testing incentives"
+      success: true,
+      message: "get projects",
+      data: [
+        size: 2,
+        records: [
+          {
+            id: xxxxxxxxxx,
+            name: "ProjectA",
+            description: "Description of project A"
+          },{
+            id: yyyyyyyyyy,
+            name: "ProjectB",
+            description: "Description of project B"           
+          }
+        ]
+      ]
     }
-
 --
 
-    /{usrnm}/prj/new | GET /{usrnm}/prj/new | new
+    /api/prj/{prj-id} | GET /api/prj/{prj-id} | show
 
-Prepares for editing a new _Project_. Can be though as of loading an empty _Project_ (empty form with name and description). 
-
-**Consumes:** Route
-
-**Produces:** (JSON, if decide on default values)
-
---
-
-    /{usrnm}/prj/{prj-id}/edit | GET /{usrnm}/prj/{prj-id}/edit | edit
-
-Edits the name and description of the specific _Project_.
+Fetch the properties of a specific _Project_.
 
 **Consumes:** Route
 
 **Produces:** JSON
 
     { 
-      id: 1, 
-      name: "ProjectA", 
-      description: "Testing incentives"
+      success: true,
+      message: "get project",
+      data: [
+        size: 1,
+        records: [
+          {
+            id: xxxxxxxxxx,
+            name: "ProjectA",
+            description: "Description of project A"
+          }
+        ]
+      ]
     }
 
+if not found:
 
-## UPDATE
+    { 
+      success: false,
+      message: "Project not found",
+      data: [ ]
+    }
 
-    /{usrnm}/prj/{prj-id} | PUT /{usrnm}/prj/{prj-id} | update
+--
 
-Updates the properties of the _Project_ after editing.
+    /{usrnm}/prj/{prj-id}/ | POST /{usrnm}/prj/{prj-id} | update
+
+Updates the properties of a project under the project id in the route.
 
 **Consumes:** Route, JSON
 
     { 
-      id=2, 
-      name: "Project II", 
-      description: "Neighborhood demand response program."
+      id: 1, 
+      name: "Project New", 
+      description: "Description"
     }
 
-**Produces:** Update status
+**Produces:** JSON
+
+    { 
+      success: true,
+      message: "Project updated succesfully!",
+      data: [
+        size: 1,
+        records: [
+          {
+            id: 1,
+            name: "Project New",
+            description: "Description"
+          }
+        ]
+      ]
+    }
 
 ## CREATE
 
-    /{usrnm}/prj | POST /{usrnm}/prj | create
+    /api/prj | POST /api/prj | create
 
-Creates a new _Project_ for the given _User_, based on the properties filled up. 
+Creates a new project based on the properties filled up in the form and sent in JSON format
 
 **Consumes:** Route, JSON
 
@@ -103,22 +120,34 @@ Creates a new _Project_ for the given _User_, based on the properties filled up.
 **Produces:** JSON, Create status (if failed)
 
     { 
-      projects : [   
-        {id: 1, name: "ProjectA"},   
-        {id: 2, name: "ProjectB"},   
-        {id: 3, name: "ProjectC"}
-      ]   
+      success: true,
+      message: "Project ceeated succesfully!",
+      data: [
+        size: 1,
+        records: [
+          {
+            id: 3,
+            name: "ProjectC",
+            description: "One more test!"
+          }
+        ]
+      ]
     }
 
 ## DELETE
 
-    /{usrnm}/prj | DELETE /{usrnm}/prj/{prj-id} | delete
+    /api/prj/{prj-id} | DELETE /api/prj/{prj-id} | delete
 
-Deletes the specific _Project_ and returns to the list of _Projects_.
+Deletes the specific project.
 
 **Consumes:** Route
 
-**Produces:** Delete status
+**Produces:** Delete status in JSON
+
+    {
+      success: true,
+      message: "Project with id 1 deleted"
+    }
 
 ***
 
