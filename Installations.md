@@ -10,7 +10,7 @@ Retrieves the installations in the scenario (names, ids).
 
 **Produces:** JSON
 
- { 
+    { 
       success: true,
       message: "Retrieve installations",
       data: [
