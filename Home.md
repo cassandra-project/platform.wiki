@@ -6,7 +6,7 @@ If unfamiliar with the Markdown markup language used in this wiki, a short intro
 
 #Wiki Map
 
-If you are a CASSANDRA platform developer read the [[Developers Guidelines]] and then follow the [[Developers Quickstart Guide]] start working.
+If you are a CASSANDRA platform developer read the [[Developers guidelines]] and then follow the [[Developers quickstart guide]] start working.
 
 [[RESTful protocol]]
 
