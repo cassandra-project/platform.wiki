@@ -1,8 +1,10 @@
-## READ Projects
+RESTful protocol for projects.
 
-    /api/prj | GET /api/prj | index
+# READ Projects
 
-Fetches the working projects of the authenticated user.
+    GET /api/prj | index
+
+Fetches the projects of the authenticated user. During the first prototype authentication may not be as important.
 
 **Consumes:** Route
 
@@ -10,16 +12,16 @@ Fetches the working projects of the authenticated user.
 
     { 
       success: true,
-      message: "get projects",
+      message: "Projects retrieved successfully",
       data: [
         size: 2,
         records: [
           {
-            id: xxxxxxxxxx,
+            id: 1,
             name: "ProjectA",
             description: "Description of project A"
           },{
-            id: yyyyyyyyyy,
+            id: 2,
             name: "ProjectB",
             description: "Description of project B"           
           }
@@ -27,11 +29,11 @@ Fetches the working projects of the authenticated user.
       ]
     }
 
-## READ Project
+# READ Project
 
-    /api/prj/{prj-id} | GET /api/prj/{prj-id} | show
+    GET /api/prj/{prj_id} | show
 
-Fetch the properties of a specific _Project_.
+Fetch the properties of a specific project.
 
 **Consumes:** Route
 
@@ -39,12 +41,12 @@ Fetch the properties of a specific _Project_.
 
     { 
       success: true,
-      message: "get project",
+      message: "Project retrieved successfully!",
       data: [
         size: 1,
         records: [
           {
-            id: xxxxxxxxxx,
+            id: 1,
             name: "ProjectA",
             description: "Description of project A"
           }
@@ -60,10 +62,9 @@ if not found:
       data: [ ]
     }
 
+# UPDATE Project
 
-## UPDATE Project
-
-    /{usrnm}/prj/{prj-id} | POST /{usrnm}/prj/{prj-id} | update
+    PUT /{usrnm}/prj/{prj_id} | update
 
 Updates the properties of a project under the project id in the route.
 
@@ -79,7 +80,7 @@ Updates the properties of a project under the project id in the route.
 
     { 
       success: true,
-      message: "Project updated succesfully!",
+      message: "Project updated successfully!",
       data: [
         size: 1,
         records: [
@@ -92,9 +93,9 @@ Updates the properties of a project under the project id in the route.
       ]
     }
 
-## CREATE Project
+# CREATE Project
 
-    /api/prj | POST /api/prj | create
+    POST /api/prj | create
 
 Creates a new project based on the properties filled up in the form and sent in JSON format
 
@@ -122,9 +123,9 @@ Creates a new project based on the properties filled up in the form and sent in 
       ]
     }
 
-## DELETE Project
+# DELETE Project
 
-    /api/prj/{prj-id} | DELETE /api/prj/{prj-id} | delete
+    DELETE /api/prj/{prj_id} | delete
 
 Deletes the specific project.
 
