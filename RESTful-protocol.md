@@ -12,7 +12,7 @@ Users should be able to login (MD5 hash and https as minimum security requiremen
 
 # Projects
 
-## READ
+## READ Projects
 
     /api/prj | GET /api/prj | index
 
@@ -40,7 +40,8 @@ Fetches the working projects of the authenticated user.
         ]
       ]
     }
---
+
+## READ Project
 
     /api/prj/{prj-id} | GET /api/prj/{prj-id} | show
 
@@ -73,7 +74,8 @@ if not found:
       data: [ ]
     }
 
---
+
+## UPDATE Project
 
     /{usrnm}/prj/{prj-id}/ | POST /{usrnm}/prj/{prj-id} | update
 
@@ -104,7 +106,7 @@ Updates the properties of a project under the project id in the route.
       ]
     }
 
-## CREATE
+## CREATE Project
 
     /api/prj | POST /api/prj | create
 
@@ -134,7 +136,7 @@ Creates a new project based on the properties filled up in the form and sent in 
       ]
     }
 
-## DELETE
+## DELETE Project
 
     /api/prj/{prj-id} | DELETE /api/prj/{prj-id} | delete
 
