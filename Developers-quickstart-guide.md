@@ -1,4 +1,4 @@
-The [[Developer quickstart guide]] contains the initial steps to get up to speed with the development environment used in the CASSANDRA project.
+The [[Developers quickstart guide]] contains the initial steps to get up to speed with the development environment used in the CASSANDRA project.
 
 # Development Tools
 
