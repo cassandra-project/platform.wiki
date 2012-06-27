@@ -94,3 +94,57 @@ Deletes the existing _Appliance_. The _Appliance_ is deleted from all the _Insta
 
 ***
 
+# ConsumptionModel
+
+There is no id in the RESTful routes for the _ConsumptionModel_ since there is a 1 to 1 relationship between the _ConsumptionModel_ and the _Appliance_. The JSON data include just a vector of number defining the consumption model.
+
+## READ
+
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | show
+
+Fetches the properties of the _ConsumptionModel_ for visualization purposes.
+
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/new | new
+
+Prepares for editing a new _ConsumptionModel_. Can be though as of loading an empty _ConsumptionModel_ (empty form).
+
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod/edit | edit
+
+Fetches the properties of the _ConsumptionModel_ for editing.
+
+All read ops:
+
+**Consumes:** Route
+
+**Produces:** JSON
+
+## CREATE
+
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | create
+
+Creates a new consumption model for the given _Appliance_, based on the properties filled up by the user when creating a new _ConsumptionModel_.
+
+**Consumes:** Route, JSON
+
+**Produces:** Create status
+
+## UPDATE
+
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | update
+
+Updates the properties of the _ConsumptionModel_ after editing.
+
+**Consumes:** Route, JSON
+
+**Produces:** Update status
+
+## DELETE
+
+    /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/app/{app-id}/cnsmod | delete
+
+Deletes the existing _ConsumptionModel_.
+
+**Consumes:** Route
+
+**Produces:** Delete status
+
