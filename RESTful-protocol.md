@@ -24,6 +24,14 @@ To better present the protocol we have separated it by the entities involved as 
 
 # TODO
 
+## Demographics
+
+Under development.
+
+## Consumer Social Networks
+
+Under development.
+
 ## Users
 
 Users should be able to login (MD5 hash and https as minimum security requirements) and after successfully entering their credentials, they should be redirected to `/api/prj`, where a list of their projects should be displayed.
@@ -89,11 +97,3 @@ Displays the _Appliances_ of the _Installation_ with that {inst-id}.
     GET /libs/{lib-id}/inst/{inst-id}/app/{app-id} | show
 
 Displays the properties of the {app-id} _Appliance_ of the _Installation_ with that {inst-id}.
-
-## Demographics
-
-Under development.
-
-## Consumer Social Networks
-
-Under development.
