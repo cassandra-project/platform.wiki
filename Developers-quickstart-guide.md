@@ -24,6 +24,8 @@ One can play with the interactive shell of MongoDB using the command:
 
     mongo
 
+Insert JSON documents via the Java driver: http://www.mkyong.com/mongodb/java-mongodb-convert-json-data-to-dbobject/
+
 # Eclipse
 We assume Eclipse is installed in the system. Two plugins will be needed if the classic Eclipse has been installed: a) the Web Tools for bringing Java2EE behavior into the IDE and b) the Egit plugin for bringing Git capabilities into Eclipse. 
 
