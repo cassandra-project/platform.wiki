@@ -9,5 +9,3 @@ If unfamiliar with the Markdown markup language used in this wiki, a short intro
 If you are a CASSANDRA platform developer read the [[Developers guidelines]] and then follow the [[Developers quickstart guide]] start working.
 
 [[RESTful protocol]]
-
-[[MongoDB]]
