@@ -2,50 +2,59 @@ This page specifies the RESTful protocol between the client and server applicati
 
 The conventions for writing the protocol will be:
 
-`[uri returned] | [RESTful route] | [action]`
+    [RESTful route] | [action]
 
-# Users
+[[Projects]]
+[[Scenarios]]
+[[Installations]]
+[[Activities]]
+[[Activity Models]]
+[[Appliances]]
+[[Simulation Parameters]]
 
-Users should be able to login (MD5 hash and https as minimum security requirements) and after successfully entering their credentials, they should be redirected to `/api/prj`, where a list of their projects should be displayed.
+# Scenarios
 
-***
+## READ Scenarios
 
-# Projects
+    /api/scn?prj-id={prj-id} | GET /api/scn?prj-id={prj-id} | index
 
-## READ Projects
+Fetches the ids and names of all the _Scenarios_ in the _Project_ defined using the query parameter prj.
 
-    /api/prj | GET /api/prj | index
-
-Fetches the working projects of the authenticated user.
-
-**Consumes:** Route
+**Consumes:** Route, Parameter
 
 **Produces:** JSON
-
     { 
       success: true,
-      message: "get projects",
+      message: "Get scenarios",
       data: [
         size: 2,
         records: [
           {
-            id: xxxxxxxxxx,
-            name: "ProjectA",
-            description: "Description of project A"
+            id: 1,
+            name: "Scenario A",
+            description: "Baseline scenario",
+            project_id: 1,
+            installations: [ ... ],
+            appliances: [ ... ],
+            sim_params: [ ... ]
           },{
-            id: yyyyyyyyyy,
-            name: "ProjectB",
-            description: "Description of project B"           
+            id: 2,
+            name: "Scenario B",
+            description: "Dynamic Pricing",
+            project_id: 1,
+            installations: [ ... ],
+            appliances: [ ... ],
+            sim_params: [ ... ]
           }
         ]
       ]
     }
 
-## READ Project
+## READ Scenario
 
-    /api/prj/{prj-id} | GET /api/prj/{prj-id} | show
+    /api/scn/{scn-id} | GET /api/scn/{scn-id} | show
 
-Fetch the properties of a specific _Project_.
+Fetches all the the names, types and ids of the entities included in the given scenario. The data returned are grouped accordingly by the client in a tree structure.
 
 **Consumes:** Route
 
@@ -53,41 +62,134 @@ Fetch the properties of a specific _Project_.
 
     { 
       success: true,
-      message: "get project",
+      message: "Get scenario",
       data: [
         size: 1,
         records: [
           {
-            id: xxxxxxxxxx,
-            name: "ProjectA",
-            description: "Description of project A"
+            id: 1,
+            name: "Scenario A",
+            description: "Baseline scenario",
+            project_id: 1,
+            installations: [ ... ],
+            appliances: [ ... ],
+            sim_params: [ ... ]
           }
         ]
       ]
     }
 
-if not found:
+## UPDATE Scenario
 
-    { 
-      success: false,
-      message: "Project not found",
-      data: [ ]
-    }
+    /api/scn/{scn-id} | POST /api/scn/{scn-id} | update
 
-
-## UPDATE Project
-
-    /{usrnm}/prj/{prj-id}/ | POST /{usrnm}/prj/{prj-id} | update
-
-Updates the properties of a project under the project id in the route.
+Updates the properties of the _Scenario_ after editing.
 
 **Consumes:** Route, JSON
 
+**Produces:** JSON
+
+## DELETE
+
+    /api/scn/{scn-id} | DELETE /api/scn/{scn-id} | delete
+
+Deletes the _Scenario_ with the given id.
+
+**Consumes:** Route
+
+**Produces:** JSON with delete status
+
+## CREATE
+
+    /api/scn | POST /api/scn | create
+
+Creates a new scenario. Alternatively, one can create a copy of a _Scenario_ in the same project by passing the {scn-id} as parameters i.e.:
+
+    POST /{usrnm}/prj/{prj-id}/scn?scn-id=2
+
+**Consumes:** Route, JSON
+
+If from new scenario:
     { 
-      id: 1, 
-      name: "Project New", 
-      description: "Description"
+      name: "Scenario C", 
+      description: "C's description",
+      project-id = 1
+    } 
+
+If a new _Scenario_ is created via copy then nothing needs to be passed in JSON. The _Scenario_ id to be copied will be passed as a parameter and the application server will copy the all the entities of the _Scenario_ internally to produce a new _Scenario_ with a new id.
+
+**Produces:** JSON
+
+    { 
+      success: true,
+      message: "Scenario created",
+      data: [
+        size: 3,
+        records: [
+          {
+            id: 1,
+            name: "Scenario A",
+            description: "Baseline scenario",
+            project_id: 1
+          },{
+            id: 2,
+            name: "Scenario B",
+            description: "Dynamic Pricing",
+            project_id: 1
+          },{
+            id: 3,
+            name: "Scenario C", 
+            description: "C's description",
+            project-id = 1
+          }
+        ]
+      ]
     }
+
+***
+
+# Installations
+
+## READ Installations
+
+    GET /api/inst?scn_id={scn_id} |  index
+
+Retrieves the installations in the scenario (names, ids).
+
+**Consumes:** Route, Parameter
+
+**Produces:** JSON
+
+ { 
+      success: true,
+      message: "Retrieve installations",
+      data: [
+        size: 2,
+        records: [
+          {
+            id: 1,
+            name: "Installation A",
+            scenario_id: 1,
+            appliances: [ ... ],
+            sub_insts: [ ... ]
+          },{
+            id: 2,
+            name: "Installation B",
+            scenario_id: 1,
+            appliances: [ ... ],
+            sub_insts: [ ... ]
+          }
+        ]
+      ]
+    }
+
+## READ Installation
+
+    GET /api/inst/{inst-id} | show
+
+Fetches the properties of the installation and other included entities (names, ids) such as _Appliances_ that are included in the installation.
+
+**Consumes:** Route
 
 **Produces:** JSON
 
@@ -99,264 +201,18 @@ Updates the properties of a project under the project id in the route.
         records: [
           {
             id: 1,
-            name: "Project New",
-            description: "Description"
+            name: "Installation A",
+            scenario_id: 1,
+            appliances: [ ... ],
+            sub_insts: [ ... ]
           }
         ]
       ]
     }
 
-## CREATE Project
+## CREATE Installation
 
-    /api/prj | POST /api/prj | create
-
-Creates a new project based on the properties filled up in the form and sent in JSON format
-
-**Consumes:** Route, JSON
-
-    { 
-      name: "ProjectC", 
-      description: "One more test!"  
-    }
-
-**Produces:** JSON, Create status (if failed)
-
-    { 
-      success: true,
-      message: "Project ceeated succesfully!",
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 3,
-            name: "ProjectC",
-            description: "One more test!"
-          }
-        ]
-      ]
-    }
-
-## DELETE Project
-
-    /api/prj/{prj-id} | DELETE /api/prj/{prj-id} | delete
-
-Deletes the specific project.
-
-**Consumes:** Route
-
-**Produces:** Delete status in JSON
-
-    {
-      success: true,
-      message: "Project with id 1 deleted"
-    }
-
-***
-
-# Scenarios
-
-## READ
-
-    /{username}/prj/{prj-id}/scn | GET /{username}/prj/{prj-id}/scn | index
-
-Fetches the ids and names of all the _Scenarios_ in the _Project_.
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-    { 
-      scenarios : [   
-        {id: 1, name: "Scenario A"},   
-        {id: 2, name: "Scenario B"}   
-      ]   
-    } 
-
---
-
-    /{username}/prj/{prj-id}/scn/{scn-id} | GET /{username}/prj/{prj-id}/scn/{scn-id} | show
-
-Fetches all the the names, types and ids of the entities included in the given scenario. The data returned are grouped accordingly by the client in a tree structure.
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-    { 
-      id: 1
-      name: "Scenario A", 
-      description: "Scenario A description"
-    }
-
---
-
-    /{usrnm}/prj/{prj-id}/scn/new | GET /{usrnm}/prj/{prj-id}/scn/new | new
-
-Prepares for editing a new _Scenario_. Can be though as of loading an empty _Scenario_ (empty form with name and description). 
-
-**Consumes:** Route
-
-**Produces:** (JSON, if decide on default values)
-
---
-
-    /{usrnm}/prj/{prj-id}/scn/{scn-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/edit | edit
-
-Edits the name and description of the specific _Scenario_.
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-    { 
-      id: 2, 
-      name: "Scenario B", 
-      description: "Scenario B description"
-    }
-
-
-## UPDATE
-
-    /{usrnm}/prj/{prj-id}/scn/{scn-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id} | update
-
-Updates the properties of the _Scenario_ after editing.
-
-**Consumes:** Route, JSON
-
-**Produces:** Update status
-
-    { 
-      id: 2, 
-      name: "Scenario II", 
-      description: "A new scenario B description"
-    }
-
-## DELETE
-
-    /{username}/prj/{prj-id}/scn/{scn-id} | DELETE /{username}/prj/{prj-id}/scn/{scn-id} | delete
-
-Deletes the _Scenario_ with the given id.
-
-**Consumes:** Route
-
-**Produces:** Delete status
-
-## CREATE
-
-    /{usrnm}/prj/{prj-id}/scn | POST /{usrnm}/prj/{prj-id}/scn | create
-
-Creates a new scenario. Alternatively, one can create a copy of a _Scenario_ in the same project by passing the {scn-id} as parameters i.e.:
-
-    POST /{usrnm}/prj/{prj-id}/scn?scn-id=2
-
-**Consumes:** Route, JSON
-
-If from new scenario:
-    { 
-      name: "Scenario C", 
-      description: "C's description"
-    } 
-
-If a new _Scenario_ is created via copy then nothing needs to be passed in JSON. The _Scenario_ id to be copied will be passed as a parameter and the application server will copy the all the entities of the _Scenario_ internally to produce a new _Scenario_ with a new id.
-
-**Produces:** JSON, Create status (if failed)
-
-    { 
-      scenarios : [     
-        {id: 1, name: "Scenario A"},   
-        {id: 2, name: "Scenario B"},   
-        {id: 3, name: "Scenario C"}  
-      ]   
-    }  
-
-***
-
-# Installations
-
-## READ
-
-    /{username}/prj/{prj-id}/scn/{scn-id}/inst | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst | index
-
-Retrieves the installations in the scenario (names, ids).
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-    { 
-      installations : [   
-        {id: 1, name: "Inst A", description: "A" },   
-        {id: 2, name: "Inst B", description: "B"}
-      ]   
-    }
-
---
-
-    /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | show
-
-Fetches the properties of the installation and other included entities (names, ids) such as _Appliances_ that are included in the installation.
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-     { 
-       id: 1,
-       name: "Inst A",
-       description: "A",
-       subInstallations: [
-         {id: 3, name: "Inst C", description: "C"},
-         {id: 4, name: "Inst D", description: "D"},
-         {id: 5, name: "Inst E", description: "E"}
-       ]
-       appliances: [
-         {id: 1, name: "Fridge"},
-         {id: 2, name: "Oven"},
-         {id: 3, name: "TV"}
-       ]  
-     } 
-
-
--- 
-
-    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/new | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/new | new
-
-Prepares for editing a new _Installation_. Can be though as of loading an empty _Installation_ (empty form).
-
-**Consumes:** Route
-
-**Produces:** (JSON, if decide on default values)
-
---
-
-    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/edit | GET /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/edit | edit
-
-Fetches the properties of the _Installation_ for editing.
-
-**Consumes:** Route
-
-**Produces:** JSON
-
-    { 
-      id: 1,
-      name: "Inst A",
-      description: "A",
-      subInstallations: [
-        {id: 3, name: "Inst C", description: "C"},
-        {id: 4, name: "Inst D", description: "D"},
-        {id: 5, name: "Inst E", description: "E"}
-      ]
-      appliances: [
-        {id: 1, name: "Fridge"},
-        {id: 2, name: "Oven"},
-        {id: 3, name: "TV"}
-      ]  
-    } 
-
-
-## CREATE
-
-    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst | POST /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst | create
+    POST /api/inst | create
 
 Creates a new _Installation_ based on the things added in the form. Alternatively, one can create a new _Installation_ by making a drag-n-drop action from the library and passing the {lib-id} and {inst-id} ids as parameters or by copying an existing _Installation_ i.e.:
 
@@ -371,11 +227,28 @@ Creates a new _Installation_ based on the things added in the form. Alternativel
       description: "Description",
     } 
 
-**Produces:** Create status
+**Produces:** JSON
+
+{ 
+      success: true,
+      message: "Installation created successfully!",
+      data: [
+        size: 1,
+        records: [
+          {
+            id: 3,
+            name: "Installation C",
+            scenario_id: 1,
+            appliances: [ ... ],
+            sub_insts: [ ... ]
+          }
+        ]
+      ]
+    }
 
 ## UPDATE
 
-    /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | PUT /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | update
+    PUT /api/inst/{inst-id} | update
 
 Updates the properties of the _Installation_ after editing.
 
@@ -409,7 +282,7 @@ In addition one can update the installation by dragging and dropping _Appliances
 
 **Note:** In general we should make a decision whether in an update a diff of the changes will be send to the server or the full entity JSON data. Perhaps the former is more efficient.
 
-## DELETE
+## DELETE Installation
 
     /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst | DELETE /{usrnm}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id} | delete
 
@@ -425,9 +298,9 @@ Deletes the existing _Installation_. The _Appliances_ are not deleted if they ar
 
 Activities can be found only under a certain {inst-id}. This is to avoid cluttering the tree with many activities that have the same name but belong to agents in different installations (for example activity cooking or entertainment for 4-5 installations).
 
-## READ
+## READ Activities
 
-    /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | index
+    /api/act/inst_id={inst_id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act | index
 
 Retrieves the _Activities_ presented in the specific _Agent_ type (names, ids).
 
@@ -437,13 +310,23 @@ Retrieves the _Activities_ presented in the specific _Agent_ type (names, ids).
 
     {
       activities : [
-        {id: 1, name="Cooking"},
-        {id: 2, name="Entertainment"},
-        {id: 3, name="Personal Hygiene"},
+        {
+          id: 1, 
+          name: "Cooking",
+          models: [ ... ]
+        },{
+          id: 2, 
+          name="Entertainment",
+          models: [ ... ]
+        },{
+          id: 3, 
+          name="Personal Hygiene",
+          models: [ ... ]
+        }
       ]
     }
 
---
+## READ Activity
 
     /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | GET /{username}/prj/{prj-id}/scn/{scn-id}/inst/{inst-id}/act/{act-id} | show
 
@@ -573,9 +456,7 @@ Fetches the properties of an _ActivityModel_ and other included entities (names 
     {
       id: 1,
       name: "Cooking-Weekday",
-      appliances: [
-        {id=1}, {id=2}, {id=10}, {1d=15}
-      ],
+      appliances: [ ... ],
       dayType: working,
       isShiftable: true,
       startTime: {
@@ -1051,6 +932,10 @@ Displays the _ConsumptionModel_ of the given _Appliance_.
 ***
 
 # TODO
+
+## Users
+
+Users should be able to login (MD5 hash and https as minimum security requirements) and after successfully entering their credentials, they should be redirected to `/api/prj`, where a list of their projects should be displayed.
 
 ## Demographics
 
