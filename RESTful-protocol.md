@@ -22,6 +22,12 @@ To better present the protocol we have separated it by the entities involved as 
 
 [[Runs]]
 
+# TODO
+
+## Users
+
+Users should be able to login (MD5 hash and https as minimum security requirements) and after successfully entering their credentials, they should be redirected to `/api/prj`, where a list of their projects should be displayed.
+
 # Library
 
 We assume for now that the libraries are read-only (R ops). There is no functionality in the protocol (yet) to make CUD operations. Also Demographics and CSNs to be added in the library.
@@ -97,14 +103,6 @@ Displays the properties of the _Appliance_ with that {app-id}.
 `/libs/{lib-id}/app/{app-id}/consmod | GET /libs/{lib-id}/app/{app-id}/consmod | show`
 
 Displays the _ConsumptionModel_ of the given _Appliance_.
-
-***
-
-# TODO
-
-## Users
-
-Users should be able to login (MD5 hash and https as minimum security requirements) and after successfully entering their credentials, they should be redirected to `/api/prj`, where a list of their projects should be displayed.
 
 ## Demographics
 
