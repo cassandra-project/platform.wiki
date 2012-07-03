@@ -31,6 +31,19 @@ Step one is to download MongoDB from from official [MongoDB website](http://www.
 
 Then you must unzip the downloaded MongoDB file to your prefer location, for example : “C:\mongodb“.
 
+You should read the “README” file as well, it contains very useful information.
+
+The third step is the creation of the required data directory since MongoDB won’t create it automatically. So, you need to create a data directory for MongoDB, for example : “C:\mongodbdata“.
+
+Now you are ready to run the MongoDB Server. The “mongod.exe” is the database server, run it and point it to the data directory you created just now, via “--dbpath” argument.
+
+    C:\mongodb\bin>mongod --dbpath "c:\mongodbdata"
+
+If everything has gone by the book you should see the next lines in your cmd.
+
+    [initandlisten] waiting for connections on port 27017
+    [websvr] web admin interface listening on port 28017
+
 # Eclipse
 We assume Eclipse is installed in the system. Two plugins will be needed if the classic Eclipse has been installed: a) the Web Tools for bringing Java2EE behavior into the IDE and b) the Egit plugin for bringing Git capabilities into Eclipse. 
 
