@@ -66,17 +66,17 @@ In order to add MongoDB as a Windows Service you can issue “mongod –install�
 
 This means that you are creating a Windows Service named "MongoDB" which is utilizing the c:\mongodbdata as database folder and for database logs you utilize the logs.txt in the mongodbdata folder.
 
-Service can be started from the command line via
+Service can be started/stopped from the command line via
 
     net start "MongoDB"
+
+or 
+
+    net stop "MongoDB"
 
 In order to remove the MongoDB Service you have created 
 
     C:\mongodb\bin>mongod --remove --serviceName "MongoDB"
-
-
-
-   
 
 # Eclipse
 We assume Eclipse is installed in the system. Two plugins will be needed if the classic Eclipse has been installed: a) the Web Tools for bringing Java2EE behavior into the IDE and b) the Egit plugin for bringing Git capabilities into Eclipse. 
@@ -113,6 +113,22 @@ Tomcat7 directories are also found in:
      /var/lib/tomcat7
 
 After starting Tomcat, go to [[http://localhost:8080]] in your browser to get information about your current installation paths. For more information one can read the [[Tomcat & Eclipse official FAQ | http://wiki.eclipse.org/WTP_Tomcat_FAQ]].
+
+## Tomcat In Windows
+In order to install Tomcat in Windows you have to download the latest version from the [official Tomcat Site](http://tomcat.apache.org/download-70.cgi).
+
+The suggested version is the [32-bit/64-bit Windows Service Installer](http://apache.tsl.gr/tomcat/tomcat-7/v7.0.28/bin/apache-tomcat-7.0.28.exe)
+
+When the downloading ends, you run the executable installer and follow the procedure to the end (Full Installation). 
+
+Tomcat Service can be started/stopped from the command line via
+
+    net start "Tomcat7"
+
+or
+
+    net stop "Tomcat7"
+
 
 # Flow chart
 
