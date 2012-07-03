@@ -37,12 +37,23 @@ The third step is the creation of the required data directory since MongoDB won�
 
 Now you are ready to run the MongoDB Server. The “mongod.exe” is the database server, run it and point it to the data directory you created just now, via “--dbpath” argument.
 
+In order to do this you should open the Command Prompt (cmd.exe) with Administrator's Privileges (Run as Administrator in Right Click Menu)
+
     C:\mongodb\bin>mongod --dbpath "c:\mongodbdata"
 
-If everything has gone by the book you should see the next lines in your cmd.
+If everything has gone by the book you should see the next lines in your Command Prompt.
 
     [initandlisten] waiting for connections on port 27017
     [websvr] web admin interface listening on port 28017
+
+This means that you can either use the command shell (described below) and run mongo
+   
+    C:\mongodb\bin>mongo
+
+or open you can access the mongoDB web interface in
+
+    http://127.0.0.1:28017
+
 
 # Eclipse
 We assume Eclipse is installed in the system. Two plugins will be needed if the classic Eclipse has been installed: a) the Web Tools for bringing Java2EE behavior into the IDE and b) the Egit plugin for bringing Git capabilities into Eclipse. 
