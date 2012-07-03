@@ -59,6 +59,24 @@ or open you can access the mongoDB web interface in
 
 You have successfully connected to the mongo shell.
 
+In order to add MongoDB as a Windows Service you can issue “mongod –install“, for example :
+
+    C:\mongodb\bin>mongod --dbpath "c:\mongodbdata" --logpath "c:\mongodbdata\logs.txt" --install --serviceName "MongoDB"
+    all output going to: c:\mymongodb\logs.txt
+
+This means that you are creating a Windows Service named "MongoDB" which is utilizing the c:\mongodbdata as database folder and for database logs you utilize the logs.txt in the mongodbdata folder.
+
+Service can be started from the command line via
+
+    net start "MongoDB"
+
+In order to remove the MongoDB Service you have created 
+
+    C:\mongodb\bin>mongod --remove --serviceName "MongoDB"
+
+
+
+   
 
 # Eclipse
 We assume Eclipse is installed in the system. Two plugins will be needed if the classic Eclipse has been installed: a) the Web Tools for bringing Java2EE behavior into the IDE and b) the Egit plugin for bringing Git capabilities into Eclipse. 
