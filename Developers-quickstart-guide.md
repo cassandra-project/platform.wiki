@@ -129,6 +129,11 @@ or
 
     net stop "Tomcat7"
 
+To test the tomcat installation, enter the following in your web browser:
+
+    http://localhost:8080/
+
+If the apache tomcat page shows up, the installation was successful. 
 
 # Flow chart
 
