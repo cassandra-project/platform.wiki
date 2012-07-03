@@ -12,7 +12,7 @@ The development tools used in this guide are:
 
 Step one is to install MongoDB in Ubuntu:
 
-     sudo apt-get install mongodb
+    sudo apt-get install mongodb
 
 Again starting and stopping the service:
 
@@ -49,10 +49,15 @@ If everything has gone by the book you should see the next lines in your Command
 This means that you can either use the command shell (described below) and run mongo
    
     C:\mongodb\bin>mongo
+    MongoDB shell version: 1.8.1
+    connecting to: test
+    > //Your commands here
 
 or open you can access the mongoDB web interface in
 
     http://127.0.0.1:28017
+
+You have successfully connected to the mongo shell.
 
 
 # Eclipse
