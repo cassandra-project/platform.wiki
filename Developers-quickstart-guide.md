@@ -8,9 +8,8 @@ The development tools used in this guide are:
 * MongoDB
 * github
 
-The operating system is assumed to be Ubuntu Linux.
+# MongoDB In Ubuntu
 
-# MongoDB
 Step one is to install MongoDB in Ubuntu:
 
      sudo apt-get install mongodb
@@ -25,6 +24,12 @@ One can play with the interactive shell of MongoDB using the command:
     mongo
 
 Insert JSON documents via the Java driver: http://www.mkyong.com/mongodb/java-mongodb-convert-json-data-to-dbobject/
+
+# MongoDB In Windows
+
+Step one is to download MongoDB from from official [MongoDB website](http://www.mongodb.org/downloads). Choose Windows version and click on the download link.
+
+Then you must unzip the downloaded MongoDB file to your prefer location, for example : “C:\mongodb“.
 
 # Eclipse
 We assume Eclipse is installed in the system. Two plugins will be needed if the classic Eclipse has been installed: a) the Web Tools for bringing Java2EE behavior into the IDE and b) the Egit plugin for bringing Git capabilities into Eclipse. 
