@@ -11,30 +11,38 @@ Fetches the properties of an appliance and other included entities i.e. _Consump
 **Produces:** JSON
 
     {
-      success: true,
-      message: "...",
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 1,
-            name: "Fridge",
-            energyClass: "Class A",
-            standByConsumption: 4,
-            isControllable: false,
-            isShiftable: false,
-            consumptionModel : {
-              steps: [...]
-          }
-        ]
-      ]
+      "_id": {
+        "$oid": "4ff5bca7e4b0082c63d08df9"
+      },
+      "name": "Fridge",
+      "description": "I am a Frige",
+      "energy_class": "C",
+      "standy_consumption": 4.43,
+      "controllable": false,
+      "shiftable": true,
+      "inst_id": "4ff5bca7e4b0082c63d08df7"
     }
+  ]
+}
 
 # CREATE Appliance
 
     POST /app | create
 
-**Consumes:** Route, JSON: same as in action show
+**Consumes:** Route, JSON: 
+
+ {
+        name: "ApplianceName",
+        type : "fridge",
+        description: "I am an appliance",
+        energy_class: "A",
+        standy_consumption: 1.23,
+        controllable: true,
+        shiftable: false,
+        inst_id: "4ff42978e4b0c906ef374ce2",
+        consumptionModel : "{5{100.4;4;0.2;3},{20.5;3;1}};{1{40.2;2;0.3},{40.5;3;-1}}"
+        
+}
 
 **Produces:** Create status
 
