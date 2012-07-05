@@ -11,7 +11,7 @@ Fetches the projects of the authenticated user. During the first prototype authe
 **Produces:** JSON
 
 {
-  "success": true,
+ "success": true,
   "message": "Project(s) retrieved successfully",
   "size": 2,
   "data": [
@@ -24,7 +24,7 @@ Fetches the projects of the authenticated user. During the first prototype authe
     },
     {
       "_id": {
-        "$oid": "4ff5bca7e4b0082c63d08df1"
+       "$oid": "4ff5bca7e4b0082c63d08df1"
       },
       "name": "My project",
       "description": "A project"
@@ -45,8 +45,8 @@ Fetch the properties of a specific project.
 {
   "success": true,
   "message": "Project(s) retrieved successfully",
-  "size": 1,
-  "data": [
+  "size": 1, 
+ "data": [
     {
       "_id": {
         "$oid": "4ff5bca7e4b0082c63d08df1"
