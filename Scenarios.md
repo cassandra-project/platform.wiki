@@ -1,5 +1,12 @@
 RESTful protocol for _Scenarios_.
 
+The following Foreign Key apply:
+
+scenarios.project_id : Foreign Key to Projects
+
+
+
+
 # READ Scenarios
 
     GET /api/scn?prj_id={prj_id} | index
