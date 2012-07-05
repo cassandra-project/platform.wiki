@@ -10,20 +10,26 @@ Fetches the properties (simulation parameters) of a _Simulation_.
 
 **Produces:** JSON
 
-    { 
-      success: true,
-      message: "Scenarios retrieved successfully",
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 1,
-            name: "Summer simulation",
-            numberOfDay: 100
-          }
-        ]
-      ]
+ {
+  "success": true,
+  "message": "Simulation Parameters retrieved successfully",
+  "size": 1,
+  "data": [
+    {
+      "_id": {
+        "$oid": "4ff5bca7e4b0082c63d08df3"
+      },
+      "sim_param": {
+        "name": "BBBB simulation",
+        "numberOfDay": 33,
+        "scn_id": "4ff5bca7e4b0082c63d08df3",
+        "cid": {
+          "$oid": "4ff5bca7e4b0082c63d08df5"
+        }
+      }
     }
+  ]
+}
 
 # CREATE SimulationParam
 
@@ -33,28 +39,22 @@ Creates a new _Simulation for the given _Scenario_, based on the properties fill
 
 **Consumes:** Route, JSON
 
-    {
-      name: "Winter simulation",
-      numberOfDays: 120,
-      scenario_id: 1
-    }
+{
+        name: "A simulation",
+        numberOfDay: 44,
+        scn_id : "4ff1a8e2e4b0ed82920aa45b",
+        locationInfo : "Athens",
+        calendar : {
+            dayOfMonth : 20,
+            dayOfWeek : "Monday",
+            month : 3,
+            year : 2012
+        }
+}
 
 **Produces:** Create status
 
-{ 
-      success: true,
-      message: "Success",
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 2,
-            name: "Winter simulation",
-            numberOfDays: 120
-          }
-        ]
-      ]
-    }
+
 
 # UPDATE SimulationParam
 
