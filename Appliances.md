@@ -1,5 +1,11 @@
 RESTful protocol for Appliances
 
+The following Foreign Key apply:
+
+appliances.inst_id : Foreign Key to Installations
+
+
+
 # READ Appliance
 
     GET /api/app/{app_id} | show
