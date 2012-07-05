@@ -10,23 +10,30 @@ Fetches the properties of the _Activity_ and other included entities (names, ids
 
 **Produces:** JSON
 
+{
+  "success": true,
+  "message": "Activities retrieved successfully",
+  "size": 2,
+  "data": [
     {
-      success: true,
-      message: ...,
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 1,
-            name: "Cooking",
-            activity_models: [ 
-              {id: 1, name: "Weekday cooking"}, 
-              {id: 2, name: "Weekend cooking"}
-            ]
-          }
-        ]
-      ]
+      "_id": {
+        "$oid": "4ff5bca7e4b0082c63d08dfb"
+      },
+      "name": "Cooking2",
+      "type": "Coocking",
+      "description": "Bla bla2",
+      "pers_id": "4ff5bca7e4b0082c63d08dfa"
+    },
+    {
+      "_id": {
+        "$oid": "4ff5bca7e4b0082c63d08dfc"
+      },
+      "name": "Ironing",
+      "description": "Bla bla Ironing",
+      "pers_id": "4ff5bca7e4b0082c63d08dfa"
     }
+  ]
+}
 
 # CREATE Activity
 
@@ -36,27 +43,17 @@ Creates a new _Activity_ based on the things added in the form.
 
 **Consumes:** Route, JSON
 
-    { 
-      name: "Entertainment"
-    } 
+ {
+        name: "Cooking2",
+        type : "Coocking",
+        description: "Bla bla2",
+        pers_id: "4ff410c8e4b0c338f131dea3"
+ }
+ 
 
 **Produces:** JSON
 
-    {
-      success: true,
-      message: ...,
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 2,
-            name: "Entertainment",
-            activity_models: [ 
-            ]
-          }
-        ]
-      ]
-    }
+
 
 # UPDATE Activity
 
@@ -66,30 +63,16 @@ Updates the properties of the _Activity_ after editing.
 
 **Consumes:** Route, JSON
 
-    { 
-      id: 1
-      name: "Light-Cooking"
-    } 
+ {
+        name: "Cooking2",
+        type : "Coocking",
+        description: "Bla bla2",
+        pers_id: "4ff410c8e4b0c338f131dea3"
+ }
+ 
 
 **Produces:** JSON with update status
 
-     {
-      success: true,
-      message: ...,
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 1,
-            name: "Light-Cooking",
-            activity_models: [ 
-              {id: 1, name: "Weekday cooking"}, 
-              {id: 2, name: "Weekend cooking"}
-            ]
-          }
-        ]
-      ]
-    }
 
 # DELETE Activity
 
