@@ -1,5 +1,10 @@
 RESTful protocol for _SimulationParams_
 
+The following Foreign Key apply:
+
+simulationsparams.scn_id : Foreign Key to Scenarios
+
+
 # READ SimulationParam
 
     GET /api/smp/{smp_id} | show
