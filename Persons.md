@@ -57,7 +57,7 @@ Creates a new _Person_ based on the things added in the form.
 
     PUT /api/pers/{pers-id} | update
 
-Updates the properties of the _Activity_ after editing.
+Updates the properties of the _Person_ after editing.
 
 **Consumes:** Route, JSON
 
