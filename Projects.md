@@ -10,24 +10,27 @@ Fetches the projects of the authenticated user. During the first prototype authe
 
 **Produces:** JSON
 
-    { 
-      success: true,
-      message: "Projects retrieved successfully",
-      data: [
-        size: 2,
-        records: [
-          {
-            id: 1,
-            name: "ProjectA",
-            description: "Description of project A"
-          },{
-            id: 2,
-            name: "ProjectB",
-            description: "Description of project B"           
-          }
-        ]
-      ]
+{
+  "success": true,
+  "message": "Project(s) retrieved successfully",
+  "size": 2,
+  "data": [
+    {
+      "_id": {
+        "$oid": "4ff5bca7e4b0082c63d08df0"
+      },
+      "name": "My second project",
+      "description": "Another project"
+    },
+    {
+      "_id": {
+        "$oid": "4ff5bca7e4b0082c63d08df1"
+      },
+      "name": "My project",
+      "description": "A project"
     }
+  ]
+}
 
 # READ Project
 
@@ -39,28 +42,38 @@ Fetch the properties of a specific project.
 
 **Produces:** JSON
 
-    { 
-      success: true,
-      message: "Project retrieved successfully!",
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 1,
-            name: "ProjectA",
-            description: "Description of project A"
-          }
-        ]
-      ]
+{
+  "success": true,
+  "message": "Project(s) retrieved successfully",
+  "size": 1,
+  "data": [
+    {
+      "_id": {
+        "$oid": "4ff5bca7e4b0082c63d08df1"
+      },
+      "name": "My project",
+      "description": "A project"
     }
+  ]
+}
 
 if not found:
 
-    { 
-      success: false,
-      message: "Project not found",
-      data: [ ]
-    }
+{
+  "success": true,
+  "message": "Project(s) retrieved successfully (No data were found though)",
+  "size": 0,
+  "data": []
+}
+
+if wrong MongoId provided:
+
+{
+  "success": false,
+  "exception": "invalid ObjectId [4ff5bca7e4b0082c63d08df]",
+  "message": "Cannot get entity for collection: projects with qKey=_id and qValue=4ff5bca7e4b0082c63d08df"
+}
+
 
 # UPDATE Project
 
@@ -70,28 +83,28 @@ Updates the properties of a project under the project id in the route.
 
 **Consumes:** Route, JSON
 
-    { 
-      id: 1, 
-      name: "Project New", 
-      description: "Description"
-    }
+{
+	name : "My project",
+	description : "A project"
+}
+
 
 **Produces:** JSON
 
-    { 
-      success: true,
-      message: "Project updated successfully!",
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 1,
-            name: "Project New",
-            description: "Description"
-          }
-        ]
-      ]
+{
+  "success": true,
+  "message": "Project updated successfully",
+  "size": 1,
+  "data": [
+    {
+      "_id": {
+        "$oid": "4ff5bca7e4b0082c63d08df1"
+      },
+      "name": "My project",
+      "description": "A project"
     }
+  ]
+}
 
 # CREATE Project
 
@@ -101,27 +114,25 @@ Creates a new project based on the properties filled up in the form and sent in 
 
 **Consumes:** Route, JSON
 
-    { 
-      name: "ProjectC", 
-      description: "One more test!"  
-    }
+{
+	name : "My project",
+	description : "A project"
+}
+
 
 **Produces:** JSON, Create status (if failed)
 
-    { 
-      success: true,
-      message: "Project ceeated succesfully!",
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 3,
-            name: "ProjectC",
-            description: "One more test!"
-          }
-        ]
-      ]
+{
+  "success": true,
+  "message": "Project created successfully",
+  "objectCreated": {
+    "name": "My project",
+    "description": "A project",
+    "_id": {
+      "$oid": "4ff5bf83e4b0082c63d08dff"
     }
+  }
+}
 
 # DELETE Project
 
@@ -133,7 +144,15 @@ Deletes the specific project.
 
 **Produces:** Delete status in JSON
 
-    {
-      success: true,
-      message: "Project with id 1 deleted"
-    }
+{
+  "success": true,
+  "message": "Object Removed",
+  "idToRemove": "4ff5bf83e4b0082c63d08dff",
+  "objectRemoved": {
+    "_id": {
+      "$oid": "4ff5bf83e4b0082c63d08dff"
+    },
+    "name": "My project",
+    "description": "A project"
+  }
+}
