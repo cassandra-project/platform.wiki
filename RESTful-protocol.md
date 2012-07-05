@@ -12,6 +12,8 @@ To better present the protocol we have separated it by the entities involved as 
 
 [[Installations]]
 
+[[Persons]]
+
 [[Activities]]
 
 [[Activity Models]]
