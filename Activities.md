@@ -1,5 +1,10 @@
 RESTful protocol for _Activities_.
 
+The following Foreign Key apply:
+
+activities.pers_id : Foreign Key to Persons
+
+
 # READ Activity
 
     GET /api/act/{act-id} | show
