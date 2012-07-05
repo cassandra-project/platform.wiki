@@ -10,31 +10,27 @@ Fetches the properties of an _ActivityModel_ and other included entities (names 
 
 **Produces:** JSON
 
-    { 
-      success: true,
-      message: "...",
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 1,
-            name: "Cooking-Weekday",
-            appliances: [ ... ],
-            dayType: working,
-            isShiftable: true,
-            startTime: {
-              distributionType: Gaussian,
-              distributionParameters: ...,
-              distributionValue: ....,
-            },
-            duration: {
-              distributionType: Gaussian,
-              distributionParameters: ...,
-              distributionValue: ....,
-            }
-         }
-       ]
+{
+  "success": true,
+  "message": "Activity Model created successfully",
+  "objectCreated": {
+    "name": "Cooking Model5",
+    "type": "Coocking",
+    "description": "Bla bla5",
+    "shiftable": true,
+    "day_type": "working",
+    "act_id": "4ff5bca7e4b0082c63d08dfb",
+    "containsAppliances": [
+      "4ff5bca7e4b0082c63d08df9"
+    ],
+    "duration": "4ff5bca7e4b0082c63d08dfe",
+    "startTime": "4ff5bca7e4b0082c63d08dfe",
+    "repeatsNrOfTime": "4ff5bca7e4b0082c63d08dfe",
+    "_id": {
+      "$oid": "4ff5c44ee4b0d4da260a9a97"
     }
+  }
+}
 
 # CREATE ActivityModel
 
@@ -42,7 +38,22 @@ Fetches the properties of an _ActivityModel_ and other included entities (names 
 
 Creates a new _ActivityModel_ for the given _Activity_, based on the properties filled up by the user. 
 
-**Consumes:** Route, JSON (like the one in show action)
+**Consumes:** Route, JSON 
+
+ {
+        name: "Cooking Model5",
+        type : "Coocking",
+        description: "Bla bla5",
+        shiftable: true,
+        day_type: "working",
+        act_id: "4ff5bca7e4b0082c63d08dfb",
+        containsAppliances : ["4ff5bca7e4b0082c63d08df9"],
+        duration : "4ff5bca7e4b0082c63d08dfe",
+        startTime : "4ff5bca7e4b0082c63d08dfe",
+        repeatsNrOfTime : "4ff5bca7e4b0082c63d08dfe"
+ }
+
+
 
 **Produces:** JSON with creation status
 
@@ -65,4 +76,3 @@ Deletes the existing _ActivityModel_.
 **Consumes:** Route
 
 **Produces:** Delete status
-
