@@ -10,28 +10,31 @@ Retrieves the installations in the scenario (names, ids).
 
 **Produces:** JSON
 
-    { 
-      success: true,
-      message: "Retrieve installations",
-      data: [
-        size: 2,
-        records: [
-          {
-            id: 1,
-            name: "Installation A",
-            scenario_id: 1,
-            appliances: [ ... ],
-            sub_insts: [ ... ]
-          },{
-            id: 2,
-            name: "Installation B",
-            scenario_id: 1,
-            appliances: [ ... ],
-            sub_insts: [ ... ]
-          }
-        ]
-      ]
+ {
+  "success": true,
+  "message": "Installations retrieved successfully",
+  "size": 2,
+  "data": [
+    {
+      "_id": {
+        "$oid": "4ff5bca7e4b0082c63d08df6"
+      },
+      "name": "Installation 1",
+      "type": "Installation Type",
+      "description": "Installation description",
+      "scenario_id": "4ff5bca7e4b0082c63d08df3"
+    },
+    {
+      "_id": {
+        "$oid": "4ff5bca7e4b0082c63d08df7"
+      },
+      "name": "Installation 2",
+      "description": "Installation description 2",
+      "scenario_id": "4ff5bca7e4b0082c63d08df3",
+      "belongsToInstallation": "4ff5bca7e4b0082c63d08df6"
     }
+  ]
+}
 
 # READ Installation
 
@@ -43,22 +46,7 @@ Fetches the properties of the _Installation_ and other included entities (names,
 
 **Produces:** JSON
 
-    { 
-      success: true,
-      message: "Installation retrieved successfully!",
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 1,
-            name: "Installation A",
-            scenario_id: 1,
-            appliances: [ ... ],
-            sub_insts: [ ... ]
-          }
-        ]
-      ]
-    }
+ 
 
 # CREATE Installation
 
@@ -68,29 +56,30 @@ Creates a new _Installation_ based on the things added in the form.
 
 **Consumes:** Route, JSON
 
-    { 
-      name: "New installation",
-      description: "Description",
-    } 
+ {
+        name: "Installation 1",
+        type : "Installation Type",
+        description : "Installation description",
+        scenario_id: "4ff1a8e2e4b0ed82920aa45b",
+        belongsToInstallation : "4ff46939e4b0dbbe17818424"
+ }
 
 **Produces:** JSON
 
-{ 
-      success: true,
-      message: "Installation created successfully!",
-      data: [
-        size: 1,
-        records: [
-          {
-            id: 3,
-            name: "Installation C",
-            scenario_id: 1,
-            appliances: [ ... ],
-            sub_insts: [ ... ]
-          }
-        ]
-      ]
+{
+  "success": true,
+  "message": "Installation created successfully",
+  "objectCreated": {
+    "name": "Installation 1",
+    "type": "Installation Type",
+    "description": "Installation description",
+    "scenario_id": "4ff5bca7e4b0082c63d08df3",
+    "belongsToInstallation": "4ff5bca7e4b0082c63d08df6",
+    "_id": {
+      "$oid": "4ff5c327e4b0082c63d08e01"
     }
+  }
+}
 
 # UPDATE Installation
 
@@ -100,23 +89,7 @@ Updates the properties of the _Installation_ after editing.
 
 **Consumes:** Route, JSON
 
-    { 
-      id: 1,
-      name: "Inst A",
-      description: "A",
-      subInstallations: [
-        {id: 3, name: "Inst C", description: "C"},
-        {id: 4, name: "Inst D", description: "D"},
-        {id: 5, name: "Inst E", description: "E"}
-      ]
-      appliances: [
-        {id: 1, name: "Fridge"},
-        {id: 2, name: "Oven"},
-        {id: 3, name: "TV"},
-        {id: 4, name: "Microwave"}
-        {id: 5, name: "Water heater"}
-      ]  
-    }
+
 
 **Produces:** JSON
 
@@ -132,4 +105,3 @@ Deletes the existing _Installation_. The _Appliances_ are not deleted if they ar
 **Consumes:** Route
 
 **Produces:** Delete status
-
