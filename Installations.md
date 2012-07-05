@@ -1,5 +1,12 @@
 RESTful protocol for _Installations_.
 
+The following Foreign Key apply:
+
+installations.scenario_id : Foreign Key to Scenarios
+
+installations.belongsToInstallation : Foreign Key to Installations
+
+
 # READ Installations
 
     GET /api/inst?scn_id={scn_id} |  index
