@@ -1,5 +1,12 @@
 Each _Activity_ has _ActivityModels_. For example we could have weekday cooking and weekend cooking.
 
+
+activitymodels.act_id : Foreign Key to Activities
+activitymodels.duration : Foreign Key to Distributions
+activitymodels.startTime : Foreign Key to Distributions
+activitymodels.repeatsNrOfTime : Foreign Key to Distributions
+activitymodels.containsAppliances : Foreign Key to Appliances
+
 # READ ActivityModel
 
      GET /api/actmod/{actmod_id} | show
