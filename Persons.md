@@ -4,6 +4,15 @@ The following Foreign Key apply:
 
 persons.inst_id : Foreign Key to Installations
 
+# READ Persons
+    GET /api/inst_id?=inst_id | show
+
+Fetches the Persons of an Installation using the query parameter inst_id.
+
+**Consumes:** Route
+
+**Produces:** JSON
+
 
 # READ Person
 
