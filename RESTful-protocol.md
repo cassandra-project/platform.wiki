@@ -24,6 +24,8 @@ To better present the protocol we have separated it by the entities involved as 
 
 [[Runs]]
 
+[[Distributions]]
+
 # TODO
 
 ## Demographics
