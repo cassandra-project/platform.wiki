@@ -4,6 +4,15 @@ The following Foreign Key apply:
 
 simulationsparams.scn_id : Foreign Key to Scenarios
 
+# READ SimulationParams
+
+    GET /api/smp?scn_id={scn_id} | index
+
+Fetches the Simulation Paramameters of a Scenario using the query parameter `scn_id`.
+
+**Consumes:** Route, Parameter
+
+**Produces:** JSON
 
 # READ SimulationParam
 
