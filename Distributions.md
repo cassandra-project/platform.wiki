@@ -8,7 +8,7 @@ distributions.actmod_id : Foreign Key to Activity Models
 
 
 
-# READ ActivityModel
+# READ Distribution
 
      GET /api/distr/{distr_id} | show
 
@@ -51,7 +51,18 @@ Fetches the properties of an _Distribution_ .
   ]
 }
 
-# CREATE ActivityModel
+# READ Distributions of an Activity Model
+
+     GET /api/distr?actmod_id=actmod_id | show
+
+Fetches the properties of _Distributions_ that belong to an Activity Model .
+**Consumes:** Route
+
+**Produces:** JSON
+
+
+
+# CREATE Distributions
 
     POST /api/distr | create
 
