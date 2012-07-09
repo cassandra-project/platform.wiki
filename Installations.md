@@ -67,9 +67,14 @@ Creates a new _Installation_ based on the things added in the form.
         name: "Installation 1",
         type : "Installation Type",
         description : "Installation description",
-        scenario_id: "4ff1a8e2e4b0ed82920aa45b",
-        belongsToInstallation : "4ff46939e4b0dbbe17818424"
+        scenario_id: "4ff5bca7e4b0082c63d08df3",
+        belongsToInstallation : "4ff5bca7e4b0082c63d08df6"
+        location : "Description of location",
+        x : 234.232,
+        y : 12.12
  }
+ 
+ 
 
 **Produces:** JSON
 
@@ -77,11 +82,14 @@ Creates a new _Installation_ based on the things added in the form.
   "success": true,
   "message": "Installation created successfully",
   "objectCreated": {
-    "name": "Installation 1",
-    "type": "Installation Type",
-    "description": "Installation description",
-    "scenario_id": "4ff5bca7e4b0082c63d08df3",
-    "belongsToInstallation": "4ff5bca7e4b0082c63d08df6",
+    name: "Installation 1",
+    type : "Installation Type",
+    description : "Installation description",
+    scenario_id: "4ff5bca7e4b0082c63d08df3",
+    belongsToInstallation : "4ff5bca7e4b0082c63d08df6"
+    location : "Description of location",
+    x : 234.232,
+    y : 12.12,
     "_id": {
       "$oid": "4ff5c327e4b0082c63d08e01"
     }
