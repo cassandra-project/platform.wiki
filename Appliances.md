@@ -4,7 +4,15 @@ The following Foreign Key apply:
 
 appliances.inst_id : Foreign Key to Installations
 
+# READ Appliances
 
+    GET /api/app?inst_id={inst_id} | index
+
+Fetches the Appliances of an Installation using the query parameter `inst_id`.
+
+**Consumes:** Route, Parameter
+
+**Produces:** JSON
 
 # READ Appliance
 
