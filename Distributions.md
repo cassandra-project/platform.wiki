@@ -1,4 +1,4 @@
-Each _Distribution_ belongs to _ActivityModels_ (for startTime, duration, repeatsNrOfTimes).
+Each _Distribution_ belongs to _ActivityModels_ (one for startTime, one for duration, and one repeatsNrOfTimes).
 
 
 The following Foreign Key apply:
