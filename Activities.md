@@ -4,6 +4,15 @@ The following Foreign Key apply:
 
 activities.pers_id : Foreign Key to Persons
 
+# READ Activities
+
+    GET /api/act?pers_id={pers_id} | index
+
+Fetches the Activities of a Perosn using the query parameter `pers_id`.
+
+**Consumes:** Route, Parameter
+
+**Produces:** JSON
 
 # READ Activity
 
