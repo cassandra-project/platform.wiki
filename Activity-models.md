@@ -13,6 +13,16 @@ activitymodels.repeatsNrOfTime : Foreign Key to Distributions
 
 activitymodels.containsAppliances : Foreign Key to Appliances
 
+# READ Activity Models
+
+    GET /api/actmod?act_id={act_id} | index
+
+Fetches the Activity Models of an Activity using the query parameter `act_id`.
+
+**Consumes:** Route, Parameter
+
+**Produces:** JSON
+
 
 # READ ActivityModel
 
