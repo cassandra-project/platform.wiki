@@ -20,6 +20,8 @@ To better present the protocol we have separated it by the entities involved as 
 
 [[Appliances]]
 
+[[Consumption Models]]
+
 [[Simulation Parameters]]
 
 [[Runs]]
