@@ -9,7 +9,28 @@ installations.belongsToInstallation : Foreign Key to Installations
 
 # READ Installations
 
-    GET /api/inst?scn_id={scn_id} |  index
+    GET /api/inst?scn_id={scn_id}&filter={filter}&sort={sort}&limit={limit}&skip={skip} |  index
+
+Added to installations (for now) 
+example: 
+
+curl 'http://localhost:8080/cassandra/api/inst?scn_id=4ff5bca7e4b0082c63d08df3&limt=20&filter=\{x:234.232\}&sort=\{y:-1\}'
+
+Valid query parameters: 
+@QueryParam("scn_id") String scn_id,
+
+@QueryParam("filter") String filter,
+
+@QueryParam("sort") String sort,
+
+@QueryParam("limit") int limit,
+
+@QueryParam("skip") int skip
+
+sort parameter should be a JSON object, e.g. &sort=\{y:1\} for ascending order and  &sort=\{y:-1\} for descending order
+More info on: http://www.mongodb.org/display/DOCS/Sorting+and+Natural+Order
+
+filter should be a JSON object, e.g. &filter=\{x:234.232\}
 
 Retrieves the installations in the scenario (names, ids).
 
