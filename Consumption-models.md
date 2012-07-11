@@ -6,7 +6,7 @@ cons_models.app_id : Foreign Key to Appliances
 
 
 
-# READ Scenarios
+# READ Consumption Model
 
     GET /api/consmod?app_id={app_id} | index
 
@@ -105,4 +105,3 @@ Deletes the _Consumption Model_ with the given id.
             }
         
 }
-
