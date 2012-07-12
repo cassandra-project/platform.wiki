@@ -11,16 +11,19 @@ Displays a list with all the runs (queued, completed, running) under the given p
 **Produces:** JSON
 
     {
-      runs: [
-        {id=1, status=completed, percentage=100},
-        {id=2, status=running, percentage=45},
-        {id=3, status=queued, percentage=0}
+      "success": true,
+      "message": "Runs retrieved successfully",
+      "size": 3,
+      "data": [
+        {id:1, status:completed, percentage:100},
+        {id:2, status:running, percentage:45},
+        {id:3, status:queued, percentage:0}
       ]
     }
 
---
+# READ Run
 
-    /{usrnm}/prj/{prj-id}/runs/{run-id} | GET /{usrnm}/prj/{prj-id}/runs/{run-id} | show
+    GET /api/runs/{run-id} | show
 
 Displays the status and/or the results of the given run.
 
@@ -29,33 +32,27 @@ Displays the status and/or the results of the given run.
 **Produces:** JSON
 
     {
-      id:1,
-      status=completed, 
-      percentage=100
-      results {
-        ...
-      },
-      statistics {
-        ...
-      },
-      summary {
-        ...
-      }
+      "success": true,
+      "message": "Run retrieved successfully",
+      "size": 1,
+      "data": [
+        {id:1, status:completed, percentage:100}
+      ]
     }
 
-## CREATE
+# CREATE Runs
 
-    /{usrnm}/prj/{prj-id}/sims | POST /{usrnm}/prj/{prj-id}/sims | create
+    POST /api/runs | create
 
-Creates a new run by posting the entire scenario.
+Creates a new run by posting the `smp_id` parameter.
 
 **Consumes:** Route, JSON
 
-**Produces:** Create status
+**Produces:** JSON
 
-## DELETE
+# DELETE Run
 
-    /{usrnm}/prj/{prj-id}/sims | DELETE /{usrnm}/prj/{prj-id}/sims/{sim-id} | delete
+    DELETE /api/runs/{run-id} |  delete
 
 Deletes the run along with the results.
 
@@ -63,14 +60,12 @@ Deletes the run along with the results.
 
 **Produces:** Delete status
 
-## UPDATE
+# UPDATE Run
 
-    /{usrnm}/prj/{prj-id}/sims/{sim-id} | PUT /{usrnm}/prj/{prj-id}/sims/{sim-id}/{pause|resume} | update status
+    PUT /api/runs/{run-id}/{pause|resume} | update status
 
 Based on what is passed in the http request the run can be paused or resumed.
 
 **Consumes:** Route
 
 **Produces:** Update status
-
-***
