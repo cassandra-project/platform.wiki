@@ -1,8 +1,8 @@
 A run is created when a user decides to execute a scenario given some simulation parameters. Currently still under development.
 
-## READ
+# READ Runs
 
-    /{usrnm}/prj/{prj-id}/runs | GET /{usrnm}/prj/{prj-id}/runs | index
+    GET /api/runs?prj_id={prj_id} | index
 
 Displays a list with all the runs (queued, completed, running) under the given project.
 
