@@ -62,9 +62,9 @@ Deletes the run along with the results.
 
 # UPDATE Run
 
-    PUT /api/runs/{run-id}/{pause|resume} | update status
+    PUT /api/runs/{run-id} | update status
 
-Based on what is passed in the http request the run can be paused or resumed.
+If paused, resume and if resumed, paused.
 
 **Consumes:** Route
 
