@@ -1,0 +1,40 @@
+
+
+
+
+{|
+! Key 
+! References
+|-
+|  activity.pers_id || person.oid
+|-
+|  activitymodel. act_id || activity.oid
+|-
+|  activitymodel.containsAppliances || appliance.oid
+|-
+|  activitymodel.duration || distribution.oid
+|-
+|  activitymodel.repeatsNrOfTime || distribution.oid
+|-
+|  activitymodel.startTime || distribution.oid
+|-
+|  appliance.inst_id || installation.oid
+|-
+|  consumptionmodel. app_id || appliance.oid
+|-
+|  demographics.generators.app_id || appliance.oid
+|-
+|  demographics.scn_id || scenario.oid
+|-
+|  distribution.actmod_id || activitymodel.oid
+|-
+|  installation.belongsToInstallation || installation.oid
+|-
+|  installation.scenario_id || scenario.oid
+|-
+|  person.inst_id || installation.oid
+|-
+|  scenario.project_id || project.oid
+|-
+|  simparam.scn_id || scenario.oid
+|}
