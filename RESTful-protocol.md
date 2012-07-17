@@ -28,6 +28,8 @@ To better present the protocol we have separated it by the entities involved as 
 
 [[Distributions]]
 
+A list of object relations is available [[here]]
+
 # TODO
 
 ## Demographics
