@@ -62,6 +62,8 @@ Deletes the run along with the results.
 
 # UPDATE Run
 
+Not yet implemented
+
     PUT /api/runs/{run-id} | update status
 
 If paused, resume and if resumed, paused.
