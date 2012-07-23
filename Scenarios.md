@@ -17,39 +17,39 @@ Fetches the ids and names of all the _Scenarios_ in the project defined using th
 
 **Produces:** JSON
 
-{
-  "success": true,
-  "message": "Scenarios retrieved successfully",
-  "size": 2,
-  "data": [
     {
-      "_id": {
-        "$oid": "4ff5bca7e4b0082c63d08df2"
-      },
-      "name": "Scenario C",
-      "description": "Baseline scenario",
-      "project_id": "4ff5bca7e4b0082c63d08df1",
-      "editable": true
-    },
-    {
-      "_id": {
-        "$oid": "4ff5bca7e4b0082c63d08df3"
-      },
-      "description": "Another Baseline scenario",
-      "editable": true,
-      "name": "Scenario A",
-      "project_id": "4ff5bca7e4b0082c63d08df1",
-      "sim_param": {
-        "name": "BBBB simulation",
-        "numberOfDay": 33,
-        "scn_id": "4ff5bca7e4b0082c63d08df3",
-        "cid": {
-          "$oid": "4ff5bca7e4b0082c63d08df5"
+      "success": true,
+      "message": "Scenarios retrieved successfully",
+      "size": 2,
+      "data": [
+        {
+          "_id": {
+            "$oid": "4ff5bca7e4b0082c63d08df2"
+          },
+         "name": "Scenario C",
+         "description": "Baseline scenario",
+         "project_id": "4ff5bca7e4b0082c63d08df1",
+         "editable": true
+        },
+        {
+          "_id": {
+          "$oid": "4ff5bca7e4b0082c63d08df3"
+        },
+          "description": "Another Baseline scenario",
+          "editable": true,
+          "name": "Scenario A",
+          "project_id": "4ff5bca7e4b0082c63d08df1",
+         "sim_param": {
+            "name": "BBBB simulation",
+            "numberOfDay": 33,
+            "scn_id": "4ff5bca7e4b0082c63d08df3",
+            "cid": {
+              "$oid": "4ff5bca7e4b0082c63d08df5"
+            }
+          }
         }
-      }
+      ]
     }
-  ]
-}
 
 # READ Scenario
 
@@ -61,30 +61,30 @@ Fetches all the the names, types and ids of the entities included in the given _
 
 **Produces:** JSON
 
-{
-  "success": true,
-  "message": "Scenarios retrieved successfully",
-  "size": 1,
-  "data": [
     {
-      "_id": {
-        "$oid": "4ff5bca7e4b0082c63d08df3"
-      },
-      "description": "Another Baseline scenario",
-      "editable": true,
-      "name": "Scenario A",
-      "project_id": "4ff5bca7e4b0082c63d08df1",
-      "sim_param": {
-        "name": "BBBB simulation",
-        "numberOfDay": 33,
-        "scn_id": "4ff5bca7e4b0082c63d08df3",
-        "cid": {
-          "$oid": "4ff5bca7e4b0082c63d08df5"
+      "success": true,
+      "message": "Scenarios retrieved successfully",
+      "size": 1,
+      "data": [
+        {
+          "_id": {
+            "$oid": "4ff5bca7e4b0082c63d08df3"
+          },
+          "description": "Another Baseline scenario",
+          "editable": true,
+          "name": "Scenario A",
+          "project_id": "4ff5bca7e4b0082c63d08df1",
+          "sim_param": {
+          "name": "BBBB simulation",
+          "numberOfDay": 33,
+          "scn_id": "4ff5bca7e4b0082c63d08df3",
+          "cid": {
+              "$oid": "4ff5bca7e4b0082c63d08df5"
+            }
+          }
         }
-      }
+      ]
     }
-  ]
-}
 
 # UPDATE Scenario
 
@@ -113,27 +113,58 @@ Deletes the _Scenario_ with the given id.
 **Consumes:** Route, JSON
 
 If from new scenario:
-{
-    name: "Scenario C",
-    description: "Baseline scenario",
-    project_id: "4fed8654e4b019410d75e575",
-    editable: true
-}
+    {
+        name: "Scenario C",
+        description: "Baseline scenario",
+        project_id: "4fed8654e4b019410d75e575",
+        editable: true
+    }
 
 **TODO** What happens when we copy a scenario from another scenario?
 
 **Produces:** JSON
 
-{
-  "success": true,
-  "message": "Scenario created successfully",
-  "objectCreated": {
-    "name": "Scenario C",
-    "description": "Baseline scenario",
-    "project_id": "4ff5bca7e4b0082c63d08df1",
-    "editable": true,
-    "_id": {
-      "$oid": "4ff5c23fe4b0082c63d08e00"
+    {
+      "success": true,
+      "message": "Scenario created successfully",
+      "objectCreated": {
+        "name": "Scenario C",
+        "description": "Baseline scenario",
+        "project_id": "4ff5bca7e4b0082c63d08df1",
+        "editable": true,
+        "_id": {
+          "$oid": "4ff5c23fe4b0082c63d08e00"
+        }
+      }
     }
-  }
-}
+
+# Scenario Schema
+
+    {
+    "name": "Scenario",
+    "type": "object",
+    "description": "The scenario that containes the entities and the parameters for the experiment",
+    "properties": {
+        "project_id": {
+            "type": "string",
+            "description": "The ObjectId of the Project this Scenario belongs",
+            "optional": false
+        },
+        "name": {
+            "type": "string",
+            "description": "Name of the Scenario",
+            "optional": true
+        },
+        "description": {
+            "type": "string",
+            "description": "Description of the Scenario",
+            "optional": true
+        },
+        "editable": {
+            "type": "boolean",
+            "description": "When Scenario is not editable, then its a locked Run",
+            "optional": true
+        }
+    },
+    "additionalProperties" : false        
+    }
