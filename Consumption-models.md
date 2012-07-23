@@ -16,39 +16,37 @@ Fetches the ids and names of all the _Consumption Models_ in the appliance defin
 
 **Produces:** JSON
 
-{
-  "success": true,
-  "message": "Consumption Models retrieved successfully",
-  "size": 1,
-  "data": [
     {
-      "_id": {
-        "$oid": "4ffd693ee4b06b7b2983ed4a"
-      },
-      "name": "Consumption Model 1",
-      "description": "I am a Consumption Model ",
-      "app_id": "4ff5bca7e4b0082c63d08df9",
-      "model": {
-        "n": 2,
-        "params": {
-          "n": 3,
-          "values": [
-            {
-              "p": 100,
-              "d": 10,
-              "s": 0
-            },
-            {
-              "p": 120,
-              "d": 5,
-              "s": 0
-            }
-          ]
+      "success": true,
+      "message": "Consumption Models retrieved successfully",
+      "size": 1,
+      "data": [
+        {
+          "_id": { "$oid": "4ffd693ee4b06b7b2983ed4a" },
+          "name": "Consumption Model 1",
+          "description": "I am a Consumption Model ",
+          "app_id": "4ff5bca7e4b0082c63d08df9",
+            "model": {
+            "n": 2,
+            "params": {
+            "n": 3,
+            "values": [
+              {
+                "p": 100,
+                "d": 10,
+                "s": 0
+              },
+              {
+                "p": 120,
+                "d": 5,
+                "s": 0
+              }
+            ]
+          }
         }
       }
+      ]
     }
-  ]
-}
 
 # READ Consumption Models
 
@@ -105,3 +103,5 @@ Deletes the _Consumption Model_ with the given id.
             }
         
 }
+
+# Consumption Model Schema
