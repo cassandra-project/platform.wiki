@@ -74,8 +74,6 @@ Fetches the properties of the _Installation_ and other included entities (names,
 
 **Produces:** JSON
 
- 
-
 # CREATE Installation
 
     POST /api/inst | create
@@ -84,7 +82,7 @@ Creates a new _Installation_ based on the things added in the form.
 
 **Consumes:** Route, JSON
 
- {
+     {
         name: "Installation 1",
         type : "Installation Type",
         description : "Installation description",
@@ -93,29 +91,29 @@ Creates a new _Installation_ based on the things added in the form.
         location : "Description of location",
         x : 234.232,
         y : 12.12
- }
+     }
  
  
 
 **Produces:** JSON
 
-{
-  "success": true,
-  "message": "Installation created successfully",
-  "objectCreated": {
-    name: "Installation 1",
-    type : "Installation Type",
-    description : "Installation description",
-    scenario_id: "4ff5bca7e4b0082c63d08df3",
-    belongsToInstallation : "4ff5bca7e4b0082c63d08df6"
-    location : "Description of location",
-    x : 234.232,
-    y : 12.12,
-    "_id": {
-      "$oid": "4ff5c327e4b0082c63d08e01"
+    {
+      "success": true,
+      "message": "Installation created successfully",
+      "objectCreated": {
+        name: "Installation 1",
+        type : "Installation Type",
+        description : "Installation description",
+        scenario_id: "4ff5bca7e4b0082c63d08df3",
+        belongsToInstallation : "4ff5bca7e4b0082c63d08df6"
+        location : "Description of location",
+        x : 234.232,
+        y : 12.12,
+        "_id": {
+          "$oid": "4ff5c327e4b0082c63d08e01"
+        }
+      }
     }
-  }
-}
 
 # UPDATE Installation
 
@@ -141,3 +139,54 @@ Deletes the existing _Installation_. The _Appliances_ are not deleted if they ar
 **Consumes:** Route
 
 **Produces:** Delete status
+
+# Installation Schema
+
+    {
+        "name": "Installation",
+        "type": "object",
+        "description": "A consumer/producer of energy",
+        "properties": {
+            "scenario_id": {
+                "type": "string",
+                "description": "The Scenario this Installation belongs to",
+                "optional": false
+            },
+            "name": {
+                "type": "string",
+                "description": "Name of the installation",
+                "optional": true
+            },
+            "type": {
+                "type": "string",
+                "description": "Type of the installation",
+                "optional": true
+            },                
+            "description": {
+                "type": "string",
+                "description": "Description of the installation",
+                "optional": true
+            },
+            "belongsToInstallation": {
+                "type": "string",
+                "description": "The ObjectId of the Installation this installation belongs to",
+                "optional": true
+            },
+            "location": {
+                "type": "string",
+                "description": "The location of the Installation",
+                "optional": true
+            },
+            "x": {
+                "type": "number",
+                "description": "The X coordinates of the Installation",
+                "optional": true
+            },
+            "y": {
+                "type": "number",
+                "description": "The Y coordinates of the Installation",
+                "optional": true
+            }
+        },
+        "additionalProperties" : false
+    }
