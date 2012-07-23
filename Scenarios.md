@@ -4,9 +4,6 @@ The following Foreign Key apply:
 
 scenarios.project_id : Foreign Key to Projects
 
-
-
-
 # READ Scenarios
 
     GET /api/scn?prj_id={prj_id} | index
@@ -113,6 +110,7 @@ Deletes the _Scenario_ with the given id.
 **Consumes:** Route, JSON
 
 If from new scenario:
+
     {
         name: "Scenario C",
         description: "Baseline scenario",
