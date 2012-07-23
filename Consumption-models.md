@@ -141,6 +141,9 @@ Deletes the _Consumption Model_ with the given id.
                     "description" : "Number of iterations"
                 },
                 "params" : {
+                    "type" : "array",
+                    "description" : "",
+                    "items" : {
                     "type" : "object",
                     "description" : "",
                     "properties" : {
@@ -156,7 +159,7 @@ Deletes the _Consumption Model_ with the given id.
                                 "description" : "",
                                 "properties" : {
                                     "p" : {
-                                        "type" : "integer",
+                                        "type" : "number",
                                         "description" : "power"
                                     },
                                     "d" : {
@@ -164,12 +167,13 @@ Deletes the _Consumption Model_ with the given id.
                                         "description" : "power"
                                     },
                                     "s" : {
-                                        "type" : "integer",
+                                        "type" : "number",
                                         "description" : "power"
                                     }                                                                     
                                 } 
                             }
                         }
+                    }
                     }
                 }
             }
