@@ -28,7 +28,8 @@ To better present the protocol we have separated it by the entities involved as 
 
 [[Distributions]]
 
-A list of object relations is available [[here|JSON-Key-References]]
+A list of object relations is available [[here|JSON-Key-References]]. To keep up to date with changes in the protocol one
+can subscribe to the [atom](https://github.com/cassandra-project/platform/wiki.atom) feed.
 
 # TODO
 
