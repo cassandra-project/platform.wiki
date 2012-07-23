@@ -24,26 +24,22 @@ Fetches the properties (simulation parameters) of a _Simulation_.
 
 **Produces:** JSON
 
- {
-  "success": true,
-  "message": "Simulation Parameters retrieved successfully",
-  "size": 1,
-  "data": [
     {
-      "_id": {
-        "$oid": "4ff5bca7e4b0082c63d08df3"
-      },
-      "sim_param": {
-        "name": "BBBB simulation",
-        "numberOfDay": 33,
-        "scn_id": "4ff5bca7e4b0082c63d08df3",
-        "cid": {
-          "$oid": "4ff5bca7e4b0082c63d08df5"
+      "success": true,
+      "message": "Simulation Parameters retrieved successfully",
+      "size": 1,
+      "data": [
+        {
+          "_id": { "$oid": "4ff5bca7e4b0082c63d08df3" },
+          "sim_param": {
+            "name": "BBBB simulation",
+            "numberOfDay": 33,
+            "scn_id": "4ff5bca7e4b0082c63d08df3",
+            "cid": { "$oid": "4ff5bca7e4b0082c63d08df5" }
+          }
         }
-      }
+      ]
     }
-  ]
-}
 
 # CREATE SimulationParam
 
@@ -53,7 +49,7 @@ Creates a new _Simulation for the given _Scenario_, based on the properties fill
 
 **Consumes:** Route, JSON
 
-{
+    {
         name: "A simulation",
         numberOfDay: 44,
         scn_id : "4ff1a8e2e4b0ed82920aa45b",
@@ -64,7 +60,7 @@ Creates a new _Simulation for the given _Scenario_, based on the properties fill
             month : 3,
             year : 2012
         }
-}
+    }
 
 **Produces:** Create status
 
@@ -89,3 +85,63 @@ Deletes the existing _Simulation_.
 **Consumes:** Route
 
 **Produces:** Delete status
+
+# Simulation Parameters Schema
+
+    {
+        "name": "SimulationParameters",
+        "type": "object",
+        "description": "The simulation parameters of a scenario",
+        "properties": {
+            "scn_id": {
+                "type": "string",
+                "description": "The ObjectId of the Scenario these Simulation Parameters belong ",
+                "optional": false
+            },
+            "name": {
+                "type": "string",
+                "description": "Name of the Simulation Parameters",
+                "optional": true
+            },        
+            "description": {
+                "type": "string",
+                "description": "Description of the Simulation Parameters",
+                "optional": true
+            },
+            "numberOfDay": {
+                "type": "integer",
+                "description": "The number of days that the simulation will run",
+                "optional": true
+            },
+            "locationInfo": {
+                "type": "string",
+                "description": "Information about the location",
+                "optional": true
+            }, 
+            "calendar": {
+                "type": "object",
+                "description": "Calendar",
+                "optional": true,
+                "properties" : {
+                    "dayOfMonth" : {
+                        "type": "integer",
+                        "optional": true
+                    },
+                    "dayOfWeek" : {
+                        "type": "string",
+                        "optional": true                
+                    },
+                    "month" : {
+                        "type": "integer",
+                        "optional": true               
+                    },
+                    "year" : {
+                        "type": "integer",
+                        "optional": true                
+                    }                
+                },
+                "optional": true
+            }               
+        },
+        "additionalProperties" : false
+    }
