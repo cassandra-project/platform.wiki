@@ -26,6 +26,7 @@ Fetches the ids and names of all the _Scenarios_ in the project defined using th
          "name": "Scenario C",
          "description": "Baseline scenario",
          "project_id": "4ff5bca7e4b0082c63d08df1",
+         "setup": "static",
          "editable": true
         },
         {
@@ -34,6 +35,7 @@ Fetches the ids and names of all the _Scenarios_ in the project defined using th
         },
           "description": "Another Baseline scenario",
           "editable": true,
+          "setup": "dynamic",
           "name": "Scenario A",
           "project_id": "4ff5bca7e4b0082c63d08df1",
          "sim_param": {
@@ -69,6 +71,7 @@ Fetches all the the names, types and ids of the entities included in the given _
           },
           "description": "Another Baseline scenario",
           "editable": true,
+         "setup": "static",
           "name": "Scenario A",
           "project_id": "4ff5bca7e4b0082c63d08df1",
           "sim_param": {
@@ -115,6 +118,7 @@ If from new scenario:
         name: "Scenario C",
         description: "Baseline scenario",
         project_id: "4fed8654e4b019410d75e575",
+        "setup": "static",
         editable: true
     }
 
@@ -129,6 +133,7 @@ If from new scenario:
         "name": "Scenario C",
         "description": "Baseline scenario",
         "project_id": "4ff5bca7e4b0082c63d08df1",
+        "setup": "static",
         "editable": true,
         "_id": {
           "$oid": "4ff5c23fe4b0082c63d08e00"
@@ -157,6 +162,15 @@ If from new scenario:
             "type": "string",
             "description": "Description of the Scenario",
             "optional": true
+        },
+        "setup": {
+            "type": "string",
+            "description": "Check whether the scenario will be instantiated via a static or dynamic way",
+            "optional": false,
+            "enum": [
+                "static",
+                "dynamic"
+            ]
         },
         "editable": {
             "type": "boolean",
