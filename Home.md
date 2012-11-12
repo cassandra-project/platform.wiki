@@ -8,4 +8,4 @@ If unfamiliar with the Markdown markup language used in this wiki, a short intro
 
 If you are a CASSANDRA platform developer read the [[Developers guidelines]] and then follow the [[Developers quickstart guide]] start working. Other resources on the wiki include:
 * The [[RESTful protocol]] for communicating with the CASSANDRA platform server and creating and running simulations. Besides the protocol there are also [[Validation rules]] enforced by the platform in order to adhere to certain requirements.
-* A [[Setup manual]] for installing the CASSANDRA platform.
+* A [[Setup manual]] for installing the CASSANDRA platform. The ant buildfile is explained [[here|Cassandra Ant]] 
