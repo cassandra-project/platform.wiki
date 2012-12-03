@@ -55,8 +55,7 @@ If simulation created successfully:
     {
       "success": true,
       "message": "Sim creation successful",
-      "size": 1,
-      "data": [ {id:1} ]
+      "run_id": "123abc"
     }
 
 If the simulation had a problem starting:
