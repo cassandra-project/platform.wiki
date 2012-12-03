@@ -77,11 +77,9 @@ Deletes the run along with the results.
 
 # UPDATE Run
 
-Not yet implemented
+Cancels a thread that is running.
 
-    PUT /api/runs/{run-id} | update status
-
-If paused, resume and if resumed, paused.
+    PUT /api/runs/{run-id} | cancel
 
 **Consumes:** Route
 
