@@ -40,7 +40,7 @@ Displays the status and/or the results of the given run.
       ]
     }
 
-# CREATE Runs
+# CREATE Run
 
     POST /api/runs | create
 
