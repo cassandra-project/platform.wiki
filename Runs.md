@@ -50,6 +50,22 @@ Creates a new run by posting the `smp_id` parameter.
 
 **Produces:** JSON
 
+If simulation created successfully:
+
+    {
+      "success": true,
+      "message": "Sim creation successful",
+      "size": 1,
+      "data": [ {id:1} ]
+    }
+
+If the simulation had a problem starting:
+
+    {
+      "success": false,
+      "message": "Sim creation failed due to: ...",
+    }
+
 # DELETE Run
 
     DELETE /api/runs/{run-id} |  delete
