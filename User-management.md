@@ -1,8 +1,8 @@
 # Procedure
 
-* The administrator, preferably using a mongodb management tool like rockmongo, adds the username of the user in the users collection.
-* The entry gets an id.
-* The administrator calculates the md5 hash using the user password and the id as salt.
+* The administrator, preferably using a mongodb management tool like rockmongo, adds the ``username`` field of the user in the ``users`` collection.
+* The entry gets an ``_id``.
+* The administrator calculates the md5 hash using the user's preferred password and the ``_id`` as salt.
   * In Ubuntu Linux for example: ``md5pass password salt``
 * The administrator updates the entry adding the password field and the produced md5 hash.
 
