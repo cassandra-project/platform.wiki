@@ -13,7 +13,7 @@ The following steps will help you installing the cassandra platform on your syst
 10. Go to https://localhost:8443/cassandra and enjoy!
 11. To shutdown Tomcat: ``./shutdown.sh``
 
-## Secure Tomcat
+## Securing Tomcat
 
 In this section we will secure Tomcat to listen only via https on port 8443:
 
