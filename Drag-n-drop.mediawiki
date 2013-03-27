@@ -1,4 +1,4 @@
-# Supported drag'n'drop actions
+Supported drag'n'drop actions
 
 {|
 ! from 
