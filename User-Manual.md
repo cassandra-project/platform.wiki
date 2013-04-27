@@ -8,10 +8,10 @@ The Cassandra platform user interface is separated into three panes:
 
 The libraries pane contains the User library tree and the Cassandra library tree.
 
-__Photo__
+![Workspace](https://dl.dropboxusercontent.com/u/24268848/Main.png)
 
 The projects pane contains the projects of the user and has a tree form. The tree structure is as follows (with bold are the editable nodes):
-* Projects
+* [[Projects|Tab Projects]]
   * **[[Project|Tab Project]]**
     * Scenarios
       * **[[Scenario|Tab Scenario]]**
