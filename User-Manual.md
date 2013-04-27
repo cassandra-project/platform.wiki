@@ -22,7 +22,7 @@ The projects pane contains the projects of the user and has a tree form. The tre
                          * [[Activities| Tab Activities]]
                               * **[[Activity|Tab Activity]]**
                                    * [[Activity Models|Tab Activity Models]]
-                                        * **[[Activity Model|Tab Activity Model]]**
+                                         * **[[Activity Model|Tab Activity Model]]**
                 * [[Appliances| Tab Appliances]]
                     * **[[Appliance and Consumption Model|Tab Appliance and Consumption Model]]**
          * [[Simulations Parameters|Tab Simulations Parameters]]
