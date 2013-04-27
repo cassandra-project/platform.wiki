@@ -1,0 +1,1 @@
+![Installation form](https://dl.dropboxusercontent.com/u/24268848/NewInstallation.png)
