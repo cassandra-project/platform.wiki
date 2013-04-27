@@ -13,24 +13,24 @@ The libraries pane contains the User library tree and the Cassandra library tree
 The projects pane contains the projects of the user and has a tree form. The tree structure is as follows (with bold are the editable nodes):
 * [[Projects|Tab Projects]]
   * **[[Project|Tab Project]]**
-    * Scenarios
+    * [[Scenarios|Tab Scenarios]]
       * **[[Scenario|Tab Scenario]]**
-         * Installations
+         * [[Installations|Tab Installations]]
              * **[[Installation|Tab Installation]]**
-                 * Persons
+                 * [[Persons|Tab Persons]]
                      * **[[Person|Tab Person]]**
-                         * Activities
+                         * [[Activities| Tab Activities]]
                               * **[[Activity|Tab Activity]]**
-                                   * Activity Models
+                                   * [[Activity Models|Tab Activity Models]]
                                         * **[[Activity Model|Tab Activity Model]]**
-                * Appliances
+                * [[Appliances| Tab Appliances]]
                     * **[[Appliance and Consumption Model|Tab Appliance and Consumption Model]]**
-         * Simulation Parameters
+         * [[Simulations Parameters|Tab Simulations Parameters]]
              * **[[Simulation Parameters|Tab Simulation Parameters]]**
-         * Pricing Schemes
+         * [[Pricing Schemes|Tab Pricing Schemes]]
              * **[[Pricing Scheme|Tab Pricing Scheme]]**
-    * Runs
-      * **[[Run|Tab Run]]**
+    * [[Runs|Tab Runs]]
+      * **[[Run|Run Window]]**
 
 Click on the links to see instructions about individuals entities. Each node upon double-click open in a new tab.
 
