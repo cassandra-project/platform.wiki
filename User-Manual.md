@@ -12,8 +12,8 @@ The libraries pane contains the User library tree and the Cassandra library tree
 
 The projects pane contains the projects of the user and has a tree form. The tree structure is as follows (with bold are the editable nodes):
 * [[Projects|Tab Projects]]
-  * **[[Project|Tab Project]]**
-    * [[Scenarios|Tab Scenarios]]
+   * **[[Project|Tab Project]]**
+       * [[Scenarios|Tab Scenarios]]
        * **[[Scenario|Tab Scenario]]**
           * [[Installations|Tab Installations]]
               * **[[Installation|Tab Installation]]**
