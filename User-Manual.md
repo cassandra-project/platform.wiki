@@ -10,26 +10,26 @@ The libraries pane contains the User library tree and the Cassandra library tree
 
 ![Workspace](https://dl.dropboxusercontent.com/u/24268848/Main.png)
 
-The projects pane contains the projects of the user and has a tree form. The tree structure is as follows (with bold are the editable nodes):
-* [[Projects|Tab Projects]]
-   * **[[Project|Tab Project]]**
-       * [[Scenarios|Tab Scenarios]]
-       * **[[Scenario|Tab Scenario]]**
-          * [[Installations|Tab Installations]]
-              * **[[Installation|Tab Installation]]**
-                  * [[Persons|Tab Persons]]
-                      * **[[Person|Tab Person]]**
-                          * [[Activities| Tab Activities]]
-                               * **[[Activity|Tab Activity]]**
-                                     * [[Activity Models|Tab Activity Models]]
-                                          * **[[Activity Model|Tab Activity Model]]**
+The projects pane contains the projects of the user and has a tree form. The tree structure is as follows (with bold are the editable nodes): [[Projects|Tab Projects]]
+
+* **[[Project|Tab Project]]**
+   * [[Scenarios|Tab Scenarios]]
+      * **[[Scenario|Tab Scenario]]**
+         * [[Installations|Tab Installations]]
+            * **[[Installation|Tab Installation]]**
+               * [[Persons|Tab Persons]]
+                  * **[[Person|Tab Person]]**
+                     * [[Activities| Tab Activities]]
+                         * **[[Activity|Tab Activity]]**
+                             * [[Activity Models|Tab Activity Models]]
+                                 * **[[Activity Model|Tab Activity Model]]**
                 * [[Appliances| Tab Appliances]]
                     * **[[Appliance and Consumption Model|Tab Appliance and Consumption Model]]**
          * [[Simulations Parameters|Tab Simulations Parameters]]
              * **[[Simulation Parameters|Tab Simulation Parameters]]**
          * [[Pricing Schemes|Tab Pricing Schemes]]
              * **[[Pricing Scheme|Tab Pricing Scheme]]**
-    * [[Runs|Tab Runs]]
+   * [[Runs|Tab Runs]]
       * **[[Run|Run Window]]**
 
 Click on the links to see instructions about individuals entities. Each node upon double-click open in a new tab.
