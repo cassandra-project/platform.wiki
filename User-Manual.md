@@ -14,15 +14,15 @@ The projects pane contains the projects of the user and has a tree form. The tre
 * [[Projects|Tab Projects]]
   * **[[Project|Tab Project]]**
     * [[Scenarios|Tab Scenarios]]
-      * **[[Scenario|Tab Scenario]]**
-         * [[Installations|Tab Installations]]
-             * **[[Installation|Tab Installation]]**
-                 * [[Persons|Tab Persons]]
-                     * **[[Person|Tab Person]]**
-                         * [[Activities| Tab Activities]]
-                              * **[[Activity|Tab Activity]]**
-                                   * [[Activity Models|Tab Activity Models]]
-                                         * **[[Activity Model|Tab Activity Model]]**
+       * **[[Scenario|Tab Scenario]]**
+          * [[Installations|Tab Installations]]
+              * **[[Installation|Tab Installation]]**
+                  * [[Persons|Tab Persons]]
+                      * **[[Person|Tab Person]]**
+                          * [[Activities| Tab Activities]]
+                               * **[[Activity|Tab Activity]]**
+                                     * [[Activity Models|Tab Activity Models]]
+                                          * **[[Activity Model|Tab Activity Model]]**
                 * [[Appliances| Tab Appliances]]
                     * **[[Appliance and Consumption Model|Tab Appliance and Consumption Model]]**
          * [[Simulations Parameters|Tab Simulations Parameters]]
