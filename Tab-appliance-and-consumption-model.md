@@ -1,1 +1,0 @@
-![Appliance form](https://dl.dropboxusercontent.com/u/24268848/NewAppliance.png)
