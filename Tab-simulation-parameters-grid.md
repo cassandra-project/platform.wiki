@@ -1,0 +1,1 @@
+![Simulation parameters grid](http://dl.dropboxusercontent.com/u/24268848/SimulationMain.png)
