@@ -1,16 +1,16 @@
-This is a guide for using the Cassandra platform. It is assumed that you have the necessary credentials to enter the system.
+This is a guide for using the Cassandra platform. A working version of the platform is located at: [https://160.40.50.233:8443/cassandra/app.html](https://160.40.50.233:8443/cassandra/app.html). This guide assumes that the user has the necessary credentials to enter the system, since there is no registration procedure. In the other case, contact the system administrator.
 
 The Cassandra platform user interface is separated into three panes:
 
-1. The projects' pane,
-2. the working pane and the
-3. libraries pane.
+1. The projects' or workspace pane, at the left of the screen,
+2. the working pane at the middle of the screen and the
+3. libraries pane on the right part of the screen.
 
-The libraries pane contains the User library tree and the Cassandra library tree.
+The libraries pane includes both the User library tree and the Cassandra library tree.
 
 ![Workspace](https://dl.dropboxusercontent.com/u/24268848/Main.png)
 
-The projects pane contains the projects of the user and has a tree form. The tree structure is as follows (with bold are the editable nodes): [[Projects|Tab Projects]]
+The workspace pane holds the [[Projects|Tab Projects]] of the user in a tree structure as follows: 
 
 * **[[Project|Tab Project]]**
    * [[Scenarios|Tab Scenarios]]
@@ -25,14 +25,14 @@ The projects pane contains the projects of the user and has a tree form. The tre
                                  * **[[Activity Model|Tab Activity Model]]**
                 * [[Appliances| Tab Appliances]]
                     * **[[Appliance and Consumption Model|Tab Appliance and Consumption Model]]**
-         * [[Simulations Parameters|Tab Simulations Parameters]]
+         * [[Simulation Parameters|Tab Simulation Parameters Grid]]
              * **[[Simulation Parameters|Tab Simulation Parameters]]**
          * [[Pricing Schemes|Tab Pricing Schemes]]
              * **[[Pricing Scheme|Tab Pricing Scheme]]**
    * [[Runs|Tab Runs]]
       * **[[Run|Run Window]]**
 
-Click on the links to see instructions about individuals entities. Each node upon double-click open in a new tab.
+Click on the links to see instructions about individuals entities. Each node opens in a tab on the working pane upon double-clicking on it.
 
 ## Libraries
 
