@@ -10,38 +10,51 @@ The libraries pane includes both the User library tree and the Cassandra library
 
 ![Workspace](https://dl.dropboxusercontent.com/u/24268848/Main.png)
 
-The workspace pane holds the [[Projects|Tab Projects]] of the user in a tree structure as follows: 
+The workspace pane holds the projects of the user in a tree structure as follows: 
 
-* **[[Project|Tab Project]]**
-   * [[Scenarios|Tab Scenarios]]
-      * **[[Scenario|Tab Scenario]]**
-         * [[Installations|Tab Installations]]
-            * **[[Installation|Tab Installation]]**
-               * [[Persons|Tab Persons]]
-                  * **[[Person|Tab Person]]**
-                     * [[Activities| Tab Activities]]
-                         * **[[Activity|Tab Activity]]**
-                             * [[Activity Models|Tab Activity Models]]
-                                 * **[[Activity Model|Tab Activity Model]]**
-                * [[Appliances| Tab Appliances]]
-                    * **[[Appliance and Consumption Model|Tab Appliance and Consumption Model]]**
-         * [[Simulation Parameters|Tab Simulation Parameters Grid]]
-             * **[[Simulation Parameters|Tab Simulation Parameters]]**
-         * [[Pricing Schemes|Tab Pricing Schemes]]
-             * **[[Pricing Scheme|Tab Pricing Scheme]]**
-   * [[Runs|Tab Runs]]
-      * **[[Run|Run Window]]**
+* [[Projects|Tab Projects]]
+* [[Project|Tab Project]]
+* [[Scenarios|Tab Scenarios]]
+* [[Scenario|Tab Scenario]]
+* [[Installations|Tab Installations]]
+* [[Installation|Tab Installation]]
+* [[Persons|Tab Persons]]
+* [[Person|Tab Person]]
+* [[Activities| Tab Activities]]
+* [[Activity|Tab Activity]]
+* [[Activity Models|Tab Activity Models]]
+* [[Activity Model|Tab Activity Model]]
+* [[Appliances| Tab Appliances]]
+* [[Appliance and Consumption Model|Tab Appliance and Consumption Model]]
+* [[Simulation Parameters (Grid)|Tab Simulation Parameters Grid]]
+* [[Simulation Parameters (Form)|Tab Simulation Parameters]]
+* [[Pricing Schemes|Tab Pricing Schemes]]
+* [[Pricing Scheme|Tab Pricing Scheme]]
+* [[Runs|Tab Runs]]
+* [[Run|Run Window]]
 
 Click on the links to see instructions about individuals entities. Each node opens in a tab on the working pane upon double-clicking on it.
 
 ## Libraries
 
-The libraries (User and Cassandra) contain models that can be drag'n'dropped into working scenarios to facilitate scenario building with pre-specified models. The User library is a read-write library, i.e. a library that the user can store and retrieve models, while the cassandra library is read-only. Both libraries contain models of: **Installations**, **Persons** and **Appliances**, along with their descendant nodes. Once a model is placed from a library into a scenario, a copy of the model is created under the scenario, which can be further customised according to user needs. The user can also store models produced in any scenario from the workspace into the user library for future use.
+The libraries (User and Cassandra) contain pre-specified models that can be drag'n'dropped into working scenarios to facilitate scenario building. The models are entities of type:
 
-## Usage
+* Installation (along with its Person and Appliance entities and their children entities),
+* Person (along with its children entities)
+* Appliance (along with its Consumption Model)
 
-1. The user creates a scenario
-2. The user specifies the simulation parameters
-3. The user runs the scenario from the simulation parameters form
-4. The user double-clicks on the run after it finishes in order to see the results of the simulation. The results open in a new tab.
-5. The user can also compare two runs by selecting two runs (pressing Ctrl while selecting) in the Runs tab and then by selecting the compare option from the menu of the tab.
+The User library is a read-write library, i.e. a library that the user can store and retrieve models, while the Cassandra library is read-only. 
+
+Once a model is placed from a library into a scenario, a copy of the entity is created under the scenario, which can be further customised according to user needs. The user can also store models produced in any scenario from the workspace into the user library for future use.
+
+![Library](http://dl.dropboxusercontent.com/u/24268848/CassandraLibrary.png)
+
+## Usage workflow
+
+The main usage workflow is as follows:
+
+1. The user creates a scenario, that is setups all the necessary entities and their properties: Installations, Persons, Appliances, Activities, Activity Models etc.
+2. The user specifies the simulation parameters.
+3. The user runs the scenario.
+4. The user double-clicks on the run after it finishes in order to see the results of the simulation. The results open in a new tab on the browser window.
+5. The user can also compare two runs by selecting two runs (pressing Ctrl while selecting) in the Runs grid tab and then by selecting the compare option from the menu.
