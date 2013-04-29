@@ -12,11 +12,11 @@ The libraries pane includes both the User library tree and the Cassandra library
 
 The workspace pane holds the projects of the user in a tree structure as follows: 
 
-* [[Projects|Tab Projects]]
+* [[Projects|Projects grid]]
 * [[Project|Tab Project]]
-* [[Scenarios|Tab Scenarios]]
+* [[Scenarios|Scenarios grid]]
 * [[Scenario|Tab Scenario]]
-* [[Installations|Tab Installations]]
+* [[Installations|Installations grid]]
 * [[Installation|Tab Installation]]
 * [[Persons|Tab Persons]]
 * [[Person|Tab Person]]
