@@ -1,1 +1,0 @@
-![Simulation parameters form](https://dl.dropboxusercontent.com/u/24268848/NewSimulation.png)
