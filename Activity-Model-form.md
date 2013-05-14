@@ -21,6 +21,6 @@ The user can select between several types of distributions:
 * Normal Distribution, and
 * Gaussian Mixture Models.
 
-![Activity Model form 1](https://dl.dropboxusercontent.com/u/24268848/NewActivity1.png)
+![Activity Model form 1](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledActivityModelForm1.png)
 
-![Activity model form 2](https://dl.dropboxusercontent.com/u/24268848/NewActivityModel2.png)
+![Activity model form 2](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledActivityModelForm2.png)
