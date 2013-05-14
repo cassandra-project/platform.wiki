@@ -168,6 +168,7 @@ In boldface characters the branches mostly used by developers. The other branche
 * `git checkout develop`
 * `git merge --no-ff release-1.2`
 * `git branch -d release-1.2`
+* `git push origin 1.2` or `git push origin --tags`
 
 ### Hotfix branches
 **NB: only if fixes need to be made at old releases**
