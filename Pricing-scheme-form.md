@@ -9,7 +9,7 @@
 * ``Fixed Charge``: fixed charge for every billing cycle
 * ``Levels``: pairs of price and energy levels
 
-![Pricing scalr](https://dl.dropboxusercontent.com/u/24268848/PricingScalar.png)
+![Pricing scalr](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledPricingForm.png)
 
 ### Scalar Energy Pricing Time Zones Properties
 
