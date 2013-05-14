@@ -5,4 +5,4 @@ When creating/editing an activity, the user enters the following:
 * ``Type``: the type of the activity
 * ``Description``: a short description of the activity
 
-![Activity form](https://dl.dropboxusercontent.com/u/24268848/NewActivity.png)
+![Activity form](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledActivityForm.png)
