@@ -9,4 +9,4 @@ When creating/editing an installation, the user enters the following:
 * ``Lat``: the latitude of the installation's geolocation
 * ``Long``: the longitude of the installation's geolocation
 
-![Installation form](https://dl.dropboxusercontent.com/u/24268848/NewInstallation.png)
+![Installation form](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledInstallationForm.png)
