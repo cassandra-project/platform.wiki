@@ -17,4 +17,4 @@ and with respect to the consumption model:
 * ``P-Expression``: the expression that provides the active power curve
 * ``Q-Expression``: the expression that provides the re-active power curve
 
-![Appliance form](https://dl.dropboxusercontent.com/u/24268848/NewAppliance.png)
+![Appliance form](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledApplianceForm.png)
