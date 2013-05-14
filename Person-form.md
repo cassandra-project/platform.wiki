@@ -5,4 +5,4 @@ When creating/editing a person, the user enters the following:
 * ``Type``: the type of the person
 * ``Description``: a short description of the person
 
-![Person form](https://dl.dropboxusercontent.com/u/24268848/NewPerson.png)
+![Person form](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledPersonForm.png)
