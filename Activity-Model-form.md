@@ -16,10 +16,26 @@ To complete the activity model the user must provide the properties and paramete
 that is the probabilistic models of how long the activity takes, at what times it starts and how many times per day is executed.
 
 The user can select between several types of distributions:
-* Uniform Distribution,
-* Histogram,
-* Normal Distribution, and
-* Gaussian Mixture Models.
+* ``Uniform Distribution``,
+* ``Histogram``,
+* ``Normal Distribution``, and
+* ``Gaussian Mixture Models``.
+
+For ``Histogram`` one needs to insert values: 
+
+    [1,2,3,4...]
+
+For the ``Uniform Distribution`` one needs to insert an expression with ``start`` and ``end`` values:
+
+    [{"start":100,"end":200}]
+
+For the ``Normal Distribution`` one needs to insert an expression with ``mean`` and ``std`` values:
+
+    [{"mean":45,"std":10}]
+
+Finally, for the ``Gaussian Mixture Models`` one needs to insert tuples of ``w``, ``mean`` and ``std``:
+
+    [{"w":1 , "mean":45,"std":10}, {"w":1 , "mean":100,"std":10}]
 
 ![Activity Model form 1](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledActivityModelForm1.png)
 
