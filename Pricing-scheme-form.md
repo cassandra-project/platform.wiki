@@ -18,6 +18,7 @@
 * ``Description``: a short description of the scheme
 * ``Billing Cycle``: in days
 * ``Fixed Charge``: fixed charge for every billing cycle
+* ``Offpeak Price``: The price during offpeak hours
 * ``Levels``: pairs of price and energy levels
 * ``Offpeak``: define the offpeak hours of pricing
 
