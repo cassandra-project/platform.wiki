@@ -154,9 +154,7 @@ The _tests_ folder will contain scripts for testing the RESTful API.
 
 # Curl
 
-If you use 'curl' for testing the RESTful protocol then the following examples are useful. Use the '-k' option to allow connections to SSL sites without certs. To get the user's project you need to add authentication credentials: 
-
-    curl -k --user name:password https://localhost:8443/cassandra/api/prj 
+If you use 'curl' for testing the RESTful protocol then the following examples are useful:
 
 ## GET
 
@@ -173,3 +171,19 @@ If you use 'curl' for testing the RESTful protocol then the following examples a
 ## DELETE
 
      curl -k -i -X DELETE https://localhost:8443/cassandra/api/app/500d2108e4b04cef9589f6ca
+
+## SSL
+
+Use the '-k' option to allow connections to SSL sites without certs. 
+
+## Projects
+
+To get the user's project you need to add authentication credentials: 
+
+    curl -k --user name:password https://localhost:8443/cassandra/api/prj 
+
+## Users
+
+To get the user id of a user to be later used for posting a new project:
+
+    curl -k -i --user name:password https://localhost:8443/cassandra/api/usr
