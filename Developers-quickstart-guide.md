@@ -7,6 +7,7 @@ The development tools used in this guide are:
 * Apache Tomcat 7
 * MongoDB
 * github
+* curl
 
 # MongoDB In Ubuntu
 
@@ -150,3 +151,25 @@ and you should observe a json document
 # Structure
 All web content should be placed under the _WebContent_ folder and all Java classes under the _src_ folder.
 The _tests_ folder will contain scripts for testing the RESTful API.
+
+# Curl
+
+If you use 'curl' for testing the RESTful protocol then the following examples are useful. Use the '-k' option to allow connections to SSL sites without certs. To get the user's project you need to add authentication credentials: 
+
+    curl -k --user name:password https://localhost:8443/cassandra/api/prj 
+
+## GET
+
+     curl -k -i -X GET https://localhost:8443/cassandra/api/app/500d14b9e4b087bdfeda0901
+
+## POST
+
+     curl -k -i --data @tv.json --header Content-type:application/json https://localhost:8443/cassandra/api/app
+
+## PUT
+
+     curl -k -i -X PUT --data @tv.json --header Content-type:application/json https://localhost:8443/cassandra/api/app/500d2108e4b04cef9589f6ca
+
+## DELETE
+
+     curl -k -i -X DELETE https://localhost:8443/cassandra/api/app/500d2108e4b04cef9589f6ca
