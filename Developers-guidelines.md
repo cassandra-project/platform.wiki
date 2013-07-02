@@ -11,6 +11,7 @@ List of technologies used in the development of the CASSANDRA platform:
 * Continuous Integration
 * Logging
 * Design Patterns
+* Issues in github
 
 ##Java
 Programming in Java should follow **strictly** the [Java code conventions document](http://www.oracle.com/technetwork/java/codeconv-138413.html), while for writing javadoc comments one can use this [How To guide](http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html).
@@ -244,3 +245,11 @@ Egit is not a very good idea based on our development process and shell (Mac/Uni
 ## Design Patterns
 
 Where appropriate we will use [software design patterns](http://en.wikipedia.org/wiki/Software_design_pattern#Classification_and_list).
+
+## Issues in github
+
+When you discover a bug in the platform, put it as an issue with a simple but informative title and in the description write:
+
+- How to reproduce the bug in details and how often it appears
+- What should have happened at least in your opinion
+- What actually happened
