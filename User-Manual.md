@@ -4,7 +4,7 @@ This is the electronic version of the [user manual](https://github.com/cassandra
 
 The platform is user oriented in the sense that each user has her own workspace consisting of her own projects and a private user library. Before entering the platform the user should be authorized by the system using the necessary credentials (username and password).
 
-![Login](Login.png)
+![Login](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/Login.png)
 
 The user should contact the system administrator in order to acquire the credentials since there is no self-registration procedure.
 
@@ -18,7 +18,7 @@ The Cassandra platform user interface is separated into three panes:
 
 The libraries pane includes both the User library tree and the Cassandra library tree.
 
-![Workspace](Workspace.png)
+![Workspace](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/Workspace.png)
 
 The workspace pane holds the projects of the user in a tree structure as follows: 
 
@@ -43,7 +43,7 @@ The workspace pane holds the projects of the user in a tree structure as follows
 * [[Runs|Runs grid]] (Level 2)
 * [[Run|Run Window]] (Level 3)
 
-Click on the links to see instructions about individuals entities. Each node opens in a tab on the working pane upon double-clicking on it.
+Each tree node, represents an entity. Click on the links to see instructions about individuals entities. Each node opens in a tab on the working pane upon double-clicking on it.
 
 ## Libraries
 
@@ -52,19 +52,22 @@ The libraries (User and Cassandra) contain pre-specified models that can be drag
 * Installation (along with its Person and Appliance entities and their children entities),
 * Person (along with its children entities)
 * Appliance (along with its Consumption Model)
+* Activity Models (along with their Distributions)
 
 The User library is a read-write library, i.e. a library that the user can store and retrieve models, while the Cassandra library is read-only. 
 
-Once a model is placed from a library into a scenario, a copy of the entity is created under the scenario, which can be further customised according to user needs. The user can also store models produced in any scenario from the workspace into the user library for future use.
+Once a model is placed from a library into a scenario or vice-versa, a copy of the entity is created under the scenario, which can be further customised according to user needs. The user can also store models produced in any scenario from the workspace into the user library for future use. The cassandra library is updated by system administrators only.
 
-![Library](http://dl.dropboxusercontent.com/u/24268848/CassandraLibrary.png)
+![Libraries](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/Libraries.png)
 
 ## Usage workflow
 
 The main usage workflow is as follows:
 
-1. The user creates a scenario, that is setups all the necessary entities and their properties: Installations, Persons, Appliances, Activities, Activity Models etc.
+1. The user creates a scenario under a project and setups all the necessary entities and along with their properties: Installations, Persons, Appliances, Activities, Activity Models etc.
 2. The user specifies the simulation parameters.
 3. The user runs the scenario.
 4. The user double-clicks on the run after it finishes in order to see the results of the simulation. The results open in a new tab on the browser window.
 5. The user can also compare two runs by selecting two runs (pressing Ctrl while selecting) in the Runs grid tab and then by selecting the compare option from the menu.
+
+In future releases of the platform, it will be possible to automatically compute model parameters based on measurements obtained from actual consumer installations. This will allow analysis of consumption, as well as the accurate simulation of a range of ‘what if’ type scenarios. The Training and Response module ([source](https://github.com/cassandra-project/training), manual) will be responsible for this process.
