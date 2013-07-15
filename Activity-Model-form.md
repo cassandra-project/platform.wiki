@@ -4,7 +4,10 @@ When creating/editing an activity model, the user enters the following:
 * ``Name``: the name of the activity model
 * ``Type``: the type of the activity model
 * ``Description``: a short description of the activity model
-* ``Day type``: the day type the activity model corresponds to: ``Working`` or ``Non-Working`` day
+* ``Day type``: the day type the activity model corresponds to: 
+   * ``any`` day
+   * ``weekday`` or ``weekend``
+   * ``
 * ``Shiftable``: whether the activity model can be considered shiftable or not
 
 For every activity model the user can drag-n-drop appliances that belong to the specific activity model.
@@ -37,6 +40,8 @@ Finally, for the ``Gaussian Mixture Models`` one needs to insert tuples of ``w``
 
     [{"w":1 , "mean":45,"std":10}, {"w":1 , "mean":100,"std":10}]
 
-![Activity Model form 1](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledActivityModelForm1.png)
+![Activity model form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ActivityModelForm.png)
 
-![Activity model form 2](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledActivityModelForm2.png)
+![Activity model form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ActivityModelForm2.png)
+
+Back to [[User Manual|User Manual]]
