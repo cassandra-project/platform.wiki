@@ -4,7 +4,7 @@ This is the electronic version of the [user manual](https://github.com/cassandra
 
 The platform is user oriented in the sense that each user has her own workspace consisting of her own projects and a private user library. Before entering the platform the user should be authorized by the system using the necessary credentials (username and password).
 
-![Login](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/Login.png)
+![Login](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/Login.png)
 
 The user should contact the system administrator in order to acquire the credentials since there is no self-registration procedure.
 
