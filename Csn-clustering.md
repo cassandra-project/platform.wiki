@@ -133,6 +133,39 @@ curl -k -i    --header Content-type:application/json --header dbname:51c34c7a712
 ```
 
 
+# READ ClusterID of a node
+
+    GET /api/csnclusterofnode |  index
+
+example: 
+
+curl -k -i    --header Content-type:application/json --header dbname:51c34c7a712efe578ab670f6 'https://localhost:8443/cassandra/api/csnclusterofnode?csnnode_id=51dd2b65e4b06c9eb5702d09&clusters_id=51dd2e10e4b080a6f1ea30cd'
+
+Retrieves the CSN cluster for an Installation
+
+**Consumes:** Route, Parameter
+
+**Produces:** JSON
+
+```json
+{
+  "success": true,
+  "message": "CSN cluster of node retrieved successfully",
+  "size": 1,
+  "data": [
+    {
+      "_id": "51dd2e10e4b080a6f1ea30d2",
+      "node_id": "51dd2b65e4b06c9eb5702d09",
+      "cluster": "cluster_0",
+      "graph_id": "51dd2b63e4b06c9eb5702cf9",
+      "clustersid": "51dd2e10e4b080a6f1ea30cd"
+    }
+  ]
+}
+```
+
+
+
 Deletes the existing _Clustering_ .
 
 example: 
