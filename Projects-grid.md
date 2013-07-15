@@ -2,6 +2,6 @@ The workspace consists of Projects. Every project contains scenarios relevant to
 
 By double-clicking the Projects node, the user can see in a grid the projects of the workspace. The available commands are to create a new one and edit or delete an existing one, by first selecting the corresponding row and then pressing either edit or delete. The user can also edit a project by double clicking the corresponding row. A similar grid exists for all other entities that lie under each Project as well.
 
-![Projects grid](ProjectsGrid.png)
+![Projects grid](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ProjectsGrid.png)
 
 Back to [[User Manual|User Manual]]
