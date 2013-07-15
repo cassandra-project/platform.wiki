@@ -40,6 +40,8 @@ The workspace pane holds the projects of the user in a tree structure as follows
 * [[Simulation Parameters (Form)|Simulation Parameters form]] (Level 5)
 * [[Pricing Schemes|Pricing Schemes grid]] (Level 4)
 * [[Pricing Scheme|Pricing Scheme form]] (Level 5)
+* [[Demographics (Grid)|Demographics grid]] (Level 4)
+* [[Demographics (Form)|Demographics form]] (Level 5)
 * [[Runs|Runs grid]] (Level 2)
 * [[Run|Run Window]] (Level 3)
 
