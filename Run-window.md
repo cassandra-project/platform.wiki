@@ -6,4 +6,6 @@ When double-clicking a run, the platform open a new tab in the browser where the
    * Energy consumed
    * Cost
 
-![Run window](https://dl.dropboxusercontent.com/u/24268848/Run.png)
+![Run](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/Run.png)
+
+Back to [[User Manual|User Manual]]
