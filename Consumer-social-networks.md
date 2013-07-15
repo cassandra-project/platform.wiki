@@ -31,4 +31,3 @@ Creates a new _Graph_ based on the graph creation parameters. Schema: Graph.sche
     "NumberOfNodes": 3,
     "NumberOfEdges": 1
   }
-}
