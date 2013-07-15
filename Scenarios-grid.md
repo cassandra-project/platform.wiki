@@ -2,4 +2,6 @@ Scenarios enclose information about electrical loads, consumers and their behavi
 
 By double-clicking the Scenarios node, the user can see in a grid the scenarios of the project. The available commands are to create a new one and edit or delete an existing one, by first selecting the corresponding line and then pressing either edit or delete.
 
-![Scenarios grid](ScenariosGrid.png)
+![Scenarios grid](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ScenariosGrid.png)
+
+Back to [[User Manual|User Manual]]
