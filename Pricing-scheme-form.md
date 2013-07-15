@@ -49,3 +49,5 @@
 * ``Additional cost``: The price of additional energy
 
 ![Pricing all inclusive](https://dl.dropboxusercontent.com/u/24268848/PricingAllInclusive.png)
+
+Back to [[User Manual|User Manual]]
