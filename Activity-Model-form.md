@@ -44,4 +44,6 @@ Finally, for the ``Gaussian Mixture Models`` one needs to insert tuples of ``w``
 
 ![Activity model form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ActivityModelForm2.png)
 
+Under normal system operation, these distributions will be automatically computed via measurements obtained from the actual installation, or by altering an Activity Model found in the Libraries. 
+
 Back to [[User Manual|User Manual]]
