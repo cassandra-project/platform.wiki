@@ -35,6 +35,17 @@ To better present the protocol we have separated it by the entities involved as 
 A list of object relations is available [[here|JSON-Key-References]]. To keep up to date with changes in the protocol one
 can subscribe to the [atom](https://github.com/cassandra-project/platform/wiki.atom) feed.
 
+# CSN
+[[Consumer Social Networks]]
+
+[[CSN Nodes]]
+
+[[CSN Edges]]
+
+[[CSN Clustering]]
+
+
+
 # TODO
 
 ## Demographics
