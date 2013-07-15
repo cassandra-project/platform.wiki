@@ -7,7 +7,8 @@ When creating/editing an activity model, the user enters the following:
 * ``Day type``: the day type the activity model corresponds to: 
    * ``any`` day
    * ``weekday`` or ``weekend``
-   * ``
+   * abbreviations of specific weekdays, i.e. ``[Mon, Tue, Sat]``
+   * specific days formated as ``1/12``, ``31/10`` etc.
 * ``Shiftable``: whether the activity model can be considered shiftable or not
 
 For every activity model the user can drag-n-drop appliances that belong to the specific activity model.
