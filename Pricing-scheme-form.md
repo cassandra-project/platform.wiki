@@ -1,6 +1,8 @@
 ## Create/Edit Pricing Schemes
 
-### Scalar Energy Pricing Properties
+### Scalar Energy Pricing 
+
+#### Properties
 
 * ``Name``: the name of the scheme
 * ``Type``: Scalar Energy Pricing
@@ -11,7 +13,22 @@
 
 ![Pricing scalr](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledPricingForm.png)
 
-### Scalar Energy Pricing Time Zones Properties
+#### Calculation
+
+For example:
+  * Billing cycle: 4 months
+  * Measured consumption: 1500 kWh
+  * Fixed charge: 15
+  * Price Level 1: [500 Kwh,0.06]
+  * Price Level 2: [400 Kwh,0.07]
+  * Price Level 3: [400 Kwh,0.08]
+  * Price Level 4: [0.1]
+     
+Cost = 0.06 * 500 + 0.07 * 400 + 0.08 * 400 + 0.01 * 200 + 15 = 125 
+
+### Scalar Energy Pricing Time Zones 
+
+#### Properties
 
 * ``Name``: the name of the scheme
 * ``Type``: Scalar Energy Pricing
@@ -24,7 +41,23 @@
 
 ![Pricing tz](https://dl.dropboxusercontent.com/u/24268848/PricingTz.png)
 
+#### Calculation
+
+For example:
+  * Billing cycle: 4 months
+  * Measured consumption: 1000 kWh in peak and 500 Kwh in off-peak
+  * Fixed charge: 15
+  * Price Level 1: [500 Kwh,0.06]
+  * Price Level 2: [400 Kwh,0.07]
+  * Price Level 3: [400 Kwh,0.08]
+  * Price Level 4: [0.1]
+  * Offpeak price: [0.05]
+     
+Cost = 0.06 * 500 + 0.07 * 400 + 0.08 * 100 + 0.05 * 500 + 15 = 105 
+
 ### Combined Energy and Power Pricing
+
+#### Properties
 
 * ``Name``: the name of the scheme
 * ``Type``: Scalar Energy Pricing
@@ -37,7 +70,18 @@
 
 ![Pricing power](https://dl.dropboxusercontent.com/u/24268848/PricingEnergyPower.png)
 
+For example:
+  * Billing cycle: 1 month
+  * Measured consumption: 350 kWh with contracted capacity of 10kW
+  * Fixed charge: 2
+  * Energy price: 0.08
+  * Power price: 2.5
+     
+Cost = 0.08 * 350 + 2.5 * 10  + 2 = 55
+
 ### All-inclusive pricing
+
+#### Properties
 
 * ``Name``: the name of the scheme
 * ``Type``: Scalar Energy Pricing
@@ -49,5 +93,17 @@
 * ``Additional cost``: The price of additional energy
 
 ![Pricing all inclusive](https://dl.dropboxusercontent.com/u/24268848/PricingAllInclusive.png)
+
+#### Calculation
+
+For example:
+  * Billing cycle: 1 month
+  * Fixed charge: 0
+  * Measured consumption: 300 kWh
+  * Fixed cost fo contracted kWh consumption: 20
+  * Energy price for additional consumption above the contracted: 0.25
+  * Contracted consumption: 200
+     
+Cost = 20 + 0.25 * 100 + 0  = 45
 
 Back to [[User Manual|User Manual]]
