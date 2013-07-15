@@ -9,4 +9,6 @@ When creating/editing simulation parameters, the user enters the following:
 * ``Notes``: notes on the simulation parameters set
 * ``Pricing Scheme``: the pricing scheme under which the energy consumption of the installations will be billed.
 
-![Simulation parameters form](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledSimParamsForm.png)
+![Sim Params form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/SimParamsForm.png)
+
+Back to [[User Manual|User Manual]]
