@@ -1,37 +1,47 @@
-This is a guide for using the Cassandra platform. A working version of the platform is located at: [https://160.40.50.233:8443/cassandra/app.html](https://160.40.50.233:8443/cassandra/app.html). This guide assumes that the user has the necessary credentials to enter the system, since there is no registration procedure. In the other case, contact the system administrator.
+This is the electronic version of the [user manual](https://github.com/cassandra-project/platform/wiki/User-Manual) of the Cassandra platform. The source code of the early prototype of the platform is located at: https://github.com/cassandra-project/platform. A working version of the platform is located at https://cassandra.iti.gr:8443/cassandra/app.html.
+
+## Authentication
+
+The platform is user oriented in the sense that each user has her own workspace consisting of her own projects and a private user library. Before entering the platform the user should be authorized by the system using the necessary credentials (username and password).
+
+![Login](Login.png)
+
+The user should contact the system administrator in order to acquire the credentials since there is no self-registration procedure.
+
+## Workspace
 
 The Cassandra platform user interface is separated into three panes:
 
-1. The projects' or workspace pane, at the left of the screen,
-2. the working pane at the middle of the screen and the
-3. libraries pane on the right part of the screen.
+1. The projects' or workspace pane, at the left of the screen (My Projects),
+2. the working pane at the middle of the screen (Main Panel) and the
+3. libraries pane on the right part of the screen (Libraries).
 
 The libraries pane includes both the User library tree and the Cassandra library tree.
 
-![Workspace](https://dl.dropboxusercontent.com/u/24268848/Main.png)
+![Workspace](Workspace.png)
 
 The workspace pane holds the projects of the user in a tree structure as follows: 
 
-* [[Projects|Projects grid]]
-* [[Project|Project form]]
-* [[Scenarios|Scenarios grid]]
-* [[Scenario|Scenario form]]
-* [[Installations|Installations grid]]
-* [[Installation|Installation form]]
-* [[Persons|Persons grid]]
-* [[Person|Person form]]
-* [[Activities|Activities grid]]
-* [[Activity|Activity form]]
-* [[Activity Models|Activity Models grid]]
-* [[Activity Model|Activity Model form]]
-* [[Appliances|Appliances grid]]
-* [[Appliance and Consumption Model|Appliance and Consumption Model form]]
-* [[Simulation Parameters (Grid)|Simulation Parameters Grid]]
-* [[Simulation Parameters (Form)|Simulation Parameters form]]
-* [[Pricing Schemes|Pricing Schemes grid]]
-* [[Pricing Scheme|Pricing Scheme form]]
-* [[Runs|Runs grid]]
-* [[Run|Run Window]]
+* [[Projects|Projects grid]] (Level 0)
+* [[Project|Project form]] (Level 1)
+* [[Scenarios|Scenarios grid]] (Level 2)
+* [[Scenario|Scenario form]] (Level 3)
+* [[Installations|Installations grid]] (Level 4)
+* [[Installation|Installation form]] (Level 5)
+* [[Persons|Persons grid]] (Level 6)
+* [[Person|Person form]] (Level 7)
+* [[Activities|Activities grid]] (Level 8)
+* [[Activity|Activity form]] (Level 9)
+* [[Activity Models|Activity Models grid]] (Level 10)
+* [[Activity Model|Activity Model form]] (Level 11)
+* [[Appliances|Appliances grid]] (Level 6)
+* [[Appliance and Consumption Model|Appliance and Consumption Model form]] (Level 7)
+* [[Simulation Parameters (Grid)|Simulation Parameters Grid]] (Level 4)
+* [[Simulation Parameters (Form)|Simulation Parameters form]] (Level 5)
+* [[Pricing Schemes|Pricing Schemes grid]] (Level 4)
+* [[Pricing Scheme|Pricing Scheme form]] (Level 5)
+* [[Runs|Runs grid]] (Level 2)
+* [[Run|Run Window]] (Level 3)
 
 Click on the links to see instructions about individuals entities. Each node opens in a tab on the working pane upon double-clicking on it.
 
