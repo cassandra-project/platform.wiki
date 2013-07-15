@@ -9,4 +9,10 @@ When creating/editing an installation, the user enters the following:
 * ``Lat``: the latitude of the installation's geolocation
 * ``Long``: the longitude of the installation's geolocation
 
-![Installation form](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledInstallationForm.png)
+Each scenario should be consisted of at least one complete person and appliance.
+
+![Scenario form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/InstallationForm.png)
+
+![Scenario form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/InstallationForm2.png)
+
+Back to [[User Manual|User Manual]]
