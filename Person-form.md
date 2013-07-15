@@ -5,4 +5,8 @@ When creating/editing a person, the user enters the following:
 * ``Type``: the type of the person
 * ``Description``: a short description of the person
 
-![Person form](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledPersonForm.png)
+![Person form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/PersonForm.png)
+
+![Person form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/PersonForm2.png)
+
+Back to [[User Manual|User Manual]]
