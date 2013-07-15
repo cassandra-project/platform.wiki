@@ -91,6 +91,54 @@ Retrieves the CSN clusters for a Run
 }
 ```
 
+# READ CSN Edges Removed (Only for Edgebetweenness clusterer)
+
+    GET /api/csnedgesremoved |  index
+
+example: 
+
+curl -k -i    --header Content-type:application/json --header dbname:51c34c7a712efe578ab670f6 'https://localhost:8443/cassandra/api/csnedgesremoved/51dd99ece4b00484089d9f5d'
+
+Retrieves the CSN edges removed from the Edgebetweennness clusterer
+
+**Consumes:** Route, Parameter
+
+**Produces:** JSON
+
+```json
+{
+  "success": true,
+  "message": "CSN edges removed from edge betweenness clusterer retrieved successfully",
+  "size": 4,
+  "data": [
+    {
+      "_id": "51dd99ece4b00484089d9f7f",
+      "edge_id": "51dd2b66e4b06c9eb5702d24",
+      "graph_id": "51dd2b63e4b06c9eb5702cf9",
+      "clustersid": "51dd99ece4b00484089d9f5d"
+    },
+    {
+      "_id": "51dd99ece4b00484089d9f80",
+      "edge_id": "51dd2b67e4b06c9eb5702d43",
+      "graph_id": "51dd2b63e4b06c9eb5702cf9",
+      "clustersid": "51dd99ece4b00484089d9f5d"
+    },
+    {
+      "_id": "51dd99ece4b00484089d9f81",
+      "edge_id": "51dd2b67e4b06c9eb5702d79",
+      "graph_id": "51dd2b63e4b06c9eb5702cf9",
+      "clustersid": "51dd99ece4b00484089d9f5d"
+    },
+    {
+      "_id": "51dd99ece4b00484089d9f82",
+      "edge_id": "51dd2b67e4b06c9eb5702d3f",
+      "graph_id": "51dd2b63e4b06c9eb5702cf9",
+      "clustersid": "51dd99ece4b00484089d9f5d"
+    }
+  ]
+}
+```
+
 # DELETE Clustering
 
     DELETE /api/csnclusters_id/{csncluster_id} | delete
