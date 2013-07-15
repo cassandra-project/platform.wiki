@@ -3,6 +3,12 @@
 When creating/editing a scenario, the user enters the following:
 * ``Name``: the name of the scenario
 * ``Notes``: a short description of the scenario
-* ``Setup``: a selection between ``Static`` and ``Dynamic`` scenario setups. In the ``Static`` case the user builds the scenario step-by-step (probably the best choice for the pilot cases), while in the ``Dynamic`` case the user enters demographic data and the platform populates installations based on those demographics.
+* ``Setup``: a selection between ``Static`` and ``Dynamic`` scenario setups. In the ``Static`` case the user builds the scenario step-by-step (probably the best choice for small scenarios, or for larger scenarios with available measurements), while in the ``Dynamic`` case the user enters demographic data and the platform populates installations based on those demographics.
 
-![Scenario form](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledScenarioForm.png)
+![Scenario form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ScenarioForm.png)
+
+In a complete scenario, the user can observe pie charts with statics on the person and the appliances comprising the scenario.
+
+![Scenario form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ScenarioForm2.png)
+
+Back to [[User Manual|User Manual]]
