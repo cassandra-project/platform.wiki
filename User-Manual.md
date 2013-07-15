@@ -68,6 +68,7 @@ The main usage workflow is as follows:
 2. The user specifies the simulation parameters.
 3. The user runs the scenario.
 4. The user double-clicks on the run after it finishes in order to see the results of the simulation. The results open in a new tab on the browser window.
-5. The user can also compare two runs by selecting two runs (pressing Ctrl while selecting) in the Runs grid tab and then by selecting the compare option from the menu.
+5. The user can run alternative scenarios by changing for example Appliances, Activity Models, Pricing Schemes etc.
+6. The user can also compare two runs by selecting two runs (pressing Ctrl while selecting) in the Runs grid tab and then by selecting the compare option from the menu.
 
 In future releases of the platform, it will be possible to automatically compute model parameters based on measurements obtained from actual consumer installations. This will allow analysis of consumption, as well as the accurate simulation of a range of ‘what if’ type scenarios. The Training and Response module ([source](https://github.com/cassandra-project/training), manual) will be responsible for this process.
