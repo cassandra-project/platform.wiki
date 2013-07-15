@@ -58,7 +58,7 @@ The libraries (User and Cassandra) contain pre-specified models that can be drag
 
 The User library is a read-write library, i.e. a library that the user can store and retrieve models, while the Cassandra library is read-only. 
 
-Once a model is placed from a library into a scenario or vice-versa, a copy of the entity is created under the scenario, which can be further customised according to user needs. The user can also store models produced in any scenario from the workspace into the user library for future use. The cassandra library is updated by system administrators only.
+Once a model is placed from a library into a scenario or vice-versa, a copy of the entity is created under the scenario, which can be further customised according to user needs. The user can also store models produced in any scenario from the workspace into the user library for future use. The cassandra library is updated by system administrators only. In general copies are recursive (deep copy), that is they copy recursively all the entities under the entity being drag'n'dropped. If you want a shallow copy then the ``Shift`` key must be pressed and hold while dragging and dropping an entity. In the special case of an Activity Model, if the appliances are not copied as well (i.e. via a deep copy of an installation) the appliances of the activity model are dropped.
 
 ![Libraries](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/Libraries.png)
 
