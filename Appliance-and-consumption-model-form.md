@@ -36,6 +36,8 @@ Tuples p1 and p2 will be executed for n1 timesteps and then p3 tuple for n2 time
 
     {"n":0,"params":[{"n":1,"values":[{"p":140,"d":20,"s":0},{"p":117,"d":18,"s":0},{"p":0,"d":73,"s":0}]}]} 
 
+Every appliance should have a consumption model.
+
 ![Appliance form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ApplianceForm.png)
 
 ![Appliance form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ApplianceForm2.png)
