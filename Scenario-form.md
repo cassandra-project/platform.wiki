@@ -1,9 +1,7 @@
-## Create/Edit Scenario Form
-
 When creating/editing a scenario, the user enters the following:
 * ``Name``: the name of the scenario
 * ``Notes``: a short description of the scenario
-* ``Setup``: a selection between ``Static`` and ``Dynamic`` scenario setups. In the ``Static`` case the user builds the scenario step-by-step (probably the best choice for small scenarios, or for larger scenarios with available measurements), while in the ``Dynamic`` case the user enters demographic data and the platform populates installations based on those demographics.
+* ``Setup``: a selection between ``Static`` and ``Dynamic`` scenario setups. In the ``Static`` case the user builds the scenario step-by-step (probably the best choice for small scenarios, or for larger scenarios with available measurements), while in the ``Dynamic`` case [[the user enters demographic data|Demographics form]] and the platform populates installations based on those [[demographics|Demographics grid]].
 
 Each scenario should have at least on complete installation and simulation parameters set so that it can be simulated.
 
