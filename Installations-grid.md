@@ -2,6 +2,6 @@ By double-clicking the Installations node, the user can see in a grid the instal
 
 The available commands are to create a new one and edit or delete an existing one, by first selecting the corresponding row and then pressing either edit or delete.
 
-![Installations grid](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/InstallationsGrid.png)
+![Installations grid](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/InstallationsGrid.png)
 
 Back to [[User Manual|User Manual]]
