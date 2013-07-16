@@ -38,8 +38,8 @@ Tuples p1 and p2 will be executed for n1 timesteps and then p3 tuple for n2 time
 
 Every appliance should have a consumption model.
 
-![Appliance form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ApplianceForm.png)
+![Appliance form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/ApplianceForm.png)
 
-![Appliance form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ApplianceForm2.png)
+![Appliance form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/ApplianceForm2.png)
 
 Back to [[User Manual|User Manual]]
