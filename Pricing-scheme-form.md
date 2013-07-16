@@ -24,8 +24,7 @@ For example:
   * Price Level 3: [400 Kwh,0.08]
   * Price Level 4: [0.1]
      
-
-      Cost = 0.06 * 500 + 0.07 * 400 + 0.08 * 400 + 0.01 * 200 + 15 = 125 
+``Cost = 0.06 * 500 + 0.07 * 400 + 0.08 * 400 + 0.01 * 200 + 15 = 125``
 
 ### Scalar Energy Pricing Time Zones 
 
