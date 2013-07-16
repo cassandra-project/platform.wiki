@@ -104,25 +104,21 @@ Deletes the existing _Graph_ along with its nodes and edges.
                 "PersonType",
                 "TransformerID",
                 "TopologicalDistance",
+                "Location",
                 "SocialDistance",
                 
-                "EnergyConsumption",
-                "EnergyConsumption",
-                "EnergyConsumptionPerHour",
-                "PowerPerHourP",
-                "PowerPerHourQ",
+                "TotalEnergyConsumption",
+                "MaxHourlyEnergyConsumption",
+                "MinHourlyEnergyConsumption",
                 
-                "TotalConsumption",
-                "AverageConsumptionP",
-                "AverageConsumptionQ",
-                "MinConsumptionP",
-                "MinConsumptionQ",
-                "MaxConsumptionP",
-                "MaxConsumptionQ",
-
-                "AverageConsumptionPerHour",
-                "MinConsumptionPerHour",
-                "MaxConsumptionPerHour"
+                "AverageActivePowerPerHour",
+                "AverageReactivePowerPerHour",
+                
+                "MaxActivePowerPerHour",
+                "MaxReactivePowerPerHour",
+                
+                "MinActivePowerPerHour",
+                "MinReactivePowerPerHour"
             ],
             "optional": false
         },
