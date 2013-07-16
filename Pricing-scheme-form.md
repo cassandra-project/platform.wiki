@@ -11,7 +11,7 @@
 * ``Fixed Charge``: fixed charge for every billing cycle
 * ``Levels``: pairs of price and energy levels
 
-![Pricing scalr](http://dl.dropboxusercontent.com/u/24268848/FilledCassandraAppForms/FilledPricingForm.png)
+![Pricing scalar](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/SEP.png)
 
 #### Calculation
 
@@ -39,7 +39,7 @@ Cost = 0.06 * 500 + 0.07 * 400 + 0.08 * 400 + 0.01 * 200 + 15 = 125
 * ``Levels``: pairs of price and energy levels
 * ``Offpeak``: define the offpeak hours of pricing
 
-![Pricing tz](https://dl.dropboxusercontent.com/u/24268848/PricingTz.png)
+![Pricing tz](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/SEPOP.png)
 
 #### Calculation
 
@@ -68,7 +68,7 @@ Cost = 0.06 * 500 + 0.07 * 400 + 0.08 * 100 + 0.05 * 500 + 15 = 105
 * ``Energy Price``: The price of energy consumed
 * ``Power Price``: The power pricing of the contracted capacity
 
-![Pricing power](https://dl.dropboxusercontent.com/u/24268848/PricingEnergyPower.png)
+![Pricing power](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/EPP.png)
 
 For example:
   * Billing cycle: 1 month
@@ -92,7 +92,7 @@ Cost = 0.08 * 350 + 2.5 * 10  + 2 = 55
 * ``Fixed cost``: The price of energy contracted
 * ``Additional cost``: The price of additional energy
 
-![Pricing all inclusive](https://dl.dropboxusercontent.com/u/24268848/PricingAllInclusive.png)
+![Pricing all inclusive](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/AIP.png)
 
 #### Calculation
 
@@ -116,6 +116,6 @@ Cost = 20 + 0.25 * 100 + 0  = 45
 * ``Fixed Charge``: fixed charge for every billing cycle
 * ``Timezones``: price of energy in specific timezones
 
-![Pricing all inclusive](https://dl.dropboxusercontent.com/u/24268848/PricingAllInclusive.png)
+![TOU Pricing](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/TOU.png)
 
 Back to [[User Manual|User Manual]]
