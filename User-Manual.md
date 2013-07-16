@@ -18,7 +18,7 @@ The Cassandra platform user interface is separated into three panes:
 
 The libraries pane includes both the User library tree and the Cassandra library tree.
 
-![Workspace](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/Workspace.png)
+![Workspace](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/Workspace.png)
 
 The workspace pane holds the projects of the user in a tree structure as follows: 
 
@@ -60,7 +60,7 @@ The User library is a read-write library, i.e. a library that the user can store
 
 Once a model is placed from a library into a scenario or vice-versa, a copy of the entity is created under the scenario, which can be further customised according to user needs. The user can also store models produced in any scenario from the workspace into the user library for future use. The cassandra library is updated by system administrators only. In general copies are recursive (deep copy), that is they copy recursively all the entities under the entity being drag'n'dropped. If you want a shallow copy then the ``Shift`` key must be pressed and hold while dragging and dropping an entity. In the special case of an Activity Model, if the appliances are not copied as well (i.e. via a deep copy of an installation) the appliances of the activity model are dropped.
 
-![Libraries](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/Libraries.png)
+![Libraries](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/Libraries.png)
 
 ## Usage workflow
 
