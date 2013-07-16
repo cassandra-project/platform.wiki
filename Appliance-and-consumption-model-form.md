@@ -1,5 +1,3 @@
-## Create/Edit Appliance and Consumption Model Form
-
 When creating/editing an appliance, the user enters the following:
 * ``Name``: the name of the appliance
 * ``Type``: the type of the appliance
