@@ -53,7 +53,7 @@ For example:
   * Price Level 4: [0.1]
   * Offpeak price: [0.05]
      
-Cost = 0.06 * 500 + 0.07 * 400 + 0.08 * 100 + 0.05 * 500 + 15 = 105 
+``Cost = 0.06 * 500 + 0.07 * 400 + 0.08 * 100 + 0.05 * 500 + 15 = 105``
 
 ### Combined Energy and Power Pricing
 
@@ -77,7 +77,7 @@ For example:
   * Energy price: 0.08
   * Power price: 2.5
      
-Cost = 0.08 * 350 + 2.5 * 10  + 2 = 55
+``Cost = 0.08 * 350 + 2.5 * 10  + 2 = 55``
 
 ### All-inclusive pricing
 
@@ -104,7 +104,7 @@ For example:
   * Energy price for additional consumption above the contracted: 0.25
   * Contracted consumption: 200
      
-Cost = 20 + 0.25 * 100 + 0  = 45
+``Cost = 20 + 0.25 * 100 + 0  = 45``
 
 ### TOU Pricing (Time Of Use)
 #### Properties
