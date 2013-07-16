@@ -1,5 +1,3 @@
-## Create/Edit Activity Model Form
-
 When creating/editing an activity model, the user enters the following:
 * ``Name``: the name of the activity model
 * ``Type``: the type of the activity model
@@ -11,19 +9,20 @@ When creating/editing an activity model, the user enters the following:
    * specific days formated as ``1/12``, ``31/10`` etc.
 * ``Shiftable``: whether the activity model can be considered shiftable or not
 
-For every activity model the user can drag-n-drop appliances that belong to the specific activity model.
+For every activity model the user can drag-n-drop appliances that participate in it.
 
-To complete the activity model the user must provide the properties and parameters of the three distributions that specify an activity model:
-* Duration,
-* Start-time, and
-* Number of times per day.
-that is the probabilistic models of how long the activity takes, at what times it starts and how many times per day is executed.
+To complete the activity model the user must provide the properties and parameters of three distributions that specify an activity model:
+* ``Duration``,
+* ``Start-time``, and
+* ``Number of times per day``, 
+which are the probabilistic models of how long the activity takes, at what time in day it starts and how many times per day is executed.
 
-The user can select between several types of distributions:
+For the first two the user can select between several types of distributions:
 * ``Uniform Distribution``,
 * ``Histogram``,
 * ``Normal Distribution``, and
-* ``Gaussian Mixture Models``.
+* ``Gaussian Mixture Models``,
+while for the third the appropriate distribution is that of ``Histogram``.
 
 For ``Histogram`` one needs to insert values: 
 
