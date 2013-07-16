@@ -12,8 +12,8 @@ When creating/editing an installation, the user enters the following:
 
 Each scenario should be consisted of at least one complete person and appliance.
 
-![Scenario form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/InstallationForm.png)
+![Scenario form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/InstallationForm.png)
 
-![Scenario form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/InstallationForm2.png)
+![Scenario form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/InstallationForm2.png)
 
 Back to [[User Manual|User Manual]]
