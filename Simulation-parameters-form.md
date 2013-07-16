@@ -1,5 +1,3 @@
-## Create/Edit Simulation parameters Form
-
 When creating/editing simulation parameters, the user enters the following:
 * ``Name``: the name of the parameters set
 * ``Location``: the location of the simulation
