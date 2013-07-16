@@ -6,6 +6,8 @@ When double-clicking a run, the platform open a new tab in the browser where the
    * Energy consumed
    * Cost
 
+The run also includes a snapshot of the scenario entities, the moment it was ordered to run by the user.
+
 ![Run](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/Run.png)
 
 Back to [[User Manual|User Manual]]
