@@ -1,12 +1,12 @@
-This is the electronic version of the [user manual](https://github.com/cassandra-project/platform/wiki/User-Manual) of the Cassandra platform. The source code of the early prototype of the platform is located at: https://github.com/cassandra-project/platform. A working version of the platform is located at https://cassandra.iti.gr:8443/cassandra/app.html.
+This is the electronic version of the [user manual](https://github.com/cassandra-project/platform/wiki/User-Manual) of the Cassandra platform. The source code of the early prototype of the platform is located at: https://github.com/cassandra-project/platform. A working version of the platform can be found at:  https://cassandra.iti.gr:8443/cassandra/app.html.
 
 ## Authentication
 
-The platform is user oriented in the sense that each user has her own workspace consisting of her own projects and a private user library. Before entering the platform the user should be authorized by the system using the necessary credentials (username and password).
+The platform is user oriented in the sense that each user has her own workspace consisting of her own projects and a private user library for storing entities for reuse. Before entering the platform the user should be authorized by the system using the necessary credentials (username and password).
 
 ![Login](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/Login.png)
 
-The user should contact the system administrator in order to acquire the credentials since there is no self-registration procedure.
+Potential users should contact the system administrator in order to acquire appropriate credentials, since there is no self-registration procedure.
 
 ## Workspace
 
@@ -49,16 +49,16 @@ Each tree node, represents an entity. Click on the links to see instructions abo
 
 ## Libraries
 
-The libraries (User and Cassandra) contain pre-specified models that can be drag'n'dropped into working scenarios to facilitate scenario building. The models are entities of type:
+The libraries (User and Cassandra) contain pre-specified entities that can be drag'n'dropped into working scenarios to facilitate scenario building. The supported entities are of type:
 
 * Installation (along with its Person and Appliance entities and their children entities),
 * Person (along with its children entities)
 * Appliance (along with its Consumption Model)
-* Activity Models (along with their Distributions)
+* Activity Model (along with their Distributions)
 
-The User library is a read-write library, i.e. a library that the user can store and retrieve models, while the Cassandra library is read-only. 
+The User library is a read-write library, i.e. a library that the user can store and retrieve entities, while the Cassandra library is read-only, meaning that the user can only get entities and not put. 
 
-Once a model is placed from a library into a scenario or vice-versa, a copy of the entity is created under the scenario, which can be further customised according to user needs. The user can also store models produced in any scenario from the workspace into the user library for future use. The cassandra library is updated by system administrators only. In general copies are recursive (deep copy), that is they copy recursively all the entities under the entity being drag'n'dropped. If you want a shallow copy then the ``Shift`` key must be pressed and hold while dragging and dropping an entity. In the special case of an Activity Model, if the appliances are not copied as well (i.e. via a deep copy of an installation) the appliances of the activity model are dropped.
+Once a model is placed from a library into a scenario or vice-versa, a copy of the entity is created under the scenario, which can be further customised according to user needs. The user can also store models produced in any scenario from the workspace into the user library for future use. The cassandra library is updated by system administrators only. In general copies are recursive (deep copies), that is they copy recursively all the entities under the entity being drag'n'dropped. If you want a shallow copy then the ``Shift`` key must be kept pressed while dragging and dropping an entity. In the special case of an Activity Model, if the appliances are not copied as well (i.e. via a deep copy of an installation) the appliances participating in the activity model are dropped.
 
 ![Libraries](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/Libraries.png)
 
