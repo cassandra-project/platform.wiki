@@ -7,8 +7,8 @@ When creating/editing an activity, the user enters the following:
 
 Each activity should have at least on activity model defining the probabilistic behavior of the Person of using the appliances participating in the respective activity.
 
-![Activity form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ActivitiesForm.png)
+![Activity form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/ActivitiesForm.png)
 
-![Activity form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ActivitiesForm2.png)
+![Activity form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/ActivitiesForm2.png)
 
 Back to [[User Manual|User Manual]]
