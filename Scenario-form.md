@@ -7,7 +7,7 @@ Each scenario should have at least on complete installation and simulation param
 
 ![Scenario form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/ScenarioForm.png)
 
-In a complete scenario, the user can observe pie charts with statics on the person and the appliances comprising the scenario.
+In a complete scenario, the user can observe pie charts with statics on the person types and the appliances comprising the scenario.
 
 ![Scenario form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/ScenarioForm2.png)
 
