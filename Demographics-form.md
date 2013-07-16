@@ -1,5 +1,3 @@
-## Create/Edit Demographics Form
-
 When creating/editing demographics, the user enters the following:
 * ``Name``: the name of the demographics parameters
 * ``Type``: the type of the demographics parameters
