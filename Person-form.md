@@ -1,5 +1,3 @@
-## Create/Edit Person Form
-
 When creating/editing a person, the user enters the following:
 * ``Name``: the name of the person
 * ``Type``: the type of the person
