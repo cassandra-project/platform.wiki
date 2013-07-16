@@ -1,5 +1,3 @@
-## Create/Edit Installation Form
-
 When creating/editing an installation, the user enters the following:
 
 * ``Name``: the name of the installation
@@ -10,10 +8,10 @@ When creating/editing an installation, the user enters the following:
 * ``Lat``: the latitude of the installation's geolocation
 * ``Long``: the longitude of the installation's geolocation
 
-Each scenario should be consisted of at least one complete person and appliance.
+Each installation should be consisted of at least one complete person and appliance.
 
-![Scenario form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/InstallationForm.png)
+![Installation form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/InstallationForm.png)
 
-![Scenario form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/InstallationForm2.png)
+![Installation form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/InstallationForm2.png)
 
 Back to [[User Manual|User Manual]]
