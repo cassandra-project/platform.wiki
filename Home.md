@@ -2,7 +2,7 @@ Welcome to the CASSANDRA platform wiki.
 
 The wiki serves as a manual for platform developers and CASSANDRA early adopters.
 
-#Wiki Map
+## Wiki Map
 
 If you are a CASSANDRA platform developer read the [[Developers guidelines]] and then follow the [[Developers quickstart guide]] start working. Other resources on the wiki include:
 * The [[RESTful protocol]] for communicating with the CASSANDRA platform server and creating and running simulations.
