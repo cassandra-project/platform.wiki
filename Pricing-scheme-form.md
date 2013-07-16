@@ -106,4 +106,16 @@ For example:
      
 Cost = 20 + 0.25 * 100 + 0  = 45
 
+### TOU Pricing (Time Of Use)
+#### Properties
+
+* ``Name``: the name of the scheme
+* ``Type``: Scalar Energy Pricing
+* ``Description``: a short description of the scheme
+* ``Billing Cycle``: in days
+* ``Fixed Charge``: fixed charge for every billing cycle
+* ``Timezones``: price of energy in specific timezones
+
+![Pricing all inclusive](https://dl.dropboxusercontent.com/u/24268848/PricingAllInclusive.png)
+
 Back to [[User Manual|User Manual]]
