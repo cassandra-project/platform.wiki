@@ -7,10 +7,10 @@ When creating/editing a scenario, the user enters the following:
 
 Each scenario should have at least on complete installation and simulation parameters set so that it can be simulated.
 
-![Scenario form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ScenarioForm.png)
+![Scenario form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/ScenarioForm.png)
 
 In a complete scenario, the user can observe pie charts with statics on the person and the appliances comprising the scenario.
 
-![Scenario form](https://cassandra.iti.gr:8443/cassandra/resources/manual/screenshots/ScenarioForm2.png)
+![Scenario form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/ScenarioForm2.png)
 
 Back to [[User Manual|User Manual]]
