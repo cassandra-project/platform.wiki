@@ -122,6 +122,11 @@ Deletes the existing _Graph_ along with its nodes and edges.
             ],
             "optional": false
         },
+        "minWeight": {
+            "type": "number",
+            "description": "Min weight threshold",
+            "optional": false
+        },        
         "noedges": {
             "type": "string",
             "description": "If true then don't create edges",
