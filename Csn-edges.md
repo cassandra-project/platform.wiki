@@ -49,6 +49,8 @@ curl -k -i    --header Content-type:application/json --header dbname:51c34c7a712
       "_id": "51e42dbae4b0826b7fc71a11",
       "type": "PersonType",
       "graph_id": "51e42dbae4b0826b7fc71a0d",
+      "node_id1": "51e42dbae4b0826b7fc71a2f",
+      "node_id2": "51e42dbae4b0826b7fc71a30"
       "inst_id1": "51e42dbae4b0826b7fc71a0f",
       "inst_id2": "51e42dbae4b0826b7fc71a10"
     }
