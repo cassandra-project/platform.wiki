@@ -8,7 +8,7 @@ CSN nodes can only be created via the create graph commands. Once they are creat
 
 example: 
 
-curl -k -i  --header dbname:51c34c7a712efe578ab670f6 'https://localhost:8443/cassandra/api/csnnodes?graph_id=51d13998e4b0ebea2a3e81f6&limit=200&skip=100&filter=\{sumP:\{$gt:1000\}\}'
+curl -k -i   'https://localhost:8443/cassandra/api/csnnodes?graph_id=51d13998e4b0ebea2a3e81f6&limit=200&skip=100&filter=\{sumP:\{$gt:1000\}\}'
 
 Valid query parameters: 
 @QueryParam("graph_id") String graph_id, 
@@ -32,7 +32,7 @@ Retrieves the nodes of a csn graph.
 Fetches the properties of the _Node_.
 
 example: 
-curl -k -i    --header Contet-type:application/json --header dbname:testdb https://localhost:8443/cassandra/api/csnnodes/51e42dbae4b0826b7fc71a10
+curl -k -i    --header Contet-type:application/json https://localhost:8443/cassandra/api/csnnodes/51e42dbae4b0826b7fc71a10
 
 **Consumes:** Route
 
