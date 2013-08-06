@@ -11,33 +11,37 @@ Creates a new _Graph_ based on the graph creation parameters. Schema: Graph.sche
 
 example:
 
-curl -k -i --data  @graph.json    --header Content-type:application/json --header dbname:51c34c7a712efe578ab670f6 https://localhost:8443/cassandra/api/csn
+curl -k -i --data  @graph.json    --header Content-type:application/json  https://localhost:8443/cassandra/api/csn
 
 **Produces:** Route, JSON
 
 ```json
- {
-"graphType" : "PersonType",
-"minWeight" : 100.0,
-"noedges" : "false"
- }
+{
+        "prj_id" : "51b4be46712e87092cbe7f27",
+        "run_id" : "f",
+        "graphType" : "MinReactivePowerPerHour",
+        "minWeight" : 1.1,
+        "noedges" : false
+}
 ```
 
 **Produces:** JSON
 
 ```json
- {
+{
   "success": true,
   "message": "Graph created successfully",
   "data": {
-    "graphType": "PersonType",
-    "minWeight": 100.0,
-    "noedges": "false",
-    "_id": "51e42dbae4b0826b7fc71a0d",
+    "prj_id": "51b4be46712e87092cbe7f27",
+    "run_id": "f",
+    "graphType": "MinReactivePowerPerHour",
+    "minWeight": 1.1,
+    "noedges": false,
+    "_id": "5200db3ae4b0e3c03fd40d59",
     "NumberOfNodes": 3,
-    "NumberOfEdges": 1
-    }
- }
+    "NumberOfEdges": 3
+  }
+}
 ```
 
 
@@ -48,7 +52,7 @@ curl -k -i --data  @graph.json    --header Content-type:application/json --heade
 
 example: 
 
-curl -k -i    --header Content-type:application/json --header dbname:51c34c7a712efe578ab670f6 https://localhost:8443/cassandra/api/csn
+curl -k -i    --header Content-type:application/json  https://localhost:8443/cassandra/api/csn?run_id=f
 
 Retrieves the CSN graphs for a Run
 
@@ -80,7 +84,7 @@ Retrieves the CSN graphs for a Run
 
 # DELETE Graph
 
-    DELETE /api/csn/{graph_id} | delete
+   curl -k -i   -X DELETE   'https://localhost:8443/cassandra/api/csn?run_id=f&graph_id=516d0a0e4b0d67558c1625e'
 
 Deletes the existing _Graph_ along with its nodes and edges.
 
@@ -96,6 +100,18 @@ Deletes the existing _Graph_ along with its nodes and edges.
     "type": "object",
     "description": "Setting to create a graph",
     "properties": {
+        "prj_id" : {
+            "type": "string",
+            "optional": true
+        },
+        "run_id" : {
+            "type": "string",
+            "optional": false
+        },
+        "img_path"  : {
+            "type": "string",
+            "optional": true
+        },
         "graphType": {
             "type": "string",
             "description": "The Scenario this Installation belongs to",
@@ -128,7 +144,7 @@ Deletes the existing _Graph_ along with its nodes and edges.
             "optional": false
         },        
         "noedges": {
-            "type": "string",
+            "type": "boolean",
             "description": "If true then don't create edges",
             "optional": true
         }
