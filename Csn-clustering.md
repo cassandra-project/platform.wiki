@@ -99,7 +99,7 @@ Retrieves the CSN clusters for a Run
 
 example: 
 
-curl -k -i    --header Content-type:application/json --header dbname:51c34c7a712efe578ab670f6 'https://localhost:8443/cassandra/api/csnedgesremoved/51dd99ece4b00484089d9f5d'
+curl -k -i    --header Content-type:application/json  'https://localhost:8443/cassandra/api/csnedgesremoved/51dd99ece4b00484089d9f5d'
 
 Retrieves the CSN edges removed from the Edgebetweennness clusterer
 
@@ -153,7 +153,7 @@ Retrieves the CSN edges removed from the Edgebetweennness clusterer
 Fetches the properties of the _CSN Clustering_.
 
 example: 
-curl -k -i    --header Content-type:application/json --header dbname:51c34c7a712efe578ab670f6 'https://localhost:8443/cassandra/api/csnclusters/51da9206e4b0def72b1e65b8'
+curl -k -i    --header Content-type:application/json  'https://localhost:8443/cassandra/api/csnclusters/51da9206e4b0def72b1e65b8'
 
 **Consumes:** Route
 
@@ -189,7 +189,7 @@ curl -k -i    --header Content-type:application/json --header dbname:51c34c7a712
 
 example: 
 
-curl -k -i    --header Content-type:application/json --header dbname:51c34c7a712efe578ab670f6 'https://localhost:8443/cassandra/api/csnclusterofnode?csnnode_id=51dd2b65e4b06c9eb5702d09&clusters_id=51dd2e10e4b080a6f1ea30cd'
+curl -k -i    --header Content-type:application/json  'https://localhost:8443/cassandra/api/csnclusterofnode?csnnode_id=51dd2b65e4b06c9eb5702d09&clusters_id=51dd2e10e4b080a6f1ea30cd'
 
 Retrieves the CSN cluster for an Installation
 
@@ -220,7 +220,7 @@ Deletes the existing _Clustering_ .
 
 example: 
 
-curl -i -k -X DELETE --header dbname:51c34c7a712efe578ab670f6 'https://localhost:8443/cassandra/api/csnclusters/51da9206e4b0def72b1e65b8'
+curl -i -k -X DELETE  'https://localhost:8443/cassandra/api/csnclusters/51da9206e4b0def72b1e65b8'
 
 **Consumes:** Route
 
