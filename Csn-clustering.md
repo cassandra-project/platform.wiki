@@ -12,18 +12,20 @@ ClusterParameters.schema.schema
 
 example:
 
-curl -k -i --data  @clusterparams.json    --header Content-type:application/json --header dbname:51c34c7a712efe578ab670f6 https://localhost:8443/cassandra/api/csnclusters
+curl -k -i --data  @clusterparams.json    --header Content-type:application/json https://localhost:8443/cassandra/api/csnclusters
 
 **Consumes:** Route, JSON
 
 ```json
 {
-        "name" : "ClusterParameters",
-        "graph_id" : "51e42dbae4b0826b7fc71a0d",
-        "clustermethod" : "kmeans",
-        "clusterbasedon" : "TotalConsumptionP",
-        "n": 2
+        "prj_id" : "51b4be46712e87092cbe7f27",
+        "run_id" : "f",
+        "graphType" : "MinReactivePowerPerHour",
+        "minWeight" : 1.1,
+        "noedges" : false
 }
+ 
+ 
 ```
 
 **Produces:** JSON
@@ -34,18 +36,18 @@ curl -k -i --data  @clusterparams.json    --header Content-type:application/json
   "message": "Clusters Created",
   "data": {
     "method": "kmeans",
-    "_id": "51e43bd4e4b0826b7fc71a16",
-    "graph_id": "51e42dbae4b0826b7fc71a0d",
+    "_id": "5200ee37e4b0665d70a58f08",
+    "graph_id": "5200dd72e4b00ecc4cce457d",
+    "run_id": "f",
     "n": 2,
     "cluster_0": [
-      "51e42dbae4b0826b7fc71a0e",
-      "51e42dbae4b0826b7fc71a0f"
+      "5200dd72e4b00ecc4cce4580"
     ],
     "cluster_1": [
-      "51e42dbae4b0826b7fc71a10"
+      "5200dd72e4b00ecc4cce457e",
+      "5200dd72e4b00ecc4cce457f"
     ]
   }
-}
 ```
 
 
@@ -56,7 +58,7 @@ curl -k -i --data  @clusterparams.json    --header Content-type:application/json
 
 example: 
 
-curl -k -i --data  @clusterparams.json    --header Content-type:application/json --header dbname:51c34c7a712efe578ab670f6 https://localhost:8443/cassandra/api/csnclusters
+curl -k -i    --header Content-type:application/json  'https://localhost:8443/cassandra/api/csnclusters?run_id=f'
 
 Retrieves the CSN clusters for a Run
 
