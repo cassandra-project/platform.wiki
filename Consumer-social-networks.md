@@ -84,7 +84,7 @@ Retrieves the CSN graphs for a Run
 
 # DELETE Graph
 
-   curl -k -i   -X DELETE   'https://localhost:8443/cassandra/api/csn?run_id=f&graph_id=516d0a0e4b0d67558c1625e'
+   curl -k -i   -X DELETE   'https://localhost:8443/cassandra/api/csn?graph_id=516d0a0e4b0d67558c1625e'
 
 Deletes the existing _Graph_ along with its nodes and edges.
 
