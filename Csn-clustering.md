@@ -3,7 +3,7 @@ RESTful protocol for _Clustering a Consumer Social Network_.
 Various clustering algorithm can be applied in a CSN graph .
 
 
-# CREATE CSN Graph
+# Cluster a CSN Graph
 
     POST /api/csnclusters | create
 
@@ -18,11 +18,11 @@ curl -k -i --data  @clusterparams.json    --header Content-type:application/json
 
 ```json
 {
-        "prj_id" : "51b4be46712e87092cbe7f27",
-        "run_id" : "f",
-        "graphType" : "MinReactivePowerPerHour",
-        "minWeight" : 1.1,
-        "noedges" : false
+        "name" : "ClusterParameters",
+        "graph_id" : "5200dd72e4b00ecc4cce457d",
+        "clustermethod" : "kmeans",
+        "clusterbasedon" : "hoursE",
+        "n": 2
 }
  
  
