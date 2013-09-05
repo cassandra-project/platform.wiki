@@ -4,10 +4,14 @@ When creating/editing an activity model, the user enters the following:
 * ``Description``: a short description of the activity model
 * ``Day type``: the day type the activity model corresponds to: 
    * ``any`` day
-   * ``weekday`` or ``weekend``
+   * ``weekdays`` or ``weekends``
    * abbreviations of specific weekdays, i.e. ``[Mon, Tue, Sat]``
    * specific days formated as ``1/12``, ``31/10`` etc.
 * ``Shiftable``: whether the activity model can be considered shiftable or not
+
+> NB: For every activity and every time tick only one activity model is fired.
+
+So if you have specified in an activity one activity model of ``Day type`` any and one of ``Day type`` weekdays and the simulation day is Monday then the more specific of the two will be fired, i.e. the activity model with ``Day type`` weekdays
 
 For every activity model the user can drag-n-drop appliances that participate in it.
 
