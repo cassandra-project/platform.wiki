@@ -116,6 +116,12 @@ For example:
 * ``Fixed Charge``: fixed charge for every billing cycle
 * ``Timezones``: price of energy in specific timezones
 
+In order to set the timezones right, you should end one time zone with an hour (for example 18:00) and start the other timezone with the ending time (18:00 in the example). So a valid scheme would be:
+
+* 00:00 - 17:00
+* 17:00 - 23:00
+* 23:00 - 00:00
+
 ![TOU Pricing](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/TOU.png)
 
 Back to [[User Manual|User Manual]]
