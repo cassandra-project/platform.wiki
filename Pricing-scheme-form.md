@@ -26,6 +26,8 @@ For example:
      
 ``Cost = 0.06 * 500 + 0.07 * 400 + 0.08 * 400 + 0.01 * 200 + 15 = 125``
 
+You should always include a pricing level with 0 Kwh as in the Figure in order to calculate the remainder energy.
+
 ### Scalar Energy Pricing Time Zones 
 
 #### Properties
