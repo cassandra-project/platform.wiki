@@ -42,7 +42,9 @@ For the ``Normal Distribution`` one needs to insert an expression with ``mean`` 
 
 Finally, for the ``Gaussian Mixture Models`` one needs to insert tuples of ``w``, ``mean`` and ``std``:
 
-    [{"w":1 , "mean":45,"std":10}, {"w":1 , "mean":100,"std":10}]
+    [{"w":0.5 , "mean":45,"std":10}, {"w":0.5 , "mean":100,"std":10}]
+
+Important Note: In GMMs weights should sum up to 1.
 
 ![Activity model form](https://raw.github.com/cassandra-project/platform/develop/WebContent/resources/manual/screenshots/ActivityModelForm.png)
 
