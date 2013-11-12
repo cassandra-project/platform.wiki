@@ -19,7 +19,7 @@ In this section we will secure Tomcat to listen only via https on port 8443:
 
 1. Create a key:
 ``keytool -genkey -keyalg RSA -alias host -keystore keystore.jks -validity 999 -keysize 2048``
-2. Add he following connector to Tomcat server.xml configuration file:
+2. Add the following connector to Tomcat server.xml configuration file:
 
         <Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true"
                maxThreads="150" scheme="https" secure="true"
