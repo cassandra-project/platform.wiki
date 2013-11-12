@@ -38,12 +38,14 @@ The workspace pane holds the projects of the user in a tree structure as follows
 * [[Appliance and Consumption Model|Appliance and Consumption Model form]] (Level 7)
 * [[Simulation Parameters (Grid)|Simulation Parameters Grid]] (Level 4)
 * [[Simulation Parameters (Form)|Simulation Parameters form]] (Level 5)
-* [[Pricing Schemes|Pricing Schemes grid]] (Level 4)
-* [[Pricing Scheme|Pricing Scheme form]] (Level 5)
 * [[Demographics (Grid)|Demographics grid]] (Level 4)
 * [[Demographics (Form)|Demographics form]] (Level 5)
+* [[Pricing Schemes|Pricing Schemes grid]] (Level 2)
+* [[Pricing Scheme|Pricing Scheme form]] (Level 3)
 * [[Runs|Runs grid]] (Level 2)
 * [[Run|Run Window]] (Level 3)
+* [[CSNs|CSN grid]] (Level 2)
+* [[CSN|CSN Window]] (Level 3)
 
 Each tree node, represents an entity. Click on the links to see instructions about individuals entities. Each node opens in a tab on the working pane upon double-clicking on it.
 
@@ -73,4 +75,4 @@ The main usage workflow is as follows:
 5. The user can run alternative scenarios by changing for example Appliances, Activity Models, Pricing Schemes etc.
 6. The user can also compare two runs by selecting two runs (pressing Ctrl while selecting) in the Runs grid tab and then by selecting the compare option from the menu.
 
-In future releases of the platform, it will be possible to automatically compute model parameters based on measurements obtained from actual consumer installations. This will allow analysis of consumption, as well as the accurate simulation of a range of ‘what if’ type scenarios. The Training and Response module ([source](https://github.com/cassandra-project/training), [manual](https://github.com/cassandra-project/training/wiki/User-manual)) will be responsible for this process.
+It is possible to automatically compute model parameters based on measurements obtained from actual consumer installations. This will allow analysis of consumption, as well as the accurate simulation of a range of ‘what if’ type scenarios. The Training and Response module ([source](https://github.com/cassandra-project/training), [manual](https://github.com/cassandra-project/training/wiki/User-manual)) will be responsible for this process.
