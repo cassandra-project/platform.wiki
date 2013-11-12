@@ -42,3 +42,25 @@ In this section we will secure Tomcat to listen only via https on port 8443:
             <transport-guarantee>CONFIDENTIAL</transport-guarantee>
           </user-data-constraint>
         </security-constraint>
+
+## Adding Users
+
+The procedure for adding users is as follows:
+Insert a user document in the database through the console interface of MongoDB or any other UI MongoDB client (for example rockmongo):
+
+1. { “username”: “demo”}
+2. This document will have an ObjecID (for example “123”)
+3. Run the tool md5hashgen.jar located under the folder tools
+
+     java –jar md5hashgen.jar secret 123
+
+where secret is the chosen password and 123 the ObjectID
+
+4. The tool will output a password in the console (for example “a1s2d3f4”)
+5. Update the document in the MongoDB:
+     {
+          “username”: “demo”,
+          “password”: “a1s2d3f4”
+     }
+
+Now the user can login with credentials demo and secret.
