@@ -45,7 +45,7 @@ The workspace pane holds the projects of the user in a tree structure as follows
 * [[Runs|Runs grid]] (Level 2)
 * [[Run|Run Window]] (Level 3)
 * [[CSNs|CSN grid]] (Level 2)
-* [[CSN|CSN Window]] (Level 3)
+* [[CSN|CSN]] (Level 3)
 
 Each tree node, represents an entity. Click on the links to see instructions about individuals entities. Each node opens in a tab on the working pane upon double-clicking on it.
 
