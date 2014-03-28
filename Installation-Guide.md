@@ -47,7 +47,7 @@ In this section we will secure Tomcat to listen only via https on port 8443:
 
 The procedure for adding users is as follows:
 
- 1. Insert a user document in the database through the console interface of MongoDB or any other UI MongoDB client (for example rockmongo):
+ 1. Insert a user document in the database (collection ``users``) through the console interface of MongoDB or any other UI MongoDB client (for example rockmongo):
 
          { "username": "demo"}
 
