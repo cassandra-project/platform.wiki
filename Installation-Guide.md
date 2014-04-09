@@ -65,6 +65,6 @@ The procedure for adding users is as follows:
               "password": "a1s2d3f4"
         }
 
-6. Using the steps above insert a user with username: ``cassandralibrary`` and password: ``password``. This will enable the cassandra library functionality.
+ 6. Using the steps above insert a user with username: ``cassandralibrary`` and password: ``password``. This  will enable the cassandra library functionality.
 
 Now the user can login with credentials demo and secret.
