@@ -9,7 +9,7 @@ The following steps will help you installing the cassandra platform on your syst
 6. Build the platform using ``ant``. The [[CASSANDRA Ant]] page describes the specifics of the build process.
 7. Optionally one can download a demo MongoDB database for quick-startup and demo purposes and restore it using ``mongorestore``.
 8. Start the Tomcat server. (``./startup.sh``)
-9. Drop the ``cassandra.war`` file, found in the created ``dist`` directory of the built Cassandra platfrom bundle after using ``ant``, in the webapps directory of the tomcat installation. The war archive will self-extract and create the webapp directory. Alternatively you can use the Tomcat manager app at https://localhost:8443
+9. Drop the ``cassandra.war`` file, found in the created ``dist`` directory of the built Cassandra platfrom bundle after using ``ant``, in the webapps directory of the tomcat installation. The war archive will self-extract and create the webapp directory. Alternatively you can use the Tomcat manager app at https://localhost:8443/manager/html
 10. Go to https://localhost:8443/cassandra and enjoy!
 11. To shutdown Tomcat: ``./shutdown.sh``
 
