@@ -57,6 +57,7 @@ The libraries (User and Cassandra) contain pre-specified entities that can be dr
 * Person (along with its children entities)
 * Appliance (along with its Consumption Model)
 * Activity Model (along with their Distributions)
+* Pricing Schemes
 
 The User library is a read-write library, i.e. a library that the user can store and retrieve entities, while the Cassandra library is read-only, meaning that the user can only get entities and not put. 
 
@@ -74,5 +75,6 @@ The main usage workflow is as follows:
 4. The user double-clicks on the run after it finishes in order to see the results of the simulation. The results open in a new tab on the browser window.
 5. The user can run alternative scenarios by changing for example Appliances, Activity Models, Pricing Schemes etc.
 6. The user can also compare two runs by selecting two runs (pressing Ctrl while selecting) in the Runs grid tab and then by selecting the compare option from the menu.
+7. In the end the user can download the csv file for post-analysis through external tools like R and Matlab.
 
 It is possible to automatically compute model parameters based on measurements obtained from actual consumer installations. This will allow analysis of consumption, as well as the accurate simulation of a range of ‘what if’ type scenarios. The Training and Response module ([source](https://github.com/cassandra-project/training), [manual](https://github.com/cassandra-project/training/wiki/User-manual)) will be responsible for this process.
